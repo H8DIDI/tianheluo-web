@@ -26,9 +26,9 @@ CAT_COLOR = {"井大样出图": "#818CF8", "井与管线": "#3FA9FF", "结构与
 GH = ('<svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>')
 
 # 页面文件名 → 导航里高亮哪一项
-ACTIVE = {"index": "", "start": "start", "store": "store", "install": "install", "developers": "developers", "ai": "developers", "contact": "contact", "privacy": "", "404": ""}
+ACTIVE = {"index": "", "more": "more", "start": "start", "store": "store", "install": "install", "developers": "developers", "ai": "developers", "contact": "contact", "privacy": "", "404": ""}
 # 页面文件名 → 面包屑里显示的名字（首页和 404 不需要）
-CRUMB = {"start": "快速上手", "store": "插件商店", "install": "安装指南", "developers": "开发者", "contact": "交流群与联系", "privacy": "隐私说明"}
+CRUMB = {"more": "更多", "start": "快速上手", "store": "插件商店", "install": "安装指南", "developers": "开发者", "contact": "交流群与联系", "privacy": "隐私说明"}
 ASSETS = ("style.css", "fx.css", "app.js", "fx.js")   # 带版本号引用，配合 _headers 里的长缓存
 LASTMOD_FILE = SITE / "tools" / "lastmod.json"        # 记录每个页面内容的哈希和最后修改日期，保证构建结果可重复
 
@@ -188,6 +188,7 @@ def nav_html(active):
     {item("/developers", "开发者", "developers")}
     {item("/contact", "交流群", "contact")}
     {item("/#how", "工作方式", "")}
+    {item("/more", "更多", "more")}
     <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与插件源码（GitHub）">{GH}GitHub</a>
   </nav>
   <span class="sp"></span>
@@ -199,7 +200,7 @@ def nav_html(active):
 FOOT_HTML = f"""
 <div class="wrap">
   <div><b>天河落 Tianheluo</b>面向 Revit 的插件宿主与应用商店。<br>支持 Revit 2020 / 2026。</div>
-  <div><b>产品</b><a href="/store">插件商店</a><a href="/install">安装指南</a><a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主源码</a><a href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a></div>
+  <div><b>产品</b><a href="/store">插件商店</a><a href="/install">安装指南</a><a href="/more">更多 · AutoCAD 插件</a><a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主源码</a><a href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a></div>
   <div><b>联系与投稿</b><a href="mailto:jiajiabimer@gmail.com">jiajiabimer@gmail.com</a><a href="/contact">加微信 · 交流群</a><a href="/developers">开发者 · 提交插件</a><a href="/ai">AI 开发规范</a><a href="/privacy">隐私说明</a></div>
   <div class="wx"><b>Revit 插件交流群</b><a href="/contact"><img src="/wechat-didi-sm.png" alt="微信二维码 didi" width="104" height="104" loading="lazy"></a><span>加微信 didi，拉你进群：提建议、反馈体验、投稿插件</span></div>
   <div class="copy">© 2026 天河落 · Revit 是 Autodesk, Inc. 的商标，本站与 Autodesk 无关联。为改进网站，会记录访问 IP 与大致城市（保留 180 天，不出售、不分享），详见<a href="/privacy">隐私说明</a>。</div>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>更多：AutoCAD 宿主与插件（DWG 瘦身、套图、出图美化、一键出图）— 天河落 THL</title>
+<meta name="description" content="天河落 AutoCAD 宿主：装一次，在 AutoCAD 2018~2026 里用 DWG 瘦身、套图（按定位线自动对齐）、出图美化（修字体乱码、虚线、颜色）、一键出图（分区出图、图框图签、关键图、升版、Excel 改图签、报审包合成一个 PDF）。免费开源。">
+<meta name="keywords" content="AutoCAD插件,DWG瘦身,套图,外部参照图框,批量打印PDF,报审图纸,图纸目录,分区出图,出图美化,AutoCAD 2018,AutoCAD 2026,天河落">
+<link rel="canonical" href="https://tianheluo.com/more">
+<meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
+<meta property="og:title" content="更多：AutoCAD 宿主与插件 — 天河落 THL">
+<meta property="og:description" content="装一次天河落 AutoCAD 宿主，在 AutoCAD 2018~2026 里用 DWG 瘦身、套图、出图美化、一键出图（报审包合成一个 PDF）。">
+<meta property="og:url" content="https://tianheluo.com/more"><meta property="og:image" content="https://tianheluo.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06080E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=4b431c3a">
+<link rel="stylesheet" href="/fx.css?v=cbd273a6">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "更多", "item": "https://tianheluo.com/more"}]}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+<div class="wrap">
+  <a class="brand" href="/"><img class="logo" src="/img/logo-nav.svg" width="28" height="28" alt="">天河落</a>
+  <nav>
+    <a href="/start" class="">快速上手</a>
+    <a href="/store" class="">插件商店</a>
+    <a href="/install" class="">安装指南</a>
+    <a href="/developers" class="">开发者</a>
+    <a href="/contact" class="">交流群</a>
+    <a href="/#how" class="">工作方式</a>
+    <a href="/more" class="on">更多</a>
+    <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与插件源码（GitHub）"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="hud-open" type="button" data-hud aria-label="搜索插件与页面（Ctrl+K）" title="搜索插件与页面（Ctrl K）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11.2 11.2 14.5 14.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+  <a class="btn sm pri" href="/install">下载宿主</a>
+</div></header>
+<main class="wrap" style="padding-top:56px;padding-bottom:40px">
+  <div class="crumb"><a href="/">天河落</a> / 更多</div>
+  <div class="eyebrow">AutoCAD 2018 ~ 2026</div>
+  <h1 class="pt">AutoCAD 里也有天河落</h1>
+  <p class="sub">和 Revit 版一样：先装一个宿主，AutoCAD 顶部多出「天河落」选项卡，插件在里面安装、运行，不用重启。
+  这几个插件都是为「Revit 出完图，在 AutoCAD 里收尾、出报审图」做的：图太大先瘦身，底图套回去，规范一下线型颜色字体，再按图框批量出图，最后合成一份报审 PDF。</p>
+  <p style="margin-top:22px"><a class="btn pri" href="#download">下载 AutoCAD 宿主和插件</a> <a class="btn" href="#install">安装方法</a></p>
+
+  <h3 style="margin:48px 0 0;font-size:22px">四个插件</h3>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card">
+      <div class="n">一键出图 · 图集管理</div>
+      <h3>从导出的 DWG 到一份报审 PDF</h3>
+      <p>五步向导：准备图纸 → 分区 → 选图框 → 预览 → 生成。大总图按楼栋 / 区域切成多张图，每张自动建视口、选比例（太长的楼栋自动拆成几张）、加图例、分区索引和接图标记，再出目录和合并 PDF。</p>
+      <p style="color:var(--mute);font-size:13px">也能直接用你们自己的报审图框（视口已排好的那种）：关键图标出本张位置、一键升版（版本号 +1、修订表加一行）、导出 Excel 批量改图号图名、<b>报审包</b>把「图纸目录 Excel + 报审表 + 图纸」合成一个 PDF，书签就是图号 + 图名。</p>
+    </div>
+    <div class="card">
+      <div class="n">套图</div>
+      <h3>底图、管综按坐标套进来</h3>
+      <p>把建筑底图或管综图以外部参照套进当前图：按原坐标、按报审图框里的「定位」线自动对齐（自动在要套的图里找到对应两点）、按底图自动匹配，或点两对点对位。</p>
+      <p style="color:var(--mute);font-size:13px">也能从瘦身前的原图取回被去掉的建筑底图，按原位置、比例、旋转套回。底图默认锁定、放到最底层。</p>
+    </div>
+    <div class="card">
+      <div class="n">出图美化</div>
+      <h3>导出的 DWG 直接能打印</h3>
+      <p>缺字体换成 gbenor + gbcbig（修「?」和乱码）、虚线点划线按纸面长度重排、删重叠的重复线、屏幕上亮白纸上看不清的颜色加深、场地地形底图淡显（文字标注保持原色）、清理没用的块图层。</p>
+      <p style="color:var(--mute);font-size:13px">规则在界面里改（表格 + 开关 + 恢复默认），能批量处理多个 DWG。</p>
+    </div>
+    <div class="card">
+      <div class="n">DWG 瘦身</div>
+      <h3>Revit 导出的 DWG 太大、太卡</h3>
+      <p>去掉导出时带进来的 CAD 底图块；首尾相连的碎直线连成多段线；去掉打印时看不见的碎图形；井只留外壁、内壁、井盖三圈；几何相同的块合成一份。实测一张管综图 195 MB → 11 MB，图面不变。</p>
+      <p style="color:var(--mute);font-size:13px">可以处理当前图，也可以后台批量处理（不在界面里打开）。原图不动，另存「_瘦身」。</p>
+    </div>
+  </div>
+
+  <h3 style="margin:48px 0 0;font-size:22px">界面长这样</h3>
+  <p class="sub" style="margin-top:6px">截图用的是示例图纸（示例总图、A1 标准图框），不是真实项目。</p>
+  <div class="grid3" style="margin-top:16px">
+    <figure style="margin:0"><img src="/img/acad/wizard-zones.png" alt="一键出图向导：分区" width="996" height="719" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.1)"><figcaption style="color:var(--mute);font-size:13px;margin-top:6px">② 分区：读图层、图上框选或按网格分块，右边看位置</figcaption></figure>
+    <figure style="margin:0"><img src="/img/acad/wizard-preview.png" alt="一键出图向导：预览" width="996" height="719" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.1)"><figcaption style="color:var(--mute);font-size:13px;margin-top:6px">④ 预览：每张图的比例、主图占图框多少、是否拆分，图名比例可改</figcaption></figure>
+    <figure style="margin:0"><img src="/img/acad/sheet-result.png" alt="生成的图纸" width="1335" height="943" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#fff"><figcaption style="color:var(--mute);font-size:13px;margin-top:6px">生成的图纸：图框、图签、视口、图例、分区索引、接图标记</figcaption></figure>
+    <figure style="margin:0"><img src="/img/acad/settings-legend.png" alt="设置：图例中文名" width="936" height="659" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.1)"><figcaption style="color:var(--mute);font-size:13px;margin-top:6px">设置：图里出现的图层自动列出来，填中文名就成了图例</figcaption></figure>
+    <figure style="margin:0"><img src="/img/acad/import-preview.png" alt="Excel 改图签：导入预览" width="796" height="579" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.1)"><figcaption style="color:var(--mute);font-size:13px;margin-top:6px">Excel 改图签 / 升版：先看「旧 → 新」，确认后备份原文件再写</figcaption></figure>
+  </div>
+
+  <h3 id="download" style="margin:48px 0 0;font-size:22px">下载</h3>
+  <div class="panel" style="margin-top:16px;overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead><tr><th style="text-align:left;padding:8px">文件</th><th style="text-align:left;padding:8px">说明</th><th style="text-align:left;padding:8px">大小</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:8px"><a href="/dl/acad/THL-Acad-Host_0.1.0.zip" style="color:var(--blue)">THL-Acad-Host_0.1.0.zip</a></td><td style="padding:8px">AutoCAD 宿主 0.1.0（2018~2024 和 2025+ 两份程序都在里面，AutoCAD 自动挑）</td><td style="padding:8px">0.5 MB</td></tr>
+        <tr><td style="padding:8px"><a href="/dl/acad/acad-sheets_0.1.0.thlp" style="color:var(--blue)">acad-sheets_0.1.0.thlp</a></td><td style="padding:8px">一键出图 · 图集管理（含报审包、关键图、升版、Excel 改图签）</td><td style="padding:8px">2.0 MB</td></tr>
+        <tr><td style="padding:8px"><a href="/dl/acad/dwg-underlay_0.1.0.thlp" style="color:var(--blue)">dwg-underlay_0.1.0.thlp</a></td><td style="padding:8px">套图</td><td style="padding:8px">46 KB</td></tr>
+        <tr><td style="padding:8px"><a href="/dl/acad/dwg-tidy_0.1.0.thlp" style="color:var(--blue)">dwg-tidy_0.1.0.thlp</a></td><td style="padding:8px">出图美化</td><td style="padding:8px">40 KB</td></tr>
+        <tr><td style="padding:8px"><a href="/dl/acad/dwg-slim_0.1.0.thlp" style="color:var(--blue)">dwg-slim_0.1.0.thlp</a></td><td style="padding:8px">DWG 瘦身</td><td style="padding:8px">52 KB</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="install" style="margin:48px 0 0;font-size:22px">安装</h3>
+  <div class="steps">
+    <div class="step"><div><h3>1. 放宿主</h3><p>先关掉 AutoCAD。打开 <code>%AppData%\Autodesk\ApplicationPlugins\</code>（在资源管理器地址栏粘贴这串回车），在里面新建文件夹 <code>THL.bundle</code>，把 <code>THL-Acad-Host_0.1.0.zip</code> 里的东西全部解压进去（里面直接看到 <code>PackageContents.xml</code> 就对了）。</p></div></div>
+    <div class="step"><div><h3>2. 打开 AutoCAD，第一次点「始终加载」</h3><p>宿主还没有数字签名，第一次会弹「安全性 - 未签名的可执行文件（THL.Acad.dll）」，点<b>「始终加载」</b>（点「加载」的话下次还会问）。之后功能区最右边出现「天河落」选项卡。不用 NETLOAD，也不用改 SECURELOAD。</p></div></div>
+    <div class="step"><div><h3>3. 装插件</h3><p>「天河落 → 插件中心 → 安装插件包…」，选下载的 <code>.thlp</code> 文件，装完按钮立刻出现在「已装插件」面板里，不用重启。命令行：<code>THL</code> 打开插件中心，<code>THLRUN 插件id</code> 运行插件。</p></div></div>
+  </div>
+  <p class="note" style="margin-top:18px">AutoCAD 版的已装插件、设置和 Revit 版互不影响（数据在 <code>%AppData%\Tianheluo\AutoCAD</code>）。遇到问题到 <a href="/contact" style="color:var(--blue)">交流群</a> 找 didi。</p>
+
+  <h3 style="margin:48px 0 0;font-size:22px">支持哪些版本</h3>
+  <div class="panel" style="margin-top:16px;overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead><tr><th style="text-align:left;padding:8px">AutoCAD</th><th style="text-align:left;padding:8px">.NET</th><th style="text-align:left;padding:8px">状态</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:8px">2025 / 2026（含基于 AutoCAD 的 Civil 3D 等）</td><td style="padding:8px">.NET 8</td><td style="padding:8px">已在 AutoCAD 2026 实机测试</td></tr>
+        <tr><td style="padding:8px">2021 ~ 2024</td><td style="padding:8px">.NET Framework 4.8</td><td style="padding:8px">按 2018 接口编译，向上兼容；还没有实机测试</td></tr>
+        <tr><td style="padding:8px">2018 ~ 2020</td><td style="padding:8px">.NET Framework 4.8（Win10 1903 以后自带）</td><td style="padding:8px">同上，还没有实机测试</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub" style="margin-top:14px">报审包的「图纸目录」页用 Excel 把你的目录模板打成 PDF，需要电脑上装有 Excel；没有 Excel 也能只合并报审表和图纸。宿主和插件源码见 <a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" style="color:var(--blue)">GitHub</a>。</p>
+</main>
+<footer id="foot">
+<div class="wrap">
+  <div><b>天河落 Tianheluo</b>面向 Revit 的插件宿主与应用商店。<br>支持 Revit 2020 / 2026。</div>
+  <div><b>产品</b><a href="/store">插件商店</a><a href="/install">安装指南</a><a href="/more">更多 · AutoCAD 插件</a><a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主源码</a><a href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a></div>
+  <div><b>联系与投稿</b><a href="mailto:jiajiabimer@gmail.com">jiajiabimer@gmail.com</a><a href="/contact">加微信 · 交流群</a><a href="/developers">开发者 · 提交插件</a><a href="/ai">AI 开发规范</a><a href="/privacy">隐私说明</a></div>
+  <div class="wx"><b>Revit 插件交流群</b><a href="/contact"><img src="/wechat-didi-sm.png" alt="微信二维码 didi" width="104" height="104" loading="lazy"></a><span>加微信 didi，拉你进群：提建议、反馈体验、投稿插件</span></div>
+  <div class="copy">© 2026 天河落 · Revit 是 Autodesk, Inc. 的商标，本站与 Autodesk 无关联。为改进网站，会记录访问 IP 与大致城市（保留 180 天，不出售、不分享），详见<a href="/privacy">隐私说明</a>。</div>
+</div></footer>
+<script src="/app.js?v=b25a0422"></script>
+<script src="/fx.js?v=98d17c07"></script>
+</body>
+</html>
