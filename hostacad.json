@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "released": "2026-12-01",
+  "notes": "",
+  "assets": {
+    "acad": {
+      "url": "/dl/acad/THL-Acad-Host_0.1.0.zip",
+      "file": "/dl/acad/THL-Acad-Host_0.1.0.zip",
+      "sha256": "ee76cba9c57865279f327a1e7f637613faa6554f0f445ce618e648dfc9d0cb37",
+      "size": 534236
+    }
+  },
+  "installer": {
+    "file": "/dl/acad/THL-AutoCAD-Setup.zip"
+  }
+}
