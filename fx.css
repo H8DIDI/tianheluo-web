@@ -988,3 +988,12 @@ h1.pt {
   .hud-open span, .hud-open kbd { display: none; }
   .hud-open { margin-left: auto; padding: 0 8px; }
 }
+
+/* 商店页：排行榜和分类按钮由脚本填充，先按实测高度占位，避免内容出来时整页往下跳（CLS） */
+.rank[data-limit="10"]:empty { min-height: 412px; }
+#chips:empty { min-height: 32px; }
+@media (max-width: 1150px) { #chips:empty { min-height: 74px; } }
+@media (max-width: 860px) { .rank[data-limit="10"]:empty { min-height: 742px; } }
+@media (max-width: 610px) { #chips:empty { min-height: 116px; } }
+@media (max-width: 400px) { #chips:empty { min-height: 158px; } }
+@media (max-width: 340px) { #chips:empty { min-height: 200px; } }
