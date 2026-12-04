@@ -61,6 +61,11 @@
 /daily / 301
 /download/ /install 301
 /plugins/duct-annotate /store 301
+# Bing 巡检补漏（2026-12-04）：故障排查旧路径、说明书旧路径、带分类的旧插件路径
+/troubleshooting /install 301
+/troubleshooting/* /install 301
+/manual /start 301
+/plugins/:cat/:slug /plugins/:slug 301
 /store/* /store 301
 /plugins /store 301
 /plugins/ /store 301
