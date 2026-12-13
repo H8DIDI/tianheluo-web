@@ -237,7 +237,9 @@ async function renderStore() {
       [0, ...YEARS].map((y) => { const n = countFor(y); return `<button class="chip ${y === year ? "on" : ""}${n ? "" : " dim"}" data-y="${y}">${y || "全部"}<small>${n}</small></button>`; }).join("") +
       `</div><div class="frow"><span class="flabel">功能分类</span>` +
       ["", ...cats].map((c) => `<button class="chip ${c === cat ? "on" : ""}" data-c="${esc(c)}">${c ? esc(c) : "全部"}</button>`).join("") + `</div>`;
-    sorts.innerHTML = [["hot", "最热"], ["new", "最新"], ["name", "名称"]].map(([k, t]) => `<button class="chip ${k === sort ? "on" : ""}" data-s="${k}">${t}</button>`).join("");
+    const sortHtml = [["hot", "最热"], ["new", "最新"], ["name", "名称"]].map(([k, t]) => `<button class="chip ${k === sort ? "on" : ""}" data-s="${k}">${t}</button>`).join("");
+    if (sorts !== chips) sorts.innerHTML = sortHtml;
+    else chips.insertAdjacentHTML("beforeend", `<div class="frow"><span class="flabel">排序</span>${sortHtml}</div>`);   // 旧版页面没有排序行
     const q = qRaw.trim().toLowerCase();
     const list = all.filter(({ p, years }) =>
       (!year || years.has(year)) && (!cat || p.category === cat) &&
