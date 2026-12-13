@@ -1411,3 +1411,14 @@ em.hs { color: #34d399; }
 .tag.ver { color: var(--mute); }
 @media (max-width: 920px) { .sgrid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 580px) { .sgrid { grid-template-columns: 1fr; } .flabel { width: 100%; } }
+
+/* 下载宿主后的右下角提示 */
+.dltip { position: fixed; right: 18px; bottom: 18px; z-index: 90; max-width: 340px; display: flex; flex-direction: column; gap: 6px;
+  padding: 14px 34px 14px 16px; border-radius: 12px; background: rgba(12, 20, 38, .96); border: 1px solid rgba(120, 160, 255, .35);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .45); font-size: 13px; line-height: 1.55; color: #c9d4ea;
+  opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.dltip.show { opacity: 1; transform: none; pointer-events: auto; }
+.dltip b { color: #fff; font-size: 14px; }
+.dltip a { color: var(--blue, #6aa8ff); }
+.dltip button { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: #8a96b0; font-size: 18px; cursor: pointer; }
+@media (max-width: 580px) { .dltip { left: 12px; right: 12px; max-width: none; } }

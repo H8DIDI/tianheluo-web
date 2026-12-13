@@ -269,7 +269,26 @@
     else if (a.classList.contains("pc") || a.classList.contains("rk")) track("plugin_click", null, a.getAttribute("href"));
     else if (a.matches('a[href^="mailto:"], a[href*="github.com"], a[href="/contact"]')) track("contact_click", null, a.getAttribute("href"));
     else if (a.matches('a.btn.pri[href="/install"]')) track("install_click");
+    if (a.hasAttribute("data-host-dl")) hostDlTip();
   });
+
+  // 下载宿主后的提示：下一步怎么做，有问题去哪看
+  function hostDlTip() {
+    let tip = document.getElementById("hostDlTip");
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.id = "hostDlTip";
+      tip.className = "dltip";
+      tip.setAttribute("role", "status");
+      tip.innerHTML = '<b>正在下载 THL-Setup.exe</b><span>下载完成后先关闭 Revit，再双击安装；装好后 Revit 顶部会多一个「天河落」选项卡。</span>' +
+        '<a href="/install">遇到问题？看安装指南</a><button type="button" aria-label="关闭">×</button>';
+      tip.querySelector("button").addEventListener("click", () => tip.classList.remove("show"));
+      document.body.appendChild(tip);
+    }
+    tip.classList.add("show");
+    clearTimeout(hostDlTip.t);
+    hostDlTip.t = setTimeout(() => tip.classList.remove("show"), 9000);
+  }
 
   // 9c. 404 页面：记下访问的路径，以及来自本站的哪个页面（方便修正坏链接）
   if (document.body && document.body.hasAttribute("data-404")) {
