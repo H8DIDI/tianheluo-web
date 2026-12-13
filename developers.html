@@ -185,7 +185,7 @@
         </div>
       </div>
       <div class="shot-grid">
-        <figure class="shot"><img src="/img/dev/14-wb-thlp-delivery.webp" width="1320" height="905" alt="WorkBuddy 通过 Revit 2020-2026 API 校验并交付 wall-type-length_0.1.0.thlp" loading="lazy"><figcaption><span>平台校验通过（逐项核对 2020–2026 API），直接交付单文件 .thlp</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/14-wb-thlp-delivery.webp" width="1320" height="639" alt="WorkBuddy 通过 Revit 2020-2026 API 校验并交付 wall-type-length_0.1.0.thlp" loading="lazy"><figcaption><span>平台校验通过（逐项核对 2020–2026 API），直接交付单文件 .thlp</span><span class="zm">点击放大</span></figcaption></figure>
       </div>
     </article>
 
@@ -194,13 +194,13 @@
       <div class="gstep-head">
         <div class="gstep-num">04</div>
         <div>
-          <h3>在 Revit 插件中心「安装插件包…」装上即用（无需重启 Revit）</h3>
-          <p class="gdesc">在 Revit 功能区打开 <b>「天河落 → 插件中心」</b>，点击右下角 <b>「安装插件包…」</b> 选中刚才生成的 <code>.thlp</code>。自制插件没有天河落官方签名，会弹出「未经审核的插件」安全确认框，确认来源是自己刚做的包后点 <b>「是(Y)」</b>。装好后底部立即提示热加载生效，无需重启 Revit。</p>
+          <h3>在 Revit 插件中心「安装插件包…」直接装上即用（免重启、无弹窗）</h3>
+          <p class="gdesc">在 Revit（以下演示为 <b>Revit 2025.5</b>）功能区打开 <b>「天河落 → 插件中心」</b>，点击右下角 <b>「安装插件包…」</b> 选中刚才生成的 <code>.thlp</code> 并点 <b>「打开」</b>。<b>宿主 0.2.8 起已取消自制插件的「未经审核」确认弹窗</b>，选好即直接装好，底栏立即提示热加载生效与「申请上架」入口，无需重启 Revit（若使用更老版本宿主弹出提示，点「是」即可；被篡改签名不匹配的包仍会被拒绝）。</p>
         </div>
       </div>
       <div class="shot-grid cols2">
-        <figure class="shot"><img src="/img/dev/15-revit-install-thlp.webp" width="1122" height="891" alt="在插件中心点击安装插件包并确认未经审核的插件安全弹窗" loading="lazy"><figcaption><span>点右下角「安装插件包…」选择 .thlp，安全弹窗点「是」</span><span class="zm">点击放大</span></figcaption></figure>
-        <figure class="shot"><img src="/img/dev/16-revit-installed-card.webp" width="1122" height="891" alt="新插件墙类型长度统计立即出现在已安装列表，显示运行和申请上架按钮" loading="lazy"><figcaption><span>免重启立刻出现在「已安装」，自带「运行」与「申请上架」</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/15-revit-install-thlp.webp" width="1280" height="1021" alt="在 Revit 2025 插件中心点安装插件包并选中 wall-type-length_0.1.0.thlp 直接安装" loading="lazy"><figcaption><span>点右下角「安装插件包…」选中 .thlp 点「打开」，直接安装无弹窗</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/16-revit-installed-card.webp" width="1122" height="891" alt="新插件墙类型长度统计免重启直接出现在 Revit 2025 插件中心已安装列表" loading="lazy"><figcaption><span>免重启立刻出现在「已安装」，自带「运行」与「申请上架」</span><span class="zm">点击放大</span></figcaption></figure>
       </div>
     </article>
 
@@ -214,7 +214,7 @@
         </div>
       </div>
       <div class="shot-grid cols2">
-        <figure class="shot"><img src="/img/dev/17-revit-live-result.webp" width="762" height="411" alt="墙类型长度统计在 Revit 2020 三维视图中的真实运行结果弹窗" loading="lazy"><figcaption><span>在 Revit 2020 示例三维模型中一键运行，零报错输出 9 种墙型 393.211 m 汇总</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/17-revit-live-result.webp" width="762" height="411" alt="墙类型长度统计在 Revit 2025.5 Snowdon Towers 三维视图中的真实运行结果弹窗" loading="lazy"><figcaption><span>在 Revit 2025.5 示例建筑中一键运行，零报错统计 49 种墙型共 1103 段（3791.530 m）</span><span class="zm">点击放大</span></figcaption></figure>
         <figure class="shot"><img src="/img/dev/18-revit-submit-dialog.webp" width="702" height="689" alt="点击申请上架弹出的一键投稿窗口" loading="lazy"><figcaption><span>点击「申请上架」自动带出署名与说明，一键提交审核</span><span class="zm">点击放大</span></figcaption></figure>
       </div>
     </article>
@@ -237,7 +237,7 @@
         </div>
       </div>
       <div class="shot-grid">
-        <figure class="shot"><img src="/img/dev/01-revit-ribbon.webp" width="1440" height="771" alt="Revit 功能区天河落选项卡、插件中心按钮与已装插件槽位" loading="lazy"><figcaption><span>功能区「天河落」选项卡结构：插件中心 + 已装插件快捷按钮</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/01-revit-ribbon.webp" width="1440" height="795" alt="Revit 功能区天河落选项卡、插件中心按钮与已装插件槽位" loading="lazy"><figcaption><span>功能区「天河落」选项卡结构：插件中心 + 已装插件快捷按钮</span><span class="zm">点击放大</span></figcaption></figure>
       </div>
     </article>
 
@@ -342,9 +342,9 @@
         </div>
       </div>
       <div class="shot-grid cols3">
-        <figure class="shot"><img src="/img/dev/06-egg-bit.webp" width="1280" height="828" alt="彩蛋启动时的绿色 CRT 跨版本 API 自检屏" loading="lazy"><figcaption><span>① 10 项 Revit 跨版本自检全绿 PASS</span><span class="zm">放大</span></figcaption></figure>
-        <figure class="shot"><img src="/img/dev/07-egg-title.webp" width="1280" height="828" alt="像素空战标题开场与当前 Revit 示例建筑模型" loading="lazy"><figcaption><span>② 3 秒标题开场：直接加载当前 Revit 模型</span><span class="zm">放大</span></figcaption></figure>
-        <figure class="shot"><img src="/img/dev/08-egg-hangar.webp" width="1280" height="828" alt="像素机库选择座机画面（滑翔机与歼击机）" loading="lazy"><figcaption><span>③ 像素机库选座机：A/D 切换，J/回车起飞</span><span class="zm">放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/06-egg-bit.webp" width="1280" height="944" alt="Revit 2025 (.NET 10) 彩蛋绿色 CRT 跨版本 API 自检屏" loading="lazy"><figcaption><span>① Revit 2025 (.NET 10) 10 项自检全绿 PASS</span><span class="zm">放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/07-egg-title.webp" width="1280" height="944" alt="像素空战标题开场与当前 Revit 2025 Snowdon Towers 建筑模型" loading="lazy"><figcaption><span>② 3 秒标题开场：直接加载 Snowdon Towers</span><span class="zm">放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/08-egg-hangar.webp" width="1280" height="944" alt="像素机库选择座机画面（滑翔机与歼击机）" loading="lazy"><figcaption><span>③ 像素机库选座机：A/D 切换，J/回车起飞</span><span class="zm">放大</span></figcaption></figure>
       </div>
     </article>
 
@@ -357,8 +357,8 @@
         </div>
       </div>
       <div class="shot-grid cols2">
-        <figure class="shot"><img src="/img/dev/09-egg-fly.webp" width="1280" height="828" alt="像素空战追尾视角在 Revit 示例建筑模型上空飞行" loading="lazy"><figcaption><span>追尾视角：在当前 Revit 三维模型上空飞行，左下角带实时雷达</span><span class="zm">点击放大</span></figcaption></figure>
-        <figure class="shot"><img src="/img/dev/10-egg-cockpit.webp" width="1280" height="828" alt="像素空战第一人称座舱视角与人工地平仪 HUD" loading="lazy"><figcaption><span>按空格切换到座舱视角：含人工地平仪、航向、高度与速度仪表</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/09-egg-fly.webp" width="1280" height="944" alt="像素空战追尾视角在 Revit 示例建筑模型上空飞行" loading="lazy"><figcaption><span>追尾视角：在当前 Revit 三维模型上空飞行，左下角带实时雷达</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/10-egg-cockpit.webp" width="1280" height="944" alt="像素空战第一人称座舱视角与人工地平仪 HUD" loading="lazy"><figcaption><span>按空格切换到座舱视角：含人工地平仪、航向、高度与速度仪表</span><span class="zm">点击放大</span></figcaption></figure>
       </div>
 
       <table class="key-table">
@@ -387,8 +387,8 @@
       <p>Revit 功能区「已装插件」最多直接展示排在前 12 位的已启用插件。打开「插件中心 → 排序」把常用插件置顶或上移后保存，或在插件中心直接搜索并点「运行」。</p>
     </div>
     <div class="faq-item">
-      <h4>安装 .thlp 时提示「未经审核的插件」安全吗？</h4>
-      <p>官方商店的插件均带天河落签名；自己用 AI 写的或同事发来的 <code>.thlp</code> 没有官方签名，因此宿主会弹出确认提示。确认是自己生成的包后点「是」即可。</p>
+      <h4>安装自己用 WorkBuddy 做的 .thlp 会弹安全拦截吗？</h4>
+      <p>宿主 0.2.8 起，自己用 AI 制作的未签名 <code>.thlp</code> 在「安装插件包…」选中后直接安装，不再弹「未经审核」确认框打断创作；但被篡改签名不匹配的包仍会拒绝，商店下载仍只接受官方签名包。如用较老宿主弹出确认框，点「是」或升级宿主即可。</p>
     </div>
     <div class="faq-item">
       <h4>看不到「申请上架」按钮怎么办？</h4>
