@@ -6,7 +6,7 @@ const MATURITY_NOTE = {
   beta: "做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。",
 };
 const matTag = (p) => { const m = MATURITY[p.maturity] ? p.maturity : "beta"; return `<span class="tag m-${m}" title="${esc(MATURITY_NOTE[m])}">${MATURITY[m]}</span>`; };
-const CAT_COLOR = { "井大样出图": "#818CF8", "井与管线": "#3FA9FF", "结构与算量": "#10B981", "图纸视图": "#06B6D4", "导出": "#F59E0B" };
+const CAT_COLOR = { "井大样出图": "#818CF8", "井与管线": "#3FA9FF", "管线调整": "#14B8A6", "结构与算量": "#10B981", "图纸视图": "#06B6D4", "导出": "#F59E0B", "模型维护": "#A78BFA" };
 // 全站插件累计下载低于这个数时，热榜还没有参考价值：标题改为“精选上架”，不再展示“还没有数据”的提示语
 const COLD_THRESHOLD = 50;
 // 插件详情页网址。用函数拼接，避免搜索引擎把 JS 里的字面量当成真实链接去抓取（会得到一个 404）
@@ -78,20 +78,20 @@ function hl(text, p) {
 const pitchHtml = (p, big) => p.pitch ? `<div class="pitch${big ? " big" : ""}"><b class="pv">${esc(p.pitch.verb)}</b><span class="po">${esc(p.pitch.obj)}</span><i aria-hidden="true">→</i><span class="pr">${esc(p.pitch.result)}</span></div>` : "";
 const useTags = (p) => p.pitch ? `<span class="tag how" title="${esc((LEX.how || {})[p.pitch.how] || "")}">${esc(p.pitch.how)}</span><span class="tag safe s-${SAFE_CLS[p.pitch.safe] || "ud"}" title="${esc((LEX.safeNote || {})[p.pitch.safe] || "")}">${esc(p.pitch.safe)}</span>` : "";
 
-// opts.r2020：这是 2020 清单里的条目；opts.has2026 / opts.has2020：对应版本里有没有同一个插件
+// opts.years：这个插件能在哪些 Revit 年份用（两份清单合并后的结果）；opts.dl2020：只有 Revit 2018~2024 清单里有，没有详情页
 function card(p, st, opts = {}) {
   const n = total(st, p.id);
-  // 2020 条目：2026 也有同一插件就进详情页（介绍一样）；2020 独有的直接下载插件包
-  const href = opts.r2020 && !(opts.has2026 && opts.has2026.has(p.id)) ? `/api/dl/r2020-${encodeURIComponent(p.id)}` : pageUrl(p.id);
-  const ver = opts.r2020 ? '<span class="tag">Revit 2020</span>' : (opts.has2020 && opts.has2020.has(p.id) ? '<span class="tag" title="Revit 2020 宿主的商店里也有">也支持 2020</span>' : "");
+  const href = opts.dl2020 ? `/api/dl/r2020-${encodeURIComponent(p.id)}` : pageUrl(p.id);
+  const ver = opts.years && opts.years.size ? `<span class="tag ver" title="能在这些 Revit 版本里用">Revit ${esc(yearsText(opts.years))}</span>` : "";
+  const catTag = opts.years ? "" : `<span class="tag">${esc(p.category)}</span>`;   // 商店里已按分类分组，卡片上不再重复
   return `
-  <a class="pc" href="${href}"${href.startsWith("/api/") ? ' title="下载插件包（也可以在 Revit 2020 的「天河落 → 插件中心」里一键安装）"' : ""}>
+  <a class="pc" href="${href}"${href.startsWith("/api/") ? ' title="下载插件包（也可以在 Revit 的「天河落 → 插件中心」里一键安装）"' : ""}>
     <div class="top">${badge(p, 44)}
       <h3>${esc(p.name)}<small>${esc(p.en)}</small></h3></div>
     ${pitchHtml(p)}
     <p>${hl(p.summary, p)}</p>
     <div class="meta">${useTags(p)}${matTag(p)}
-      <span class="tag">${esc(p.category)}</span>${ver}${p.tier === "community" ? '<span class="tag community">社区</span>' : ""}${n > 0 ? `<span class="tag dl">⬇ ${fmt(n)}</span>` : ""}</div>
+      ${catTag}${ver}${p.tier === "community" ? '<span class="tag community">社区</span>' : ""}${n > 0 ? `<span class="tag dl">⬇ ${fmt(n)}</span>` : ""}</div>
   </a>`;
 }
 
@@ -153,64 +153,123 @@ async function renderFeatured() {
   box.innerHTML = plugins.filter((p) => p.status !== "planned").map((p) => card(p, st)).join("");
 }
 
-// 商店：筛选 + 排序。状态写进网址（?cat=…&q=…&sort=…），复制链接发给别人就是同一个筛选结果。
+// ---- Revit 年份：插件清单里 revit 字段的写法同 plugin.json（"2026"、"2020,2026"、"2018-2026"、"2024+"） ----
+const YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+function parseYears(spec) {
+  const out = new Set();
+  for (const part of String(spec || "2026").split(",")) {
+    const m = part.trim().match(/^(\d{4})(?:(\+)|-(\d{4}))?$/);
+    if (!m) continue;
+    const a = +m[1], b = m[2] ? 2026 : +(m[3] || m[1]);
+    for (let y = a; y <= b; y++) if (YEARS.includes(y)) out.add(y);
+  }
+  return out;
+}
+// [2018..2026] → "2018–2026"；[2020, 2026] → "2020 · 2026"
+function yearsText(ys) {
+  const s = [...ys].sort((a, b) => a - b), parts = [];
+  for (let i = 0; i < s.length;) {
+    let j = i;
+    while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++;
+    parts.push(j - i >= 2 ? `${s[i]}–${s[j]}` : s.slice(i, j + 1).join(" · "));
+    i = j + 1;
+  }
+  return parts.join(" · ");
+}
+
+// 商店：版本筛选 + 按功能分组 + 搜索 + 排序。状态写进网址（?v=2020&cat=…&q=…&sort=…），复制链接发给别人就是同一个结果。
+// 两份清单合并成一份：plugins.json（Revit 2025/2026 宿主读）+ plugins2020.json（Revit 2018~2024 宿主读），按插件 id 合并年份。
 async function renderStore() {
   const box = document.getElementById("plist");
   if (!box) return;
   const [data26, data20, st] = await Promise.all([loadData(), loadData2020(), loadStats()]);
-  const groups = data26.groups;
-  const ids26 = new Set(data26.plugins.map((p) => p.id)), ids20 = new Set(data20.plugins.map((p) => p.id));
-  const params0 = new URLSearchParams(location.search);
-  let revit = params0.get("revit") === "2020" ? "2020" : "2026";
-  let plugins = revit === "2020" ? data20.plugins : data26.plugins;
-  const present = new Set([...data26.plugins, ...data20.plugins].map((p) => p.category));
-  const cats = ["全部", ...(groups || []).map((g) => g.name).filter((n) => present.has(n)), ...[...present].filter((n) => !(groups || []).some((g) => g.name === n))];
-  const qInput = document.getElementById("q");
+  box.className = "slist";   // 静态版是一张卡片网格；这里改成按分组的区块
+  const merged = new Map();
+  // 宿主只读自己那份清单：2025/2026 读 plugins.json，2018~2024 读 plugins2020.json，再按 revit 字段过滤
+  for (const [src, list] of [["26", data26.plugins], ["20", data20.plugins]]) {
+    for (const p of list || []) {
+      const ys = new Set([...parseYears(p.revit)].filter((y) => (src === "26" ? y >= 2025 : y <= 2024)));
+      if (!ys.size) continue;
+      const m = merged.get(p.id);
+      if (m) { ys.forEach((y) => m.years.add(y)); continue; }
+      merged.set(p.id, { p, years: ys, page: src === "26" });
+    }
+  }
+  const all = [...merged.values()];
+  const groups = [...(data26.groups || [])];
+  for (const g of data20.groups || []) if (!groups.some((x) => x.name === g.name)) groups.push(g);
+  const present = new Set(all.map((x) => x.p.category));
+  const cats = [...groups.map((g) => g.name).filter((n) => present.has(n)), ...[...present].filter((n) => !groups.some((g) => g.name === n))];
+  const gInfo = (name) => groups.find((g) => g.name === name) || { name, desc: "", color: CAT_COLOR[name] || "#3FA9FF" };
+
   const params = new URLSearchParams(location.search);
+  const v0 = +(params.get("v") || params.get("revit"));   // 兼容旧网址 ?revit=2020
+  let year = YEARS.includes(v0) ? v0 : 0;                    // 0 = 全部版本
+  let cat = cats.includes(params.get("cat")) ? params.get("cat") : "";
   const defaultSort = Object.keys(st.plugins || {}).length ? "hot" : "new";
-  let cat = cats.includes(params.get("cat")) ? params.get("cat") : "全部";
   let sort = ["hot", "new", "name"].includes(params.get("sort")) ? params.get("sort") : defaultSort;
   let qRaw = params.get("q") || "";
+  const qInput = document.getElementById("q");
   qInput.value = qRaw;
   const chips = document.getElementById("chips");
+  const sorts = document.getElementById("sorts") || chips;
   const syncUrl = () => {
     const u = new URLSearchParams();
-    if (revit === "2020") u.set("revit", "2020");
-    if (cat !== "全部") u.set("cat", cat);
+    if (year) u.set("v", year);
+    if (cat) u.set("cat", cat);
     if (qRaw.trim()) u.set("q", qRaw.trim());
     if (sort !== defaultSort) u.set("sort", sort);
     const qs = u.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
   };
+  const countFor = (y) => all.filter((x) => !y || x.years.has(y)).length;
+  const sorter = (a, b) => sort === "hot" ? total(st, b.p.id) - total(st, a.p.id) || a.p.name.localeCompare(b.p.name)
+    : sort === "new" ? (b.p.date || "").localeCompare(a.p.date || "") || a.p.name.localeCompare(b.p.name)
+    : a.p.name.localeCompare(b.p.name);
   let lastCount = 0, searchTimer = 0;   // 当前结果数（埋点用）
   const draw = () => {
-    plugins = revit === "2020" ? data20.plugins : data26.plugins;
-    const tEl = document.querySelector("[data-store-title]"), sEl = document.querySelector("[data-store-sub]");
-    if (tEl) tEl.textContent = `适配 Revit ${revit} 的插件`;
-    if (sEl) sEl.textContent = revit === "2020"
-      ? "Revit 2020 宿主的商店：只列能在 Revit 2020 里运行的插件（.NET Framework 版，大多标「试用」）。装好宿主后在「天河落 → 插件中心」里一键安装。"
-      : "所有插件都在 Revit 2026 上开发和测试。下面可以切换到 Revit 2020。";
-    chips.innerHTML = [["2026", "Revit 2026"], ["2020", "Revit 2020"]].map(([k, t]) => `<button class="chip ${k === revit ? "on" : ""}" data-r="${k}">${t}</button>`).join("") +
-      `<span class="chip-sep"></span>` + cats.map((c) => `<button class="chip ${c === cat ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("") +
-      `<span class="chip-sep"></span>` +
-      [["hot", "最热"], ["new", "最新"], ["name", "名称"]].map(([k, t]) => `<button class="chip ${k === sort ? "on" : ""}" data-s="${k}">${t}</button>`).join("");
+    const sEl = document.querySelector("[data-store-sub]");
+    if (sEl) sEl.textContent = year
+      ? `只显示能在 Revit ${year} 里用的插件，共 ${countFor(year)} 个。装好宿主后在 Revit 的「天河落 → 插件中心」里一键安装。`
+      : "按 Revit 版本筛选，只看你的 Revit 能用的插件。装好宿主后在 Revit 的「天河落 → 插件中心」里一键安装。";
+    chips.innerHTML =
+      `<div class="frow"><span class="flabel">Revit 版本</span>` +
+      [0, ...YEARS].map((y) => { const n = countFor(y); return `<button class="chip ${y === year ? "on" : ""}${n ? "" : " dim"}" data-y="${y}">${y || "全部"}<small>${n}</small></button>`; }).join("") +
+      `</div><div class="frow"><span class="flabel">功能分类</span>` +
+      ["", ...cats].map((c) => `<button class="chip ${c === cat ? "on" : ""}" data-c="${esc(c)}">${c ? esc(c) : "全部"}</button>`).join("") + `</div>`;
+    sorts.innerHTML = [["hot", "最热"], ["new", "最新"], ["name", "名称"]].map(([k, t]) => `<button class="chip ${k === sort ? "on" : ""}" data-s="${k}">${t}</button>`).join("");
     const q = qRaw.trim().toLowerCase();
-    const list = plugins.filter((p) =>
-      (cat === "全部" || p.category === cat) &&
-      [p.name, p.en, p.summary, ...(p.aliases || []), ...(p.pitch ? [p.pitch.verb, p.pitch.obj, p.pitch.result] : [])].join(" ").toLowerCase().includes(q));
-    list.sort((a, b) => sort === "hot" ? total(st, b.id) - total(st, a.id) || a.name.localeCompare(b.name)
-      : sort === "new" ? (b.date || "").localeCompare(a.date || "") || a.name.localeCompare(b.name)
-      : a.name.localeCompare(b.name));
-    const opts = revit === "2020" ? { r2020: true, has2026: ids26 } : { has2020: ids20 };
-    box.innerHTML = list.length ? list.map((p) => card(p, st, opts)).join("") : `<div class="empty">没有匹配的插件</div>`;
+    const list = all.filter(({ p, years }) =>
+      (!year || years.has(year)) && (!cat || p.category === cat) &&
+      [p.name, p.en, p.summary, p.category, ...(p.aliases || []), ...(p.pitch ? [p.pitch.verb, p.pitch.obj, p.pitch.result] : [])].join(" ").toLowerCase().includes(q));
     lastCount = list.length;
+    if (!list.length) {
+      box.innerHTML = `<div class="empty">${year ? `Revit ${year} 暂时没有匹配的插件` : "没有匹配的插件"}</div>`;
+    } else {
+      // 按功能分组：分组顺序跟清单里的 groups 一致，组内按所选方式排序
+      box.innerHTML = (cat ? [cat] : cats).map((c) => {
+        const rows = list.filter((x) => x.p.category === c).sort(sorter);
+        if (!rows.length) return "";
+        const g = gInfo(c);
+        return `<section class="sgroup"><h2 class="sgh"><span class="gdot" style="background:${esc(g.color || "#3FA9FF")}"></span>${esc(c)}<small>${rows.length}</small></h2>` +
+          (g.desc ? `<p class="sgd">${esc(g.desc)}</p>` : "") +
+          `<div class="sgrid">${rows.map((x) => card(x.p, st, { years: x.years, dl2020: !x.page })).join("")}</div></section>`;
+      }).join("");
+    }
     syncUrl();
   };
-  chips.addEventListener("click", (e) => {
-    const c = e.target.dataset.c, s = e.target.dataset.s, rv = e.target.dataset.r;
-    if (c) cat = c; if (s) sort = s; if (rv) revit = rv;
-    if (c || s || rv) { draw(); if (window.thlTrack) window.thlTrack("store_filter", lastCount, c || s); }
-  });
+  const onChip = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const { c, s, y } = b.dataset;
+    if (c !== undefined) cat = c;
+    if (s) sort = s;
+    if (y !== undefined) year = +y;
+    draw();
+    if (window.thlTrack) window.thlTrack("store_filter", lastCount, y !== undefined ? "v" + (y || "all") : (c || s || "all"));
+  };
+  chips.addEventListener("click", onChip);
+  if (sorts !== chips) sorts.addEventListener("click", onChip);
   qInput.addEventListener("input", (e) => {
     qRaw = e.target.value; draw();
     clearTimeout(searchTimer);

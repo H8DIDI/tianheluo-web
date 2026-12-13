@@ -1392,3 +1392,22 @@ em.hs { color: #34d399; }
 .pc .pitch i, .gl li .pitch i { display: none; }
 .pc .pitch .pr { flex-basis: 100%; }
 .pc .pitch .pr::before { content: "→ "; color: var(--dim); }
+
+/* 商店：版本筛选两行 + 按功能分组的区块 */
+#chips { display: flex; flex-direction: column; gap: 6px; }
+.stools { flex-direction: column; align-items: stretch; gap: 6px; }
+.stools .search { margin-left: auto; }
+.frow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.flabel { color: var(--dim); font-size: 12px; width: 64px; flex-shrink: 0; }
+.chip small { margin-left: 5px; font-size: 11px; color: var(--dim); font-weight: 500; }
+.chip.on small { color: var(--mute); }
+.chip.dim { opacity: 0.45; }
+.slist { display: block; }
+.sgroup { margin: 0 0 38px; }
+.sgh { display: flex; align-items: center; gap: 10px; font-size: 19px; margin: 0 0 4px; }
+.sgh small { color: var(--dim); font-size: 13px; font-weight: 500; }
+.sgd { color: var(--mute); margin: 0 0 14px; font-size: 14px; }
+.sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tag.ver { color: var(--mute); }
+@media (max-width: 920px) { .sgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { .sgrid { grid-template-columns: 1fr; } .flabel { width: 100%; } }
