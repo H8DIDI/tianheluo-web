@@ -3,7 +3,7 @@
 Revit 插件宿主 + 共享插件商店的官网。**公开共享、非商业**，代码全部公开，供大家学习使用。
 
 - 纯静态站（无构建步骤）+ Cloudflare Pages Functions，部署到 Cloudflare Pages。
-- 宿主与插件源码、构建与发布工具：<https://github.com/H8DIDI/tianheluo-core>
+- 插件源码：<https://github.com/H8DIDI/tianheluo-core>
 
 ## 目录
 | 路径 | 作用 |
