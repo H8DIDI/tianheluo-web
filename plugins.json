@@ -30,6 +30,11 @@
       "name": "导出",
       "color": "#F59E0B",
       "desc": "批量导出 DWG / PDF / NWC。"
+    },
+    {
+      "name": "模型维护",
+      "color": "#A78BFA",
+      "desc": "任何项目通用的模型维护：清理重复图元、清除未使用项等。"
     }
   ],
   "maturity": {
@@ -905,6 +910,42 @@
         "obj": "管线",
         "result": "撤回最近一次绕行或打断",
         "how": "一键",
+        "safe": "可撤销"
+      }
+    },
+    {
+      "id": "model-cleanup",
+      "name": "模型清理瘦身",
+      "en": "model-cleanup",
+      "category": "模型维护",
+      "summary": "删掉「同一位置有相同实例」的重复图元，并按 Revit「清除未使用项」的清单清理未使用的族和类型；先预览确认，一次 Ctrl+Z 全部撤销。",
+      "description": "删掉「同一位置有相同实例」的重复图元，并按 Revit「清除未使用项」的清单清理未使用的族和类型；先预览确认，一次 Ctrl+Z 全部撤销。 带门窗依附的重复墙会保留，不会把门窗一起删掉；不处理其它警告，不保存文件。",
+      "features": [
+        "删除完全重叠的重复图元（只处理 Revit「相同实例」警告）",
+        "清除未使用的族和类型（与 Revit 清除未使用项同一份清单）",
+        "预览确认、单个事务、一次 Ctrl+Z 撤销"
+      ],
+      "version": "0.2.0",
+      "revit": "2018-2026",
+      "size": "8 KB",
+      "status": "beta",
+      "sha256": "b8be599bc90dde898dd6fe01725860eddda4347277a9fc0cc0ed024f42279f9f",
+      "hostApi": 1,
+      "date": "2026-12-13",
+      "maturity": "beta",
+      "glyph": "清",
+      "color": "#A78BFA",
+      "tier": "community",
+      "author": "yz",
+      "license": "MIT",
+      "homepage": "",
+      "download": "/api/dl/model-cleanup",
+      "file": "/dl/model-cleanup_0.2.0.thlp",
+      "pitch": {
+        "verb": "清理",
+        "obj": "重复图元与未使用的族类型",
+        "result": "警告变少、文件变小",
+        "how": "对话框",
         "safe": "可撤销"
       }
     },
