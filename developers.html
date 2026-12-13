@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>开发者 — 用 AI 给 Revit 做插件并上架 | 天河落 THL</title>
-<meta name="description" content="公开宿主架构与插件规范：让你的 AI（ChatGPT、Claude 等，或 Revit MCP 工作流）按规范生成 Revit 插件，自查后发邮件投稿，审核后上架。宿主与网站源码在 GitHub 公开（MIT）。">
-<meta name="keywords" content="Revit二次开发,AI写Revit插件,Revit MCP,Revit API,pyRevit,IronPython,llms.txt,插件规范">
+<title>开发者与操作手册 — 用 WorkBuddy AI 给 Revit 做插件、插件中心指南与隐藏彩蛋 | 天河落 THL</title>
+<meta name="description" content="天河落 THL 开发者与宿主操作图文指南：用 WorkBuddy 官方技能 3 分钟生成跨版本 Revit .thlp 插件并一键申请上架；含插件中心全功能图文教程、通用 AI 开发规范、开源架构与连点 Logo 5 次触发的「像素空战」彩蛋玩法。">
+<meta name="keywords" content="Revit二次开发,WorkBuddy技能,AI写Revit插件,天河落插件开发,Revit插件宿主,Revit API,IronPython,thlp插件包,像素空战彩蛋">
 <link rel="canonical" href="https://tianheluo.com/developers">
 <meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
-<meta property="og:title" content="开发者 — 用 AI 给 Revit 做插件并上架 | 天河落 THL"><meta property="og:description" content="公开宿主架构与插件规范：让你的 AI（ChatGPT、Claude 等，或 Revit MCP 工作流）按规范生成 Revit 插件，自查后发邮件投稿，审核后上架。宿主与网站源码在 GitHub 公开（MIT）。">
+<meta property="og:title" content="开发者与操作手册 — 用 AI 给 Revit 做插件并上架 | 天河落 THL"><meta property="og:description" content="WorkBuddy 官方技能全图文开发实战（生成 .thlp → 插件中心热安装 → 一键申请上架）、宿主插件中心操作指南、开源架构与隐藏彩蛋「像素空战」。">
 <meta property="og:url" content="https://tianheluo.com/developers"><meta property="og:image" content="https://tianheluo.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#06080E">
@@ -20,6 +20,73 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
+<style>
+/* 本页图文教程增强样式（完全遵循 style.css v4 天河深海星轨变量） */
+.dev-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.dev-toc a{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;font-size:13px;font-weight:500;color:var(--mute);background:rgba(255,255,255,.035);border:1px solid var(--line);transition:all .16s ease}
+.dev-toc a:hover{color:#fff;border-color:var(--line2);background:rgba(63,169,255,.1);transform:translateY(-1px)}
+.dev-toc a .dot{width:6px;height:6px;border-radius:50%;background:var(--brand-light)}
+.dev-toc a.egg-pill .dot{background:var(--amber)}
+
+.wb-banner{margin-top:28px;padding:24px 26px;border-radius:16px;background:linear-gradient(135deg,rgba(22,104,220,.16) 0%,rgba(15,21,35,.92) 55%,rgba(10,14,23,.96) 100%);border:1px solid rgba(63,169,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px -20px rgba(0,0,0,.75);display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.wb-banner .wb-info{flex:1;min-width:260px}
+.wb-banner .wb-badge{display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1 var(--mono);color:#9FD4FF;background:rgba(63,169,255,.14);border:1px solid rgba(63,169,255,.3);padding:5px 10px;border-radius:99px;margin-bottom:10px}
+.wb-banner h3{font-size:19px;color:#fff;margin-bottom:6px;letter-spacing:-.015em}
+.wb-banner p{color:#cbd5e1;font-size:14px;line-height:1.65}
+.wb-banner .wb-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.guide-list{display:grid;gap:22px;margin-top:28px}
+.gstep{background:linear-gradient(180deg,rgba(15,21,35,.84) 0%,rgba(10,14,23,.95) 100%);border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:inset 0 1px 0 var(--rim),0 14px 36px -20px rgba(0,0,0,.7);transition:border-color .2s ease}
+.gstep:hover{border-color:var(--line2)}
+.gstep-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.gstep-num{flex:none;min-width:34px;height:34px;padding:0 9px;border-radius:9px;display:grid;place-items:center;font:700 13px var(--mono);color:#fff;background:linear-gradient(135deg,rgba(63,169,255,.28),rgba(22,104,220,.35));border:1px solid rgba(63,169,255,.42)}
+.gstep-num.amber{background:linear-gradient(135deg,rgba(245,158,11,.28),rgba(217,119,6,.32));border-color:rgba(245,158,11,.45);color:#fde68a}
+.gstep h3{font-size:17.5px;color:#fff;line-height:1.35;margin-bottom:5px;letter-spacing:-.01em}
+.gstep .gdesc{color:var(--mute);font-size:14.2px;line-height:1.7}
+.gstep .gdesc b,.gstep .gdesc strong{color:#f1f5f9;font-weight:600}
+.gstep .gdesc a{color:var(--brand-light);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(63,169,255,.35)}
+
+.shot-grid{display:grid;gap:16px;margin-top:16px}
+.shot-grid.cols2{grid-template-columns:repeat(2,1fr)}
+.shot-grid.cols3{grid-template-columns:repeat(3,1fr)}
+.shot{margin:0;background:#050811;border:1px solid rgba(255,255,255,.09);border-radius:12px;overflow:hidden;box-shadow:0 12px 30px -16px rgba(0,0,0,.85);transition:border-color .2s ease,transform .2s ease;cursor:zoom-in}
+.shot:hover{border-color:rgba(63,169,255,.42);transform:translateY(-2px)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:10px 14px;font-size:12.5px;color:var(--mute);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.018)}
+.shot figcaption span.zm{color:var(--dim);font:500 11px var(--mono);flex:none}
+
+.shot.narrow{max-width:740px}
+.shot.medium{max-width:920px}
+
+.key-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13.8px;background:rgba(5,8,17,.6);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.key-table th,.key-table td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.key-table th{color:#e2e8f0;font-weight:600;background:rgba(255,255,255,.03)}
+.key-table td{color:var(--mute)}
+.key-table tr:last-child td{border-bottom:0}
+.key-table kbd{display:inline-block;padding:2px 8px;border-radius:6px;font:600 12px/1.4 var(--mono);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.faq-item{background:linear-gradient(180deg,rgba(15,21,35,.8),rgba(10,14,23,.94));border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.faq-item h4{font-size:14.5px;color:#fff;margin-bottom:7px;font-weight:600}
+.faq-item p{font-size:13.5px;color:var(--mute);line-height:1.65}
+.faq-item{min-width:0}
+.faq-item code,.gstep .gdesc code{overflow-wrap:anywhere}
+
+.sec-anchor{scroll-margin-top:84px}
+
+/* 点击放大灯箱 */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(3,5,10,.9);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb figure{max-width:min(1440px,95vw);max-height:92vh;margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb img{max-width:100%;max-height:84vh;border-radius:12px;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 80px rgba(0,0,0,.85)}
+.lb figcaption{color:#cbd5e1;font-size:13.5px;text-align:center}
+.lb-close{position:fixed;top:18px;right:22px;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(15,21,35,.85);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+
+@media (max-width:860px){
+  .shot-grid.cols2,.shot-grid.cols3,.faq-grid{grid-template-columns:1fr}
+  .gstep{padding:18px}
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "开发者", "item": "https://tianheluo.com/developers"}]}]}</script>
 </head>
 <body>
@@ -37,68 +104,310 @@
   <button class="hud-open" type="button" data-hud aria-label="搜索插件与页面（Ctrl+K）" title="搜索插件与页面（Ctrl K）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11.2 11.2 14.5 14.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
   <a class="btn sm pri" href="/api/dl/host-setup" download data-host-dl title="下载 THL-Setup.exe（约 11 MB）：先关闭 Revit，再双击安装">下载宿主</a>
 </div></header>
+
 <main>
+<!-- Hero -->
 <div class="wrap" style="padding-top:56px">
-  <div class="eyebrow">开发者</div>
-  <h1 class="pt">一个开放的 Revit 插件共享平台</h1>
-  <p class="sub">天河落公开了宿主的架构和插件规范。让你自己的 AI 读完规范，就能做出能在天河落里运行的 Revit 插件，发给我们审核后上架，所有人都能一键安装。非商用、公开共享。</p>
-  <div class="cta" style="justify-content:flex-start">
-    <a class="btn pri" href="/tianheluo-ai-spec.txt" download>⬇ 下载 AI 说明书（txt）</a>
-    <a class="btn" href="/ai">在线阅读</a>
-    <a class="btn" href="/ai.md">Markdown 原文</a>
+  <div class="eyebrow">开发者与操作手册</div>
+  <h1 class="pt">用 AI 3 分钟做出 Revit 插件并一键上架</h1>
+  <p class="sub">天河落是一个支持 <b>Revit 2018–2026</b> 的开源插件宿主与共享商店。现在可以直接用 <b>WorkBuddy 官方技能</b>一句话生成跨版本 <code>.thlp</code> 插件包，在插件中心装上即用、一键申请上架；也可以把开发规范交给任何你顺手的 AI。</p>
+  <div class="cta" style="justify-content:flex-start;flex-wrap:wrap">
+    <a class="btn pri" href="https://www.workbuddy.cn/share/asset?shareCode=iiTY1xzdYlhW7bK4GDbYrt&sig=RDb6f3qQHyZP5VZo" target="_blank" rel="noopener">一键获取 WorkBuddy 官方开发技能 ↗</a>
+    <a class="btn" href="/tianheluo-ai-spec.txt" download>⬇ 下载 AI 说明书（txt）</a>
+    <a class="btn" href="/ai">在线阅读规范</a>
+    <a class="btn" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub 源码</a>
   </div>
+
+  <nav class="dev-toc" aria-label="本页章节目录">
+    <a href="#workbuddy"><span class="dot"></span>01 WorkBuddy 技能开发实战</a>
+    <a href="#plugin-center"><span class="dot"></span>02 宿主与插件中心操作</a>
+    <a href="#other-ai"><span class="dot"></span>03 其他 AI 与通用提示词</a>
+    <a href="#arch"><span class="dot"></span>04 开源与宿主架构</a>
+    <a href="#easter-egg" class="egg-pill"><span class="dot"></span>05 隐藏彩蛋：像素空战</a>
+    <a href="#faq"><span class="dot"></span>常见问题</a>
+  </nav>
 </div>
 
-<section><div class="wrap">
-  <div class="eyebrow">开源 · 可学习</div>
-  <h2>宿主和网站的源码全部公开</h2>
-  <p class="sub">想看宿主怎么热加载插件、怎么在 Revit 里更新自己，或者想照着做自己的插件宿主，直接读源码（MIT 许可，非商业的共享项目）。</p>
-  <div class="cta" style="justify-content:flex-start">
-    <a class="btn pri" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主与工具源码</a>
-    <a class="btn" href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a>
+<!-- 第 1 篇：WorkBuddy 官方技能全图文开发实战 -->
+<section id="workbuddy" class="sec-anchor"><div class="wrap">
+  <div class="eyebrow">推荐路线 · 零配置出包</div>
+  <h2>在 WorkBuddy 用「天河落 Revit 插件开发」技能写插件</h2>
+  <p class="sub">官方技能（v1.1.0，认准蓝色水滴 Logo）已内置 Revit 2018–2026 真实 API 字典和 <code>validate.py</code> 自查器：逐项核对防止 AI 编造不存在的 API，通过后直接交付单个 <code>.thlp</code> 插件包，不用手动建目录、不用打 zip、也不用发邮件。</p>
+
+  <div class="wb-banner">
+    <div class="wb-info">
+      <div class="wb-badge">WORKBUDDY OFFICIAL SKILL · v1.1.0</div>
+      <h3>天河落 Revit 插件开发（官方蓝标技能）</h3>
+      <p>说出你想要的 Revit 小功能 → 自动写代码并逐个核对 Revit 2018–2026 真实 API → 自查通过后交付 <code>.thlp</code> → 在插件中心「安装插件包…」装上即用 → 卡片点「申请上架」一键投稿。</p>
+    </div>
+    <div class="wb-act">
+      <a class="btn pri" href="https://www.workbuddy.cn/share/asset?shareCode=iiTY1xzdYlhW7bK4GDbYrt&sig=RDb6f3qQHyZP5VZo" target="_blank" rel="noopener">在 WorkBuddy 打开技能 ↗</a>
+    </div>
+  </div>
+
+  <div class="guide-list">
+    <!-- Step 1 -->
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num">01</div>
+        <div>
+          <h3>获取并启用官方技能（认准蓝色水滴 Logo）</h3>
+          <p class="gdesc">直接点击上方 <a href="https://www.workbuddy.cn/share/asset?shareCode=iiTY1xzdYlhW7bK4GDbYrt&sig=RDb6f3qQHyZP5VZo" target="_blank" rel="noopener">WorkBuddy 技能分享链接</a> 一键导入；或在 WorkBuddy 客户端左侧进入 <b>「发现 → 插件」</b>，搜索 <b>「天河落」</b> 并切到 <b>「技能」</b> 标签页，认准带 <b>天河落蓝色水滴 Logo</b> 的 <b>「天河落 Revit 插件开发」v1.1.0</b>（开发者 <code>di-di</code>）。点开卡片后确认右上角开关开启，点击 <b>「去试试」</b> 即可开始。</p>
+        </div>
+      </div>
+      <div class="shot-grid cols2">
+        <figure class="shot"><img src="/img/dev/11-wb-find-skill.webp" width="1400" height="582" alt="在 WorkBuddy 搜索并找到蓝色水滴图标的天河落 Revit 插件开发技能" loading="lazy"><figcaption><span>在 WorkBuddy「发现 → 插件 → 技能」搜天河落，认准蓝色水滴 Logo</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/12-wb-skill-modal.webp" width="1200" height="1153" alt="天河落 Revit 插件开发 v1.1.0 详情弹窗与去试试按钮" loading="lazy"><figcaption><span>技能详情页：点击「去试试」或下方「试试这样用」示例模板</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+    </article>
+
+    <!-- Step 2 -->
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num">02</div>
+        <div>
+          <h3>用大白话描述你的 Revit 需求</h3>
+          <p class="gdesc">点击「去试试」后，输入框会自动挂载 <code>天河落 Revit 插件开发</code> 技能标签。建议在一句话里顺带说明 <b>只读还是改模型</b>、<b>你用的 Revit 年份（如 2020-2026）</b>、<b>署名与许可证（默认 MIT）</b>，这样 AI 不用追问就能直接一轮出包。</p>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot"><img src="/img/dev/13-wb-prompt-input.webp" width="1400" height="595" alt="在 WorkBuddy 输入框挂载技能并发送 Revit 插件开发需求" loading="lazy"><figcaption><span>自动挂载官方技能后，直接用自然语言描述想要的功能并发送</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+    </article>
+
+    <!-- Step 3 -->
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num">03</div>
+        <div>
+          <h3>自动核对跨版本真实 API，交付单个 <code>.thlp</code> 插件包</h3>
+          <p class="gdesc">AI 会自动生成 <code>plugin.json</code>、<code>script.py</code>、<code>README.md</code>、<code>LICENSE</code>，并运行 <code>validate.py</code> 对照 Revit 2018–2026 真实 API 字典逐项校验（发现编造 API 或跨版本差异会自动修好），最终只交付一个可直接安装的 <b><code>.thlp</code> 文件</b>（示例：<code>wall-type-length_0.1.0.thlp</code>）。</p>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot"><img src="/img/dev/14-wb-thlp-delivery.webp" width="1320" height="905" alt="WorkBuddy 通过 Revit 2020-2026 API 校验并交付 wall-type-length_0.1.0.thlp" loading="lazy"><figcaption><span>平台校验通过（逐项核对 2020–2026 API），直接交付单文件 .thlp</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+    </article>
+
+    <!-- Step 4 -->
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num">04</div>
+        <div>
+          <h3>在 Revit 插件中心「安装插件包…」装上即用（无需重启 Revit）</h3>
+          <p class="gdesc">在 Revit 功能区打开 <b>「天河落 → 插件中心」</b>，点击右下角 <b>「安装插件包…」</b> 选中刚才生成的 <code>.thlp</code>。自制插件没有天河落官方签名，会弹出「未经审核的插件」安全确认框，确认来源是自己刚做的包后点 <b>「是(Y)」</b>。装好后底部立即提示热加载生效，无需重启 Revit。</p>
+        </div>
+      </div>
+      <div class="shot-grid cols2">
+        <figure class="shot"><img src="/img/dev/15-revit-install-thlp.webp" width="1122" height="891" alt="在插件中心点击安装插件包并确认未经审核的插件安全弹窗" loading="lazy"><figcaption><span>点右下角「安装插件包…」选择 .thlp，安全弹窗点「是」</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/16-revit-installed-card.webp" width="1122" height="891" alt="新插件墙类型长度统计立即出现在已安装列表，显示运行和申请上架按钮" loading="lazy"><figcaption><span>免重启立刻出现在「已安装」，自带「运行」与「申请上架」</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+    </article>
+
+    <!-- Step 5 -->
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num">05</div>
+        <div>
+          <h3>点击「运行」现场试跑，满意后一键「申请上架」</h3>
+          <p class="gdesc">先在测试项目里点击卡片上的蓝色 <b>「运行」</b> 验证实际效果（如遇报错，把报错弹窗文本或日志发回 WorkBuddy 即可自动修复并出新版本覆盖安装）。试用满意后，直接点击插件卡片右侧的 <b>「申请上架」</b>，核对自动带出的署名与说明、选填邮箱并点 <b>「提交申请」</b>，源码会直接发给作者审核并署名上架到官方商店。</p>
+        </div>
+      </div>
+      <div class="shot-grid cols2">
+        <figure class="shot"><img src="/img/dev/17-revit-live-result.webp" width="762" height="411" alt="墙类型长度统计在 Revit 2020 三维视图中的真实运行结果弹窗" loading="lazy"><figcaption><span>在 Revit 2020 示例三维模型中一键运行，零报错输出 9 种墙型 393.211 m 汇总</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/18-revit-submit-dialog.webp" width="702" height="689" alt="点击申请上架弹出的一键投稿窗口" loading="lazy"><figcaption><span>点击「申请上架」自动带出署名与说明，一键提交审核</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+    </article>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="eyebrow">三步成为贡献者</div>
-  <h2>让 AI 帮你做，发邮件上架</h2>
+<!-- 第 2 篇：宿主与插件中心全功能操作 -->
+<section id="plugin-center" class="sec-anchor" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">宿主操作指南</div>
+  <h2>天河落功能区与插件中心全功能演示</h2>
+  <p class="sub">装一次宿主（<a href="/install" style="color:var(--brand-light)">查看安装指南</a>），后续所有插件的下载、运行、排序、停用、卸载和热更新都在 Revit 里完成，改脚本或升级版本全程不用重启 Revit。</p>
+
+  <div class="guide-list">
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num">01</div>
+        <div>
+          <h3>功能区「天河落」选项卡与快捷槽位</h3>
+          <p class="gdesc">重启 Revit 后，顶部功能区出现 <b>「天河落」</b> 选项卡：左侧 <b>「插件中心」</b> 是管理总入口；右侧 <b>「已装插件」</b> 面板会把排在最前的已启用插件直接做成大图标按钮（最多 12 个直接槽位），点一下就热加载执行。</p>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot"><img src="/img/dev/01-revit-ribbon.webp" width="1440" height="771" alt="Revit 功能区天河落选项卡、插件中心按钮与已装插件槽位" loading="lazy"><figcaption><span>功能区「天河落」选项卡结构：插件中心 + 已装插件快捷按钮</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+    </article>
+
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num">02</div>
+        <div>
+          <h3>插件中心「已安装」：搜索、热运行、一键全部更新与反馈</h3>
+          <p class="gdesc">顶部搜索框支持按名称、分类、简介实时过滤（按回车直接运行第一项）；底栏提供 <b>「检查更新」</b>、有新版时自动亮起的蓝色 <b>「全部更新」</b>、直达作者的 <b>「反馈」</b>，以及导入本地包的 <b>「安装插件包…」</b>。</p>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot medium"><img src="/img/dev/02-plugin-center-installed.webp" width="1122" height="891" alt="天河落插件中心已安装界面功能区标注" loading="lazy"><figcaption><span>插件中心「已安装」页：搜索筛选、排序、单插件控制与底部工具栏</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+    </article>
+
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num">03</div>
+        <div>
+          <h3>「商店」一键下载安装 &amp; 「排序」自定义功能区顺序</h3>
+          <p class="gdesc">切到 <b>「商店」</b> 页可直接浏览全部官方与社区插件，点蓝色 <b>「安装」</b> 即刻下载并热安装；回到「已安装」点右上角 <b>「排序」</b>，可用 <b>置顶 / 上移 / 下移 / 置底 / 按名称排</b>（或 <code>Ctrl + ↑ / ↓</code>）决定哪些常用插件优先排到功能区最前面。</p>
+        </div>
+      </div>
+      <div class="shot-grid cols2">
+        <figure class="shot"><img src="/img/dev/03-plugin-center-store.webp" width="1122" height="891" alt="插件中心商店页一键下载热安装" loading="lazy"><figcaption><span>商店页：查看下载量与简介，点「安装」热加载免重启</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/04-plugin-center-sort.webp" width="762" height="815" alt="插件中心排序弹窗自定义功能区槽位顺序" loading="lazy"><figcaption><span>排序窗口：把最常用插件置顶，保存后功能区立刻同步</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- 第 3 篇：使用其他 AI 与通用提示词（保留原页精华） -->
+<section id="other-ai" class="sec-anchor" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">通用路线 · 兼容任意 AI</div>
+  <h2>使用 ChatGPT、Claude、DeepSeek 等其他 AI 开发</h2>
   <div class="grid3">
-    <div class="card"><div class="n">01</div><h3>把说明书交给你的 AI</h3><p><b>下载 <a href="/tianheluo-ai-spec.txt" download style="color:var(--blue)">txt 说明书</a>，上传或粘贴给你的 AI</b>（ChatGPT、Claude、DeepSeek、豆包等都可以，它不需要联网）。然后告诉它你想要什么插件，它会按规范写出完整文件。</p></div>
-    <div class="card"><div class="n">02</div><h3>本地试用并自查</h3><p>放进 <code>%APPDATA%\Tianheluo\plugins\</code> 在 Revit 里试；运行 <a href="/tools/validate.py" style="color:var(--blue)">validate.py</a> 自查（单文件，零依赖）。</p></div>
-    <div class="card"><div class="n">03</div><h3>发邮件给我们</h3><p>把插件压缩成 zip，发到 <b>jiajiabimer@gmail.com</b>。我们人工审核源码，通过后上传，署名上架。也可以加微信 didi 进交流群，提建议、反馈体验、聊投稿。</p></div>
+    <div class="card"><div class="n">01</div><h3>把说明书交给你的 AI</h3><p><b>下载 <a href="/tianheluo-ai-spec.txt" download style="color:var(--brand-light)">txt 说明书</a>，上传或粘贴给你的 AI</b>（ChatGPT、Claude、DeepSeek、豆包等都可以，不需要联网），再告诉它你想要什么功能，它会按规范输出完整文件。</p></div>
+    <div class="card"><div class="n">02</div><h3>自查并打包成 <code>.thlp</code></h3><p>运行单文件零依赖的 <a href="/tools/validate.py" style="color:var(--brand-light)">validate.py</a> 自查；将 <code>plugin.json</code> 和 <code>script.py</code> 放进 zip 根目录改后缀为 <code>.thlp</code>，在插件中心点「安装插件包…」安装试用（或复制到 <code>%APPDATA%\Tianheluo\[Revit&lt;年份&gt;\]plugins\</code>）。</p></div>
+    <div class="card"><div class="n">03</div><h3>一键申请上架或邮件投稿</h3><p>安装试用后，可直接在插件中心卡片上点 <b>「申请上架」</b> 一键提交；也可打包 zip 发到 <b>jiajiabimer@gmail.com</b>，或加微信 <code>didi</code> 进交流群聊需求、反馈体验。</p></div>
   </div>
 
-  <h3 style="margin:44px 0 12px;font-size:20px">如果你的 AI 能联网：也可以直接复制这段提示词</h3>
-  <pre class="prompt" id="prompt">请先完整阅读 https://tianheluo.com/ai.md ，然后按「第 12 节」的流程，为天河落平台开发一个 Revit 2026 插件。
+  <h3 style="margin:40px 0 12px;font-size:19px;color:#fff">如果你的 AI 能联网：也可以直接复制这段提示词</h3>
+  <pre class="prompt" id="prompt">请先完整阅读 https://tianheluo.com/ai.md ，然后按「第 12 节」的流程，为天河落平台开发一个 Revit 插件。
+我用的 Revit 版本：&lt;例如 2020 和 2026&gt;
 我的需求：&lt;在这里描述你想要的功能&gt;
 我的署名（author）：&lt;你的名字或 GitHub 用户名&gt;
-请输出完整文件：plugin.json、script.py、README.md、LICENSE，并告诉我如何自查（validate.py）和如何投稿。</pre>
+请输出完整文件：plugin.json、script.py、README.md、LICENSE，并告诉我如何自查（validate.py）和打包成 .thlp。</pre>
   <button class="btn sm" id="copyPrompt">复制提示词</button>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <div class="eyebrow">宿主架构</div>
-  <h2>简单、可读、可扩展</h2>
-  <pre class="arch">Revit 2026
- └─ THL.Host（外接程序，.NET 8 / .NET 10 两套编译，安装脚本自动选择）
-     ├─ 功能区「天河落」：插件中心 + 已装插件按钮（最多 12 个）
-     ├─ 插件管理器：%APPDATA%\Tianheluo\plugins\&lt;id&gt;\plugin.json
+<!-- 第 4 篇：开源与宿主架构 -->
+<section id="arch" class="sec-anchor" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">开源 · 宿主架构</div>
+  <h2>宿主与网站源码全部公开（MIT）</h2>
+  <p class="sub">想看宿主怎么热加载脚本、怎么在关闭 Revit 时自动完成安全自更新与回滚，或者想参考架构做自己的插件宿主，直接读源码。</p>
+  <div class="cta" style="justify-content:flex-start;margin-bottom:24px">
+    <a class="btn pri" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主与工具源码</a>
+    <a class="btn" href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a>
+  </div>
+  <pre class="arch">Revit 2018 ~ 2026
+ └─ THL.Host（外接程序，net472 / .NET 8 / .NET 10 三套编译，安装程序按 Revit 版本自动选择）
+     ├─ 功能区「天河落」：插件中心 + 已装插件按钮（最多 12 个直接槽位）
+     ├─ 插件管理器：%APPDATA%\Tianheluo\[Revit&lt;年份&gt;\]plugins\&lt;id&gt;\plugin.json
+     │    只显示 plugin.json 里 revit 字段包含当前年份的插件
      ├─ 热加载：每次点击重新读取脚本/DLL，更新无需重启 Revit
      ├─ Python 运行环境：IronPython 3.4 + 标准库 + 精简 pyrevit 兼容层
-     └─ 商店客户端：tianheluo.com/plugins.json → 下载 .thlp → 解压安装</pre>
+     └─ 商店客户端：plugins.json（2025/2026）/ plugins2020.json（2018~2024）→ 下载 .thlp → 解压安装</pre>
   <div class="grid3">
-    <div class="card"><h3>插件包 .thlp</h3><p>就是一个 zip：<code>plugin.json</code> + <code>script.py</code>（+ 可选图标）。可单独下载、单独更新、单独卸载。</p></div>
-    <div class="card"><h3>Python 插件</h3><p>用 Revit API 和少量与 pyRevit 同名的接口（<code>revit</code>、<code>forms</code>、<code>script</code>）。社区插件只收源码，便于审核。</p></div>
-    <div class="card"><h3>安全优先</h3><p>写模型必须单事务、先预览、可撤销；禁止执行外部程序、动态执行代码、未声明联网。详见规范第 9 节。</p></div>
+    <div class="card"><h3>插件包 <code>.thlp</code></h3><p>本质是标准 zip：根目录包含 <code>plugin.json</code> + <code>script.py</code> + <code>README.md</code> + <code>LICENSE</code>（+ 可选图标）。可单独下载、热更新、一键卸载。</p></div>
+    <div class="card"><h3>跨版本 Python 插件</h3><p>使用 Revit API 与精简 <code>pyrevit</code> 兼容层（<code>revit</code>、<code>forms</code>、<code>script</code>）。一份脚本支持 Revit 2018~2026，<code>plugin.json</code> 的 <code>revit</code> 声明适用年份。社区插件只收可读源码，便于安全审核。</p></div>
+    <div class="card"><h3>安全优先</h3><p>写模型必须单事务、先预览确认、可一步 <code>Ctrl+Z</code> 撤销；严禁执行外部程序、动态 <code>eval/exec</code>、未声明联网及删除用户文件。详见 <a href="/ai" style="color:var(--brand-light)">规范第 9 节</a>。</p></div>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <div class="eyebrow">规划中</div>
-  <h2>账号与上传密钥</h2>
-  <p class="sub">目前通过邮件投稿。后续会提供注册账号、获取个人上传密钥，直接提交到「待审核」队列，由维护者在后台审核后发布。上线时这里和 <a href="/ai.md" style="color:var(--blue)">/ai.md</a> 会同步更新。</p>
+<!-- 第 5 篇：隐藏彩蛋「像素空战」 -->
+<section id="easter-egg" class="sec-anchor" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow" style="color:#fbbf24">隐藏彩蛋 · 兼具跨版本 API 自检</div>
+  <h2>在你的 Revit 模型里开飞机打「像素空战」</h2>
+  <p class="sub">画图累了？天河落 Revit 宿主内置了一个独立进程的复古像素空战游戏（<code>THL.Egg.exe</code>）——实时把你当前打开的 Revit 三维建筑模型搬进战场，同时完成 <b>10 项跨版本 API 健康自检（BIT）</b>。纯只读导出几何，绝不改动原模型，游戏崩了也不会影响 Revit。</p>
+
+  <div class="guide-list">
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num amber">01</div>
+        <div>
+          <h3>进入彩蛋：1.5 秒内连续点击插件中心左上角 Logo 5 次</h3>
+          <p class="gdesc">建议先在 Revit 中打开一个带建筑模型的 <b>三维视图</b>，然后打开「天河落 → 插件中心」，在 <b>1.5 秒内连续快速左键点击左上角的蓝色水滴 Logo 5 次</b>（停顿超过 1.5 秒会重新计数）。每次点击右侧都会弹出黄色倒计时气泡「再点 X 次进入彩蛋」，第 5 次显示「起飞！」并自动拉起彩蛋窗口。</p>
+        </div>
+      </div>
+      <div class="shot-grid">
+        <figure class="shot medium"><img src="/img/dev/05-egg-trigger.webp" width="1122" height="460" alt="连续点击天河落插件中心左上角 Logo 弹出黄色倒计时气泡进入彩蛋" loading="lazy"><figcaption><span>连续快速点击左上角 Logo 5 次触发黄色倒计时气泡进入彩蛋</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+    </article>
+
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num amber">02</div>
+        <div>
+          <h3>绿色 CRT 自检屏（BIT）→ 标题开场 → 机库选座机</h3>
+          <p class="gdesc">启动后先跑完 <b>10 项宿主跨版本自检</b>（运行时、句柄、DPI、单位制、ElementId、选择集、三维视图、几何导出流与 Revit 主线程 <code>ExternalEvent</code> 往返延迟），全绿 <code>PASS</code> 后进入 3 秒标题倒计时，随后在像素机库按 <code>A / D</code> 选择 <b>滑翔机</b>（慢速灵活，适合逛模型）或 <b>歼击机</b>（高速敏捷），按 <code>J</code> 或 <code>回车</code> 起飞。</p>
+        </div>
+      </div>
+      <div class="shot-grid cols3">
+        <figure class="shot"><img src="/img/dev/06-egg-bit.webp" width="1280" height="828" alt="彩蛋启动时的绿色 CRT 跨版本 API 自检屏" loading="lazy"><figcaption><span>① 10 项 Revit 跨版本自检全绿 PASS</span><span class="zm">放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/07-egg-title.webp" width="1280" height="828" alt="像素空战标题开场与当前 Revit 示例建筑模型" loading="lazy"><figcaption><span>② 3 秒标题开场：直接加载当前 Revit 模型</span><span class="zm">放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/08-egg-hangar.webp" width="1280" height="828" alt="像素机库选择座机画面（滑翔机与歼击机）" loading="lazy"><figcaption><span>③ 像素机库选座机：A/D 切换，J/回车起飞</span><span class="zm">放大</span></figcaption></figure>
+      </div>
+    </article>
+
+    <article class="gstep">
+      <div class="gstep-head">
+        <div class="gstep-num amber">03</div>
+        <div>
+          <h3>追尾 / 座舱双视角空战 &amp; 完整键位表</h3>
+          <p class="gdesc">起飞后即可在自己画的 Revit 模型上空盘旋、发射导弹轰炸构件（实时显示清场进度、小地图雷达与 Revit Link 延迟），按 <code>空格</code> 随时切换 <b>追尾视角</b> 与带人工地平仪的 <b>第一人称座舱视角</b>。随时按 <code>Esc</code> 即可退出回到 Revit。</p>
+        </div>
+      </div>
+      <div class="shot-grid cols2">
+        <figure class="shot"><img src="/img/dev/09-egg-fly.webp" width="1280" height="828" alt="像素空战追尾视角在 Revit 示例建筑模型上空飞行" loading="lazy"><figcaption><span>追尾视角：在当前 Revit 三维模型上空飞行，左下角带实时雷达</span><span class="zm">点击放大</span></figcaption></figure>
+        <figure class="shot"><img src="/img/dev/10-egg-cockpit.webp" width="1280" height="828" alt="像素空战第一人称座舱视角与人工地平仪 HUD" loading="lazy"><figcaption><span>按空格切换到座舱视角：含人工地平仪、航向、高度与速度仪表</span><span class="zm">点击放大</span></figcaption></figure>
+      </div>
+
+      <table class="key-table">
+        <thead><tr><th style="width:180px">按键</th><th>功能说明</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>W</kbd> / <kbd>S</kbd></td><td>抬头爬升 / 低头俯冲</td></tr>
+          <tr><td><kbd>A</kbd> / <kbd>D</kbd></td><td>左转 / 右转（机库选机界面用于切换滑翔机 / 歼击机）</td></tr>
+          <tr><td><kbd>J</kbd></td><td>发射导弹（机库界面可按 <kbd>J</kbd> 或 <kbd>Enter</kbd> 起飞）</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>一键切换 <b>追尾视角</b> / <b>座舱视角</b></td></tr>
+          <tr><td><kbd>Shift</kbd></td><td>引擎加速冲刺</td></tr>
+          <tr><td><kbd>R</kbd> / <kbd>C</kbd></td><td>坠毁结算页：<kbd>R</kbd> 再来一局，<kbd>C</kbd> 返回换座机</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>立即退出彩蛋，安全返回 Revit</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </div>
+</div></section>
+
+<!-- 常见问题 -->
+<section id="faq" class="sec-anchor" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">排错与答疑</div>
+  <h2>常见问题</h2>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <h4>为什么安装新插件后功能区没有按钮？</h4>
+      <p>Revit 功能区「已装插件」最多直接展示排在前 12 位的已启用插件。打开「插件中心 → 排序」把常用插件置顶或上移后保存，或在插件中心直接搜索并点「运行」。</p>
+    </div>
+    <div class="faq-item">
+      <h4>安装 .thlp 时提示「未经审核的插件」安全吗？</h4>
+      <p>官方商店的插件均带天河落签名；自己用 AI 写的或同事发来的 <code>.thlp</code> 没有官方签名，因此宿主会弹出确认提示。确认是自己生成的包后点「是」即可。</p>
+    </div>
+    <div class="faq-item">
+      <h4>看不到「申请上架」按钮怎么办？</h4>
+      <p>「申请上架」只对尚未在官方商店上架的自制未签名插件显示。如果自制插件也没看到，请先在插件中心点「检查更新」把宿主升级到最新版。</p>
+    </div>
+    <div class="faq-item">
+      <h4>自制插件在 Revit 里运行报错怎么快速修复？</h4>
+      <p>把「脚本出错」弹窗里的 traceback（或 <code>%APPDATA%\Tianheluo\[Revit&lt;年份&gt;\]logs\&lt;id&gt;.log</code> 日志）直接发回 WorkBuddy，AI 修好后会自动递增版本并重新打包 <code>.thlp</code>，再次安装覆盖即可免重启生效。</p>
+    </div>
+  </div>
 </div></section>
 </main>
+
+<!-- 图片灯箱 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <button class="lb-close" type="button" id="lbClose" aria-label="关闭预览">×</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
 <footer id="foot">
 <div class="wrap">
   <div><b>天河落 Tianheluo</b>面向 Revit 的插件宿主与应用商店。<br>支持 Revit 2020 / 2026。</div>
@@ -110,5 +419,21 @@
 <script src="/app.js?v=57a27f06"></script>
 <script src="/fx.js?v=1c37b050"></script>
 <script src="/dev.js"></script>
+<script>
+(function(){
+  var lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),lbCap=document.getElementById("lbCap");
+  function close(){lb.classList.remove("open");lbImg.src="";}
+  document.querySelectorAll(".shot").forEach(function(fig){
+    fig.addEventListener("click",function(){
+      var im=fig.querySelector("img"),cap=fig.querySelector("figcaption span");
+      if(!im)return;
+      lbImg.src=im.src;lbImg.alt=im.alt;lbCap.textContent=cap?cap.textContent:im.alt;
+      lb.classList.add("open");
+    });
+  });
+  lb.addEventListener("click",function(e){if(e.target===lb||e.target.id==="lbClose")close();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("open"))close();});
+})();
+</script>
 </body>
 </html>
