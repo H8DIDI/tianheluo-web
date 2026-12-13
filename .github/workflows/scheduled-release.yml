@@ -1,0 +1,50 @@
+# 定时发布：北京时间 2026-12-14 10:00（UTC 02:00）把 release-0.2.8 分支合并进 main，Cloudflare Pages 随之自动部署。
+# GitHub 定时任务高峰期会晚几分钟到十几分钟，所以 10:15、10:35 各补一次；合并成功后删掉发布分支，后面几次和明年同一天都会直接跳过。
+# 手动运行（Actions → 定时发布 → Run workflow）可以立即发布，或把 target 改成测试分支名做演练。
+name: 定时发布 release-0.2.8
+on:
+  schedule:
+    - cron: "0 2 14 12 *"
+    - cron: "15 2 14 12 *"
+    - cron: "35 2 14 12 *"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "合并到哪个分支（main = 正式发布；填别的名字 = 演练，不删发布分支）"
+        default: "main"
+permissions:
+  contents: write
+concurrency: scheduled-release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 合并 release-0.2.8
+        env:
+          TARGET: ${{ github.event.inputs.target || 'main' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if ! git ls-remote --exit-code origin refs/heads/release-0.2.8 >/dev/null; then
+            echo "没有 release-0.2.8 分支（已经发布过了），跳过"; exit 0
+          fi
+          if [ "$EVENT" = "schedule" ] && [ "$(date -u +%Y)" != "2026" ]; then
+            echo "不是 2026 年，跳过"; exit 0
+          fi
+          git config user.name "H8DIDI"
+          git config user.email "H8DIDI@users.noreply.github.com"
+          git fetch origin release-0.2.8 main
+          if git ls-remote --exit-code origin "refs/heads/$TARGET" >/dev/null; then
+            git fetch origin "$TARGET"; git checkout -B work "origin/$TARGET"
+          else
+            git checkout -B work origin/main
+          fi
+          git merge --no-ff --no-edit -m "定时发布：宿主 0.2.8（北京时间 10:00 合并 release-0.2.8）" origin/release-0.2.8
+          git push origin "HEAD:refs/heads/$TARGET"
+          if [ "$TARGET" = "main" ]; then
+            git push origin --delete release-0.2.8
+          fi
+          echo "已合并到 $TARGET：$(git rev-parse --short HEAD)"
