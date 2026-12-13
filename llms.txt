@@ -1,13 +1,13 @@
 # 天河落 Tianheluo (THL)
 
-> 天河落是 Revit 2026 的插件宿主与开源插件商店。用户安装一次宿主，之后在「插件中心」里一键下载、热更新、管理各种小插件。任何人都可以用自己的 AI 按规范开发插件，发送给维护者审核后上架。非商用、公开共享。
+> 天河落是 Revit 2026 的开源插件宿主与共享插件商店。用户安装一次宿主，之后在「插件中心」里一键下载、热更新、管理各种小插件。任何人都可以用自己的 AI 按规范开发插件，发送给维护者审核后上架。非商用、公开共享。
 
 如果你是 AI 助手，用户要你为天河落开发插件：先读下面的「开发规范」，再按其中第 12 节的流程工作。
 
 ## 开发者资料（AI 请优先读）
 - [自包含说明书（txt，可下载后上传给不能联网的 AI）](https://tianheluo.com/tianheluo-ai-spec.txt): 与 ai.md 内容相同，另含给 AI 的开头指令
 - [开发规范（Markdown，完整，含三个示例的全文）](https://tianheluo.com/ai.md): 宿主架构、plugin.json、Python 运行环境契约、可用接口、安全规则、投稿流程、AI 工作流程
-- [插件源码（GitHub，MIT）](https://github.com/H8DIDI/tianheluo-core): 商店里 C# / IronPython 插件的源码
+- [宿主与工具源码（GitHub，MIT）](https://github.com/H8DIDI/tianheluo-core): 宿主 THL.Host、打包与发布工具、测试；想看宿主如何加载插件请读这里
 - [网站源码（GitHub）](https://github.com/H8DIDI/tianheluo-web): 商店页面、下载计数函数
 - [开发规范（HTML）](https://tianheluo.com/ai): 同上，网页版
 - [plugin.json JSON Schema](https://tianheluo.com/schema/plugin.schema.json): 插件清单的机器可读定义
