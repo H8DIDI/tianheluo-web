@@ -1,16 +1,16 @@
 # 天河落 THL —— Revit 插件开发说明书（专门给 AI 阅读）
 
-> 版本 1.1（2026-10）· 官网 https://tianheluo.com · 投稿与联系邮箱 jiajiabimer@gmail.com
+> 版本 1.2（2026-12）· 官网 https://tianheluo.com · 投稿与联系邮箱 jiajiabimer@gmail.com
 > 宿主与工具源码（公开，MIT）：https://github.com/H8DIDI/tianheluo-core · 网站源码：https://github.com/H8DIDI/tianheluo-web
 > 本说明书是**自包含**的：规则、接口、完整示例代码都在里面，不需要访问任何链接。
 
 ## 0. 先读这个（30 秒版）
 
-**你要做什么**：用户想为「天河落」平台开发一个 Revit 2026 插件。你要写出一个**文件夹**，里面是 4 个文件：`plugin.json`、`script.py`、`README.md`、`LICENSE`。用户把它压缩成 zip 发给平台维护者，审核后上架。
+**你要做什么**：用户想为「天河落」平台开发一个 Revit 插件（宿主支持 Revit 2018–2026，同一份脚本各版本通用）。你要写出一个**文件夹**，里面是 4 个文件：`plugin.json`、`script.py`、`README.md`、`LICENSE`。用户把它压缩成 zip 发给平台维护者，审核后上架。
 
 **插件长什么样**：一个 Python 脚本（运行在 Revit 里，用 Revit API 读写模型），点一下按钮就运行一次。不需要安装任何东西，也不需要编译。
 
-**你必须遵守的 8 条硬规则**（后面有详细说明）：
+**你必须遵守的 9 条硬规则**（后面有详细说明）：
 1. 语言是 **Python（IronPython 3.4）**，不是 CPython：没有 numpy/pandas；**不能用 `:=`、`async/await`、`match`**；f-string 可以用。
 2. 脚本结构固定：`main()` 函数 + 末尾 `if __name__ == "__main__": main()`。
 3. 只能用说明书「第 4 节」列出的接口：`from pyrevit import revit, DB, UI, forms, script`。**不要使用没列出的 pyRevit 功能**（比如 `script.get_output()`、`script.exit()`）。
@@ -18,7 +18,8 @@
 5. 所有给用户看的信息用 `forms.alert(...)`，**不要用 `print` 给用户看**（`print` 只写日志文件）。
 6. **禁止**：执行外部程序/命令、`eval/exec`、未声明的联网、删除文件、加载外部 DLL、读取密钥/注册表。
 7. 长度单位：Revit API 里是**英尺**。毫米请 `mm / 304.8`。
-8. 你**无法运行**用户的 Revit，不要声称「已测试通过」。要提醒用户在**空白测试项目**里先试，把报错发回来继续改。
+8. **跨版本**：先问用户用哪些 Revit 年份，写进 `plugin.json` 的 `revit`（如 `"2020-2026"`）；`ElementId` 转整数用 `eid_int()`，**不要**直接写 `.IntegerValue`（2026 没有）或 `.Value`（2023 及更早没有）。详见「第 4.4 节」。
+9. 你**无法运行**用户的 Revit，不要声称「已测试通过」。要提醒用户在**空白测试项目**里先试，把报错发回来继续改。
 
 **交付格式**：见「第 14 节」。**不确定时的做法**：见「第 13 节」。
 
@@ -26,40 +27,40 @@
 
 ## 1. 这是什么
 
-**天河落（Tianheluo，缩写 THL）** 是一个 **Revit 2026** 的「插件宿主 + 开放插件商店」：
+**天河落（Tianheluo，缩写 THL）** 是一个 **Revit 2018 ~ 2026** 的「插件宿主 + 开放插件商店」：（宿主 0.2.8 起）
 
 - 用户安装一次**宿主**（一个 Revit 外接程序），之后在宿主的「插件中心」里搜索、安装、运行、更新、停用、卸载插件。
 - 每个**插件**是一个很小的包（`.thlp`，本质是 zip），可以**单独下载、热更新、互不影响**。
 - 本平台是**开源、公开、非商用的共享平台**：任何人都可以（用自己的 AI）开发插件，按本文规范做好后**发送到维护者邮箱**；维护者审核源码、上传后，插件出现在官方商店，所有用户都能一键安装。（账号 + 上传密钥的自助上传方式正在规划中，见第 8 节。）
 
-当前支持：Revit 2026（2026.0 ~ 2026.5+）。插件语言：**Python（IronPython 3.4）**。
+当前支持：Revit 2018、2019、2020、2021、2022、2023、2024、2025、2026（含各小版本）。插件语言：**Python（IronPython 3.4）**，同一份脚本可在所有版本运行，差别只在 Revit API（见第 4.4 节）。
 
 ## 2. 宿主架构（Architecture）
 
 ```
-Revit 2026
- └─ THL.Host（外接程序，.NET 8 / .NET 10 两套编译，安装脚本按 Revit 版本自动选择）
+Revit 2018 ~ 2026
+ └─ THL.Host（外接程序，net472 / .NET 8 / .NET 10 三套编译，安装程序按 Revit 版本自动选择）
      ├─ 功能区「天河落」选项卡
      │    ├─ 「插件中心」按钮 → 启动器窗口（搜索 / 运行 / 商店 / 安装 / 更新 / 停用 / 卸载）
      │    └─ 「已装插件」面板：每个已启用插件一个按钮（最多 12 个，按安装顺序占槽位）
-     ├─ 插件管理器 Store：扫描 %APPDATA%\Tianheluo\plugins\<id>\plugin.json
+     ├─ 插件管理器 Store：扫描 <数据目录>\plugins\<id>\plugin.json（只显示 revit 字段包含当前年份的插件）
      ├─ 热加载：每次点击都重新读取磁盘上的脚本/DLL，更新插件无需重启 Revit
      ├─ Python 运行环境：内置 IronPython 3.4.2 + 标准库 + 精简版 pyrevit 兼容层
-     └─ 商店客户端：读取 https://tianheluo.com/plugins.json，下载 .thlp 到本地并解压安装
+     └─ 商店客户端：2025/2026 读 https://tianheluo.com/plugins.json，2018–2024 读 https://tianheluo.com/plugins2020.json，下载 .thlp 到本地并解压安装
 ```
 
 关键事实：
 
 | 项 | 说明 |
 |---|---|
-| 用户数据目录 | `%APPDATA%\Tianheluo\`：`plugins\<id>\`（已装插件）、`logs\`（日志）、`data\`（插件数据文件）、`config.json`（商店地址、停用列表、功能区槽位） |
+| 用户数据目录 | **每个 Revit 年份分开**：Revit 2026 是 `%APPDATA%\Tianheluo\`，其它年份是 `%APPDATA%\Tianheluo\Revit<年份>\`（如 `Tianheluo\Revit2020\`）。目录里有：`plugins\<id>\`（已装插件）、`logs\`（日志）、`data\`（插件数据文件）、`config.json`（商店地址、停用列表、功能区槽位） |
 | 插件安装 | 把 `.thlp` 解压到 `plugins\<id>\`；同 id 再装即覆盖更新 |
 | 运行方式 | 点击按钮 → 宿主读取 `script.py` → 在**新的** IronPython 引擎里以 `__main__` 执行 → 结束后释放。脚本之间互相隔离，没有持久进程状态 |
 | 线程 | 脚本在 **Revit 主线程**里同步执行，可以直接读写模型（写模型必须开 Transaction）；执行期间 Revit 界面被阻塞，耗时操作请用进度条并允许取消 |
 | 功能区刷新 | 在插件中心里安装/卸载/停用后，关闭插件中心窗口，功能区立刻同步（无需重启） |
 | 更新 | 插件中心打开时会自动对比商店清单：已装插件的 `version` 低于商店里的版本，就在「已安装」页显示「更新到 vX」，用户一键更新（无需重启 Revit）。**所以插件要更新，只需递增 `version` 后重新投稿。** 宿主本身的更新信息在 `https://tianheluo.com/host.json`，更新包会先校验 SHA256，Revit 关闭后自动安装，失败自动回滚。 |
 | 下载计数 | 商店下载走 `https://tianheluo.com/api/dl/<id>`，每个访客对同一插件 1 小时内只计 1 次，不保存个人信息；官网首页显示热门插件榜，数据来自 `https://tianheluo.com/api/stats`。 |
-| 商店清单 | `GET https://tianheluo.com/plugins.json` → `{"revit":"2026","plugins":[...]}`，每项含 `id/name/version/summary/category/download/author/license...` |
+| 商店清单 | 2025/2026：`GET https://tianheluo.com/plugins.json`；2018–2024：`GET https://tianheluo.com/plugins2020.json`。每项含 `id/name/version/revit/summary/category/download/author/license...`；同一个插件按它的 `revit` 字段出现在对应清单里 |
 | 下载地址 | `https://tianheluo.com/dl/<id>_<version>.thlp` |
 
 ## 3. 插件包格式（.thlp）
@@ -84,7 +85,7 @@ my-plugin_0.1.0.thlp  (zip)
   "version": "0.1.0",
   "description": "统计当前视图中各类别构件数量。\n只读，不修改模型。",
   "category": "数据处理",
-  "revit": "2026",
+  "revit": "2018-2026",
   "type": "python",
   "script": "script.py",
   "glyph": "统",
@@ -101,7 +102,7 @@ my-plugin_0.1.0.thlp  (zip)
 | `version` | ✅ | 语义化版本 `x.y.z`；更新插件时必须递增，宿主据此提示更新 |
 | `description` | ✅ | ≤ 400 字符。**第一行是一句话摘要**（商店卡片显示），其后可换行写要点 |
 | `category` | ✅ | `市政管线` `出图打印` `数据处理` `建模辅助` `视图管理` `导出` `其他` 之一 |
-| `revit` | ✅ | 目前固定 `"2026"` |
+| `revit` | ✅ | 适用的 Revit 年份：`"2026"`、`"2022-2026"`、`"2018+"`、`"2020,2026"`（年份 2018 起）。宿主只在这些年份里显示该插件。只写实际能用的年份，见第 4.4 节 |
 | `type` | ✅ | 社区插件固定 `"python"` |
 | `script` | ✅ | 入口脚本文件名，通常 `script.py` |
 | `author` | ✅ | 你的名字或 GitHub 用户名 |
@@ -124,7 +125,7 @@ JSON Schema：<https://tianheluo.com/schema/plugin.schema.json>
 - 预置全局变量：`__revit__`（`UIApplication`）、`__file__`（脚本完整路径）。
 - `sys.path` 包含：插件目录、宿主标准库目录、pyrevit 兼容层目录。
 - `sys.exit()` 视为正常结束。未捕获的异常会弹出「脚本出错」对话框并显示 traceback。
-- `print()` 的输出写入 `%APPDATA%\Tianheluo\logs\<id>.log`（脚本结束后落盘）。
+- `print()` 的输出写入 `<数据目录>\logs\<id>.log`（脚本结束后落盘；数据目录见第 2 节，2026 是 `%APPDATA%\Tianheluo`，其它年份是 `%APPDATA%\Tianheluo\Revit<年份>`）。
 
 ### 4.1 访问 Revit
 
@@ -171,6 +172,79 @@ walls = DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_Walls
 5. 单位：Revit API 内部长度单位是**英尺**。毫米请 `mm / 304.8`。
 6. 耗时操作要用 `forms.ProgressBar(..., cancellable=True)` 并检查 `pb.cancelled`。
 
+### 4.4 跨版本兼容（Revit 2018–2026）
+
+同一个 `script.py` 可以在 Revit 2018 到 2026 的所有版本里运行：**每个版本里的 Python 引擎完全一样**（IronPython 3.4.2 + 同一套标准库 + 同一套兼容层），不同的只有 **Revit API 本身**。宿主按下面的规则选择编译版本，插件作者不用管：
+
+| Revit | 宿主编译 | .NET 运行时 |
+|---|---|---|
+| 2018 ~ 2024 | net472 | .NET Framework 4.8 |
+| 2025.0 ~ 2025.4、2026.0 ~ 2026.4 | net8 | .NET 8 |
+| 2025.5+、2026.5+ | net10 | .NET 10 |
+
+**写在 `plugin.json` 的 `revit` 字段里的年份决定插件在哪些 Revit 里出现**（宿主只显示支持当前版本的插件）。写法：`"2026"`（单个）、`"2022-2026"`（区间）、`"2018+"`（某年及以后）、`"2020,2026"`（逗号分隔组合）。**只写你确认能用的年份**；不确定就按下表查脚本用到的 API。
+
+下表是从各版本 `RevitAPI.dll` 实际导出对比得到的（只列最常踩的；表里没有的 API 在 2018–2026 都存在的居多，但不保证）：
+
+| 用途 | 2018 ~ 旧版写法（可用年份） | 新版写法（可用年份） | 跨版本做法 |
+|---|---|---|---|
+| ElementId 转整数 | `eid.IntegerValue`（2018–2025，**2026 已删除**） | `eid.Value`（2024–2026） | 用下面的 `eid_int(eid)` |
+| 单位 | `DisplayUnitType`、`Parameter.DisplayUnitType`、`FormatOptions.DisplayUnits`（2018–2021） | `UnitTypeId` / `SpecTypeId` / `ForgeTypeId`（2021–2026） | **不要碰单位 API**：长度 `mm / 304.8`，面积 `ft² × 0.09290304 = m²`，体积 `ft³ × 0.028316846592 = m³`；显示用 `p.AsValueString()` |
+| 参数数据类型 | `Definition.ParameterType`、`ParameterType` 枚举（2018–2022） | `Definition.GetDataType()` + `SpecTypeId`（2022–2026） | `hasattr(d, "GetDataType")` 判断，见 `is_length_param` |
+| 参数分组 | `BuiltInParameterGroup`、`Definition.ParameterGroup`（2018–2024） | `GroupTypeId`、`Definition.GetGroupTypeId()`（2022–2026） | 同样用 `hasattr` 分支；只读插件尽量别依赖分组 |
+| 按名取参数 | `LookupParameter(name)`（全部） | `GetParameter(ForgeTypeId)`（2022+） | 用 `get_Parameter(DB.BuiltInParameter.X)` 或 `LookupParameter`（判空） |
+| 类别枚举 | `BuiltInCategory` 转换：`(DB.BuiltInCategory)` 强转 | `Category.BuiltInCategory` 属性（2023+） | 比较 `cat.Id` 与 `DB.ElementId(DB.BuiltInCategory.OST_Walls)`，或用 `eid_int(cat.Id)` |
+| 标记指向的构件 | `IndependentTag.TaggedLocalElementId`、`.LeaderEnd`（2018–2022） | `GetTaggedLocalElementIds()`、`GetLeaderEnd(ref)`（2022–2026） | `hasattr` 分支 |
+| 楼板创建 | `doc.Create.NewFloor(...)`（2018–2022） | `DB.Floor.Create(...)`（2022–2026） | `hasattr(DB.Floor, "Create")` 分支 |
+| 地形 | `TopographySurface`（全部） | `Toposolid`（2024+） | 需要地形实体就把 `revit` 写成 `"2024+"` |
+| 导出 PDF | 无 | `PDFExportOptions` + `doc.Export`（2022+） | 写 `"2022+"`；旧版只能导 DWG/图片 |
+| 项目基点 | 从 `OST_ProjectBasePoint` 收集 | `BasePoint.GetProjectBasePoint(doc)`（2021+） | 收集器写法全部可用 |
+| 过滤器顺序 | `View.GetFilters()`（全部） | `View.GetOrderedFilters()`（2021+） | 用 `GetFilters()` 即可 |
+| 钢筋直径 | `RebarBarType.BarDiameter`（2018–2022） | `BarNominalDiameter`（2022+） | `try/except AttributeError` |
+| 复制图纸 | 无 | `ViewSheet.Duplicate`（2023+） | 写 `"2023+"` |
+| 图纸集合 | 无 | `SheetCollection`（2025+） | 写 `"2025+"` |
+
+**判断「有没有」而不是判断年份**：`hasattr(对象或类型, "成员名")` 在每个版本都可靠；需要年份时 `int(__revit__.Application.VersionNumber)`。
+
+**.NET 差异**：2018–2024 是 .NET Framework 4.8，2025/2026 是 .NET 8/10。`System.Windows.Forms`、WPF（`PresentationFramework`）、`System.IO` 都能用；**不要用** `System.Text.Json`（4.8 没有，请用 Python 的 `json`）。
+
+**可直接复制的兼容函数**（放在脚本开头，按需取用；只依赖 `DB`）：
+
+```python
+# ---- 跨版本兼容（Revit 2018–2026）----
+def eid_int(eid):
+    """ElementId -> int。2024+ 有 .Value，2018-2025 有 .IntegerValue（2026 已删）。"""
+    v = getattr(eid, "Value", None)
+    return int(v) if v is not None else int(eid.IntegerValue)
+
+
+def revit_year():
+    return int(__revit__.Application.VersionNumber)
+
+
+def is_length_param(p):
+    """参数是不是长度类型：2022+ 用 GetDataType，更早用 ParameterType。"""
+    d = p.Definition
+    if hasattr(d, "GetDataType"):
+        return d.GetDataType() == DB.SpecTypeId.Length
+    return d.ParameterType == DB.ParameterType.Length
+
+
+def tagged_ids(tag):
+    """标记指向的本文档构件 id 列表：2022+ 一个标记可指多个，更早只有一个。"""
+    if hasattr(tag, "GetTaggedLocalElementIds"):
+        return list(tag.GetTaggedLocalElementIds())
+    i = tag.TaggedLocalElementId
+    return [] if i is None or i == DB.ElementId.InvalidElementId else [i]
+
+
+MM = 304.8          # 1 ft = 304.8 mm：内部长度 / 毫米互转  mm = ft * MM；ft = mm / MM
+FT2_M2 = 0.09290304
+FT3_M3 = 0.028316846592
+```
+
+**测试建议**：至少在你手上**最老和最新**的两个 Revit 版本里各跑一次；README 里写明实际测过哪些年份。
+
 ## 5. 最小示例
 
 目录 `hello-world/`：
@@ -183,7 +257,7 @@ walls = DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_Walls
   "version": "0.1.0",
   "description": "最小示例：弹出当前项目的名称和选中构件数量。",
   "category": "其他",
-  "revit": "2026",
+  "revit": "2018-2026",
   "type": "python",
   "script": "script.py",
   "glyph": "你",
@@ -216,10 +290,13 @@ if __name__ == "__main__":
 ## 6. 本地调试
 
 1. 安装宿主（<https://tianheluo.com/install>）。
-2. 把你的插件文件夹复制到 `%APPDATA%\Tianheluo\plugins\<id>\`（里面直接有 `plugin.json`）。
+2. 把你的插件文件夹复制到对应年份的插件目录（里面直接有 `plugin.json`）：
+   - Revit 2026：`%APPDATA%\Tianheluo\plugins\<id>\`
+   - 其它年份：`%APPDATA%\Tianheluo\Revit<年份>\plugins\<id>\`，例如 `%APPDATA%\Tianheluo\Revit2020\plugins\<id>\`
+   - `plugin.json` 的 `revit` 必须包含这个年份，否则宿主不显示它。
 3. 在 Revit 里打开「天河落 → 插件中心」，在「已安装」里点「运行」。关闭插件中心后，功能区也会出现按钮。
 4. **改了脚本不需要重启 Revit**：再点一次就是最新代码。
-5. 出错时：会弹「脚本出错」对话框并给出 traceback；`print()` 输出和 `script.get_logger()` 在 `%APPDATA%\Tianheluo\logs\<id>.log`。
+5. 出错时：会弹「脚本出错」对话框并给出 traceback；`print()` 输出和 `script.get_logger()` 在 `<数据目录>\logs\<id>.log`。
 6. 开发时请用**空白测试项目**，不要在真实工程上试写入类插件。
 
 ## 7. 打包
@@ -293,14 +370,15 @@ if __name__ == "__main__":
 2. **设计**：用第 4 节的接口写 `script.py`。结构固定为 `main()` + `if __name__ == "__main__": main()`；所有对话框用 `forms`；写模型用 `revit.Transaction`。
 3. **写 `plugin.json`**：按第 3 节填写，`id` 用小写连字符，`version` 从 `0.1.0` 开始，`author` 问用户，`license` 默认 `MIT`（让用户确认）。
 4. **写 `README.md`**：功能、使用步骤、会修改什么、已知限制。
-5. **自检**：逐条核对第 9 节禁止项；确认没有 `:=`/`async`；确认没有第 4.2 节「明确不支持」的接口。
+5. **自检**：逐条核对第 9 节禁止项；确认没有 `:=`/`async`；确认没有第 4.2 节「明确不支持」的接口；对照第 4.4 节确认 `revit` 字段里的每个年份都有脚本用到的 API（ElementId 用 `eid_int`，不要直接 `.IntegerValue` / `.Value`）。
 6. **交付**：给出完整目录内容（`plugin.json`、`script.py`、`README.md`、`LICENSE`），并告诉用户：本地调试见第 6 节；投稿见第 8 节（运行 `validate.py` 自查 → 打包 zip → 发邮件到 jiajiabimer@gmail.com）。
 7. **诚实说明**：你无法在用户的 Revit 里运行代码，请提醒用户先在**空白测试项目**里试，把弹出的错误或日志发回给你继续修。
 
 ### 给 AI 的提示词模板（用户可以直接复制给自己的 AI）
 
 ```
-请先完整阅读 https://tianheluo.com/ai.md ，然后按「第 12 节」的流程，为天河落平台开发一个 Revit 2026 插件。
+请先完整阅读 https://tianheluo.com/ai.md ，然后按「第 12 节」的流程，为天河落平台开发一个 Revit 插件。
+我用的 Revit 版本：<例如 2022 和 2026>
 我的需求：<在这里描述你想要的功能>
 我的署名（author）：<你的名字或 GitHub 用户名>
 请输出完整文件：plugin.json、script.py、README.md、LICENSE，并告诉我如何自查（validate.py）和如何投稿。
@@ -318,9 +396,15 @@ if __name__ == "__main__":
 - 读写文本文件时指定编码：`io.open(path, "w", encoding="utf-8")`；路径用 `os.path.join`，不要硬编码盘符。
 
 **Revit API**
-- ❌ `element.Id.IntegerValue`（在 Revit 2026 里**已不存在**，会报 AttributeError）→ ✅ `element.Id.Value`（64 位整数）。
+- ❌ `element.Id.IntegerValue`（Revit 2026 **已删除**）或 `element.Id.Value`（Revit 2023 及更早**没有**）→ ✅ `eid_int(element.Id)`（第 4.4 节的兼容函数，两种都能处理）。
+- ❌ `DisplayUnitType`（2022 起删除）/ `UnitTypeId`、`SpecTypeId`（2021 起才有）→ ✅ 长度直接 `mm / 304.8`，显示用 `p.AsValueString()`。
+- ❌ `revit` 字段写了一堆年份但没测过 → ✅ 只写确认能用的年份；用到新 API（PDF 导出、Toposolid、图纸集合等）就把起始年份写高（见第 4.4 节对照表）。
 - ❌ 在已打开的事务里再开事务（嵌套）→ ✅ 全脚本只开一个 `with revit.Transaction(...)`；需要多步就在同一个 `with` 里做。
 - ❌ 在事务**外**修改参数/删除/创建元素 → 会抛异常。读取不需要事务。
+- ❌ 用 `doc.IsModifiable` 判断「文档能不能改」→ 它表示**当前是否在事务里**，脚本开头一定是 False，插件会永远提示「只读」。✅ 判断只读用 `doc.IsReadOnly`；判断能否写入就直接开事务。
+- ❌ 凭印象编 API：`DB.Warning`、`doc.GetPurgeableElements()` 这类**不存在**的类/方法会直接报 AttributeError。不确定就别用，用下面这些已验证的写法（2018~2026 都有）：
+  - 读警告：`doc.GetWarnings()`（返回 FailureMessage 列表）；`w.GetDescriptionText()`、`w.GetFailingElements()`；按类型筛：`w.GetFailureDefinitionId().Guid == DB.BuiltInFailures.OverlapFailures.DuplicateInstances.Guid`（同一位置有相同实例）。
+  - 可清除的族/类型（=「清除未使用项」的清单）：`DB.PerformanceAdviser.GetPerformanceAdviser().ExecuteRules(doc, rules)`，规则 Guid `e8c63650-70b7-435a-9010-ec97660c1bda`；**不要**自己按「有没有实例」判断（幕墙竖梃/嵌板等类型没有实例也在用）。
 - ❌ `LookupParameter("中文名")` 当作唯一可靠的方式 → 参数名随 Revit 语言/项目而变，优先 `element.get_Parameter(DB.BuiltInParameter.XXX)`；`LookupParameter` 只取第一个同名参数，可能为 `None`，使用前必须判空。
 - 参数赋值要先判断：`p is not None and not p.IsReadOnly`；数值/带单位的参数用 `p.SetValueString("1500")`（按项目单位解析），文本用 `p.Set("文字")`，整数/双精度用 `p.Set(数值)`（双精度单位是英尺等内部单位）。
 - `uidoc.Selection.GetElementIds()` 返回 .NET 集合 → 用 `list(...)` 包一层再 `len()`。
@@ -357,13 +441,13 @@ if __name__ == "__main__":
    ```
    **`my-plugin/README.md`** 和 **`my-plugin/LICENSE`** 同理。文件内容必须**完整**，不要省略、不要写「其余同上」。
 3. **使用与测试说明**（用普通话写给不会编程的用户）：
-   - 本地试用：把整个文件夹 `my-plugin` 复制到 `%APPDATA%\Tianheluo\plugins\`，在 Revit 里打开「天河落 → 插件中心」，在「已安装」里点「运行」。
-   - 先用空白测试项目试；有错误弹窗或日志（`%APPDATA%\Tianheluo\logs\my-plugin.log`）把内容发回来继续改。
+   - 本地试用：把整个文件夹 `my-plugin` 复制到插件目录（Revit 2026：`%APPDATA%\Tianheluo\plugins\`；其它年份：`%APPDATA%\Tianheluo\Revit<年份>\plugins\`，如 `Revit2020\plugins\`），在 Revit 里打开「天河落 → 插件中心」，在「已安装」里点「运行」。
+   - 先用空白测试项目试；有错误弹窗或日志（数据目录下的 `logs\my-plugin.log`，2026 是 `%APPDATA%\Tianheluo\logs\`）把内容发回来继续改。
    - 自查：下载 `validate.py`（https://tianheluo.com/tools/validate.py），运行 `python validate.py my-plugin`。
    - 投稿：压缩成 zip，发邮件到 jiajiabimer@gmail.com，主题 `[天河落插件投稿] 插件名 v版本`。
 4. **诚实声明**：「我无法在你的 Revit 里运行这段代码，上面没有经过实际测试」。
 
-**plugin.json 的填写规则**（再强调一遍）：`id` 小写连字符；`version` 从 `0.1.0` 开始；`author` 问用户；`license` 默认 `MIT`（请让用户确认）；`type` 固定 `python`；`script` 固定 `script.py`；`glyph` 取名字里最有辨识度的 1 个字；`category` 只能是 市政管线 / 出图打印 / 数据处理 / 建模辅助 / 视图管理 / 导出 / 其他。
+**plugin.json 的填写规则**（再强调一遍）：`id` 小写连字符；`version` 从 `0.1.0` 开始；`author` 问用户；`license` 默认 `MIT`（请让用户确认）；`revit` 写用户确认能用的年份（如 `"2020-2026"`，不确定就问）；`type` 固定 `python`；`script` 固定 `script.py`；`glyph` 取名字里最有辨识度的 1 个字；`category` 只能是 市政管线 / 出图打印 / 数据处理 / 建模辅助 / 视图管理 / 导出 / 其他。
 
 **README.md 要写**：一句话功能、使用步骤、**会修改什么（只读则写「不修改模型」）**、已知限制、作者。
 
