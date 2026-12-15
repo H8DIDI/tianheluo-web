@@ -64,7 +64,7 @@ async function resolve(env, request, id) {
     if (!host) return null;
     const key = id.slice(5);
     if (key === "installer") return host.installer ? { file: host.installer.file, countId: "host" } : null;
-    if (key === "setup") return { file: "/dl/THL-Setup.exe", countId: "host" };   // exe 安装程序（Revit 2018 ~ 2026）
+    if (key === "setup") return { file: (host.setup && host.setup.file) || "/dl/THL-Setup.exe", countId: "host" };   // exe 安装程序（Revit 2018 ~ 2026）
     const a = host.assets && host.assets[key];
     return a ? { file: a.file, countId: "host" } : null;
   }
@@ -113,7 +113,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
   if (request.method === "GET" && shouldCount(request)) waitUntil(count(env, request, hit.countId));
 
-  const name = hit.file.split("/").pop();
+  const name = id === "host-setup" ? "THL-Setup.exe" : hit.file.split("/").pop();   // 安装程序文件带版本号存放，下载时仍叫 THL-Setup.exe
   const headers = new Headers(file.headers);
   headers.set("Content-Disposition", `attachment; filename="${name}"`);
   headers.set("Cache-Control", "no-store");

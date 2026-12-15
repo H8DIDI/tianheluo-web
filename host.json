@@ -1,22 +1,25 @@
 {
-  "version": "0.2.8",
-  "released": "2026-12-13",
-  "notes": "宿主 0.2.8：一个安装程序支持 Revit 2018 ~ 2026 全部版本，自动识别装在非 C 盘的 Revit。插件中心：功能区直显 18 个插件，多出的收进「更多 ▾」；「排序」可自定义功能区顺序；每个插件显示作者；新增「反馈」按钮，意见直接发给作者。自己用 WorkBuddy 等 AI 做的插件，「安装插件包…」选中就装好、不再弹确认框，满意后卡片上点「申请上架」一键投稿。商店插件包改为天河落签名校验，被篡改的包拒绝安装。",
+  "version": "0.2.9",
+  "released": "2026-12-15",
+  "notes": "宿主 0.2.9：去掉代码混淆（0.2.8 的混淆版会被部分杀毒软件误报），减少被拦截的可能；功能与 0.2.8 相同，装了 0.2.8 的在 Revit 里点「下载更新」即可。",
   "assets": {
     "net8": {
       "url": "/api/dl/host-net8",
-      "file": "/dl/host/THL-Host-net8_0.2.8.zip",
-      "sha256": "52db23a2110c2adfd1582dbf2c35927bdebc30473ce5881874dcade9941318fb",
-      "size": 7282017
+      "file": "/dl/host/THL-Host-net8_0.2.9.zip",
+      "sha256": "1708d36216eb7f9bdbaae20aecc2b194b39c53c24567795c665419532cc0ca70",
+      "size": 7192465
     },
     "net10": {
       "url": "/api/dl/host-net10",
-      "file": "/dl/host/THL-Host-net10_0.2.8.zip",
-      "sha256": "b89a7fdf700ed1f8fc987d6d2f48bf982d31662246ff6eeeed2fb745f2b97ecb",
-      "size": 7282715
+      "file": "/dl/host/THL-Host-net10_0.2.9.zip",
+      "sha256": "73239525c25803d93ae1fe421dd8e7c76e46697184a450d581ff3de10705394d",
+      "size": 7192448
     }
   },
   "installer": {
     "file": "/dl/THL-Host.zip"
+  },
+  "setup": {
+    "file": "/dl/THL-Setup_0.2.9.exe"
   }
 }
