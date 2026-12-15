@@ -1,25 +1,25 @@
 {
-  "version": "0.2.9",
+  "version": "1.0.0",
   "released": "2026-12-15",
-  "notes": "宿主 0.2.9：去掉代码混淆（0.2.8 的混淆版会被部分杀毒软件误报），减少被拦截的可能；功能与 0.2.8 相同，装了 0.2.8 的在 Revit 里点「下载更新」即可。",
+  "notes": "宿主 1.0.0：安装程序改用 Inno Setup（免管理员、自动识别 Revit 2018 ~ 2026、可在「应用和功能」里卸载），宿主文件不再混淆，减少被杀毒软件误报；插件和功能与 0.2.9 相同，在 Revit 里点「下载更新」即可升级。",
   "assets": {
     "net8": {
       "url": "/api/dl/host-net8",
-      "file": "/dl/host/THL-Host-net8_0.2.9.zip",
-      "sha256": "1708d36216eb7f9bdbaae20aecc2b194b39c53c24567795c665419532cc0ca70",
-      "size": 7192465
+      "file": "/dl/host/THL-Host-net8_1.0.0.zip",
+      "sha256": "aa7bd9acdcbaa18f0d5df7c4dd057e7487774f3a34c29fdbca3164e6b8851ffb",
+      "size": 7192525
     },
     "net10": {
       "url": "/api/dl/host-net10",
-      "file": "/dl/host/THL-Host-net10_0.2.9.zip",
-      "sha256": "73239525c25803d93ae1fe421dd8e7c76e46697184a450d581ff3de10705394d",
-      "size": 7192448
+      "file": "/dl/host/THL-Host-net10_1.0.0.zip",
+      "sha256": "4d280b5597cfc0e3a591667fc538b594afc369150b1f8c1e843bbcf0362607e9",
+      "size": 7192516
     }
   },
   "installer": {
     "file": "/dl/THL-Host.zip"
   },
   "setup": {
-    "file": "/dl/THL-Setup_0.2.9.exe"
+    "file": "/dl/THL-Setup_1.0.0.exe"
   }
 }
