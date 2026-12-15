@@ -1,19 +1,19 @@
 {
-  "version": "0.2.9",
+  "version": "1.0.0",
   "released": "2026-12-15",
-  "notes": "宿主 0.2.9：去掉代码混淆（0.2.8 的混淆版会被部分杀毒软件误报），减少被拦截的可能；功能与 0.2.8 相同，装了 0.2.8 的在 Revit 里点「下载更新」即可。",
+  "notes": "宿主 1.0.0：安装程序改用 Inno Setup（免管理员、自动识别 Revit 2018 ~ 2026、可在「应用和功能」里卸载），宿主文件不再混淆，减少被杀毒软件误报；插件和功能与 0.2.9 相同，在 Revit 里点「下载更新」即可升级。",
   "assets": {
     "net472": {
       "url": "/api/dl/host2020-net472",
-      "file": "/dl/host2020/THL-Host-net472_0.2.9.zip",
-      "sha256": "dac979c3a77eb923501dc19098aab2f4d61efb2cfc3bca67cc6cbc3213928bc0",
-      "size": 7535428
+      "file": "/dl/host2020/THL-Host-net472_1.0.0.zip",
+      "sha256": "cc25f5b1b060d405757433e4a2ef143938d0cad298f05b277ba1a8a6ff1679c5",
+      "size": 7535376
     }
   },
   "installer": {
     "file": "/dl/THL-Host.zip"
   },
   "setup": {
-    "file": "/dl/THL-Setup_0.2.9.exe"
+    "file": "/dl/THL-Setup_1.0.0.exe"
   }
 }
