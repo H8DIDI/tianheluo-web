@@ -6,14 +6,14 @@
     "net8": {
       "url": "/api/dl/host-net8",
       "file": "/dl/host/THL-Host-net8_1.0.0.zip",
-      "sha256": "aa7bd9acdcbaa18f0d5df7c4dd057e7487774f3a34c29fdbca3164e6b8851ffb",
-      "size": 7192525
+      "sha256": "007804a779e9798bc6447a313f0bce797698040c9bc1866ea1204f6cafa44942",
+      "size": 5330281
     },
     "net10": {
       "url": "/api/dl/host-net10",
       "file": "/dl/host/THL-Host-net10_1.0.0.zip",
-      "sha256": "4d280b5597cfc0e3a591667fc538b594afc369150b1f8c1e843bbcf0362607e9",
-      "size": 7192516
+      "sha256": "cf01114b18a49f8012fefa52154480bc7d405b6892c82bd4d8c2ebf8556622b4",
+      "size": 5330272
     }
   },
   "installer": {

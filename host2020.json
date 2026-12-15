@@ -6,8 +6,8 @@
     "net472": {
       "url": "/api/dl/host2020-net472",
       "file": "/dl/host2020/THL-Host-net472_1.0.0.zip",
-      "sha256": "cc25f5b1b060d405757433e4a2ef143938d0cad298f05b277ba1a8a6ff1679c5",
-      "size": 7535376
+      "sha256": "b664bd13b9ca9f81d6fc69eba7eec488fce8888b7d5c9b4d41b4b72d12f137ba",
+      "size": 5673132
     }
   },
   "installer": {
