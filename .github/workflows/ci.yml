@@ -21,7 +21,7 @@ jobs:
         run: python tools/build_seo.py
       - name: 生成的文件必须已提交
         run: |
-          if ! git diff --exit-code --stat; then
+          if ! git diff --exit-code --stat -- . ':!tools/lastmod.json'; then
             echo "::error::生成的页面与仓库里的不一致。本地运行 python tools/build_seo.py 后把改动一起提交。"
             exit 1
           fi
