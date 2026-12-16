@@ -1266,11 +1266,11 @@
         "三种原三维显隐策略：平面隐藏、粗略/中等隐藏、保留，精细视图仍显示模型",
         "通过 IFamilyLoadOptions 载回族，保留已放置实例的参数值；图例表单事务创建"
       ],
-      "version": "0.1.0",
+      "version": "0.1.2",
       "revit": "2018-2026",
-      "size": "37 KB",
+      "size": "38 KB",
       "status": "beta",
-      "sha256": "1d4acfb21b85ec6270961bd5ed8dcfab08903b32d02ccb8ed49352b00b968688",
+      "sha256": "6800ab6415da54b69827743fbebbce42157e8ff699bcc5c0e99eb8e8692b5410",
       "hostApi": 1,
       "date": "2026-12-15",
       "maturity": "beta",
@@ -1281,7 +1281,7 @@
       "license": "MIT",
       "homepage": "",
       "download": "/api/dl/r2020-legend-mapper",
-      "file": "/dl/r2020/legend-mapper_0.1.0.thlp",
+      "file": "/dl/r2020/legend-mapper_0.1.2.thlp",
       "pitch": {
         "verb": "写入",
         "obj": "国标二维图例",
