@@ -2078,6 +2078,43 @@
         "how": "点选",
         "safe": "可撤销"
       }
+    },
+    {
+      "id": "legend-mapper",
+      "name": "图例映射",
+      "en": "legend-mapper",
+      "category": "图纸视图",
+      "summary": "内置 50 项机电国标二维图例，一键写入项目里已载入的第三方族（符号线或嵌套注释族两种方式），并可生成构件图例表；写入前有预览确认。",
+      "description": "内置 50 项机电国标二维矢量图例库，一键将标准图例写入项目已载入的第三方族（支持符号线与注释族嵌套两种模式），并一键生成项目图例表。\n支持 3D 族缩略图浏览、关键词智能匹配、平面原三维显隐控制与接口自动对齐；兼容 Revit 2018-2026。",
+      "features": [
+        "50 项内置国标机电图例（阀门、管道附件、消防仪表、风阀、电气末端、水泵设备），可上传 rfa / dxf / json 或从视图选线入库",
+        "自动匹配：按族名关键词推荐图例，按接口或包围盒自动对中、可旋转 0/90/180/270°",
+        "三种原三维显隐策略：平面隐藏、粗略/中等隐藏、保留，精细视图仍显示模型",
+        "通过 IFamilyLoadOptions 载回族，保留已放置实例的参数值；图例表单事务创建"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "37 KB",
+      "status": "beta",
+      "sha256": "1d4acfb21b85ec6270961bd5ed8dcfab08903b32d02ccb8ed49352b00b968688",
+      "hostApi": 1,
+      "date": "2026-12-15",
+      "maturity": "beta",
+      "glyph": "图",
+      "color": "#2563EB",
+      "tier": "official",
+      "author": "didi",
+      "license": "MIT",
+      "homepage": "",
+      "download": "/api/dl/legend-mapper",
+      "file": "/dl/legend-mapper_0.1.0.thlp",
+      "pitch": {
+        "verb": "写入",
+        "obj": "国标二维图例",
+        "result": "给项目里的第三方族补上标准平面图例并生成图例表",
+        "how": "对话框",
+        "safe": "先预览"
+      }
     }
   ],
   "lexicon": {
