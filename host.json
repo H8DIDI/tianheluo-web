@@ -1,25 +1,25 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "released": "2026-12-16",
-  "notes": "宿主 1.0.1：修复装了很多插件的电脑上 Revit 功能区选项卡名额用完、天河落启动失败（Too many tabs）的问题，现在会自动把面板放进「附加模块」选项卡；其余功能不变，在 Revit 里点「下载更新」即可升级。",
+  "notes": "宿主 1.1.0：新增「AI 端口」，让 Claude、Cursor 等 AI 通过 MCP 读取和操作当前 Revit 模型（查构件、建墙板管线、改参数、出视图图纸、导出 DWG/PDF/IFC 等 51 个工具）；只连本机、需令牌，默认全权限，可改成只读；每次操作可 Ctrl+Z 撤销。需要电脑装有 Python 3.10+。在 Revit 里点「下载更新」即可升级。",
   "assets": {
     "net8": {
       "url": "/api/dl/host-net8",
-      "file": "/dl/host/THL-Host-net8_1.0.1.zip",
-      "sha256": "22dfe668ce7d0e50ee8ca03d37fd9b51f4839cae8865a7b912710befc589c345",
-      "size": 5330374
+      "file": "/dl/host/THL-Host-net8_1.1.0.zip",
+      "sha256": "1144250b369e180c1d8e82067466b93fbc41db217c1c6d5474c52417ea1be812",
+      "size": 5657337
     },
     "net10": {
       "url": "/api/dl/host-net10",
-      "file": "/dl/host/THL-Host-net10_1.0.1.zip",
-      "sha256": "2a0473a1c295633c6a9f8afdda1873afe73b45cd13443a450050c2782c8d424f",
-      "size": 5330375
+      "file": "/dl/host/THL-Host-net10_1.1.0.zip",
+      "sha256": "3a242b7b866f4c996138f9a6fa4a9dcdfc235917118965917b136be0968b9bea",
+      "size": 5657340
     }
   },
   "installer": {
     "file": "/dl/THL-Host.zip"
   },
   "setup": {
-    "file": "/dl/THL-Setup_1.0.1.exe"
+    "file": "/dl/THL-Setup_1.1.0.exe"
   }
 }

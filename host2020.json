@@ -1,19 +1,19 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "released": "2026-12-16",
-  "notes": "宿主 1.0.1：修复装了很多插件的电脑上 Revit 功能区选项卡名额用完、天河落启动失败（Too many tabs）的问题，现在会自动把面板放进「附加模块」选项卡；其余功能不变，在 Revit 里点「下载更新」即可升级。",
+  "notes": "宿主 1.1.0：新增「AI 端口」，让 Claude、Cursor 等 AI 通过 MCP 读取和操作当前 Revit 模型（查构件、建墙板管线、改参数、出视图图纸、导出 DWG/PDF/IFC 等 51 个工具）；只连本机、需令牌，默认全权限，可改成只读；每次操作可 Ctrl+Z 撤销。需要电脑装有 Python 3.10+。在 Revit 里点「下载更新」即可升级。",
   "assets": {
     "net472": {
       "url": "/api/dl/host2020-net472",
-      "file": "/dl/host2020/THL-Host-net472_1.0.1.zip",
-      "sha256": "0c0b8182ffa53d222dbe9abce27f5bc273a2c1bf12fa63d396f01c7da579b20f",
-      "size": 5673194
+      "file": "/dl/host2020/THL-Host-net472_1.1.0.zip",
+      "sha256": "96fe3439d10212d917dd587027913106c188e798f1c234782878ffb7aa9051d8",
+      "size": 5999822
     }
   },
   "installer": {
     "file": "/dl/THL-Host.zip"
   },
   "setup": {
-    "file": "/dl/THL-Setup_1.0.1.exe"
+    "file": "/dl/THL-Setup_1.1.0.exe"
   }
 }
