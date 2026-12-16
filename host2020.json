@@ -1,19 +1,19 @@
 {
-  "version": "1.0.0",
-  "released": "2026-12-15",
-  "notes": "宿主 1.0.0：安装程序改用 Inno Setup（免管理员、自动识别 Revit 2018 ~ 2026、可在「应用和功能」里卸载），宿主文件不再混淆，减少被杀毒软件误报；插件和功能与 0.2.9 相同，在 Revit 里点「下载更新」即可升级。",
+  "version": "1.0.1",
+  "released": "2026-12-16",
+  "notes": "宿主 1.0.1：修复装了很多插件的电脑上 Revit 功能区选项卡名额用完、天河落启动失败（Too many tabs）的问题，现在会自动把面板放进「附加模块」选项卡；其余功能不变，在 Revit 里点「下载更新」即可升级。",
   "assets": {
     "net472": {
       "url": "/api/dl/host2020-net472",
-      "file": "/dl/host2020/THL-Host-net472_1.0.0.zip",
-      "sha256": "b664bd13b9ca9f81d6fc69eba7eec488fce8888b7d5c9b4d41b4b72d12f137ba",
-      "size": 5673132
+      "file": "/dl/host2020/THL-Host-net472_1.0.1.zip",
+      "sha256": "0c0b8182ffa53d222dbe9abce27f5bc273a2c1bf12fa63d396f01c7da579b20f",
+      "size": 5673194
     }
   },
   "installer": {
     "file": "/dl/THL-Host.zip"
   },
   "setup": {
-    "file": "/dl/THL-Setup_1.0.0.exe"
+    "file": "/dl/THL-Setup_1.0.1.exe"
   }
 }
