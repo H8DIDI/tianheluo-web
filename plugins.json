@@ -2041,6 +2041,43 @@
         "how": "框选",
         "safe": "可撤销"
       }
+    },
+    {
+      "id": "pipe-identifier",
+      "name": "管道标识",
+      "en": "pipe-identifier",
+      "category": "井与管线",
+      "summary": "在 Revit 管道表面生成贴合管壁的三维色环、底色贴标、介质文字和流向箭头；视图里先实时预览、可微调，确认后一次 Ctrl+Z 撤销。",
+      "description": "在管道表面生成贴合管壁的三维色环、底色贴标、介质文字与流向箭头，支持视图内实时预览旋转与同方向管段一键布置。\n默认自动面向当前视图，支持指定管顶/管底/四侧；兼容 Revit 2018-2026，可一键撤销。",
+      "features": [
+        "三种样式：整圈色环 / 底色贴标 / 只有文字和箭头",
+        "文字留空时自动读管道的系统类型名称，内置 12 项常用预设可增删",
+        "视图内实时预览，可绕管转 ±90°、换到对面、翻转箭头；手动放置或一键布置同方向管段",
+        "按管径加保温厚度贴合外表面；单个事务，一次 Ctrl+Z 撤销"
+      ],
+      "version": "0.2.0",
+      "revit": "2018-2026",
+      "size": "32 KB",
+      "status": "beta",
+      "sha256": "f2f41fa7b5de0a4dc3753d43b738d96c79b42a8b92a0b8b89b9409b711176a3b",
+      "hostApi": 1,
+      "date": "2026-12-15",
+      "maturity": "beta",
+      "glyph": "标",
+      "color": "#087DB9",
+      "tier": "official",
+      "author": "",
+      "license": "MIT",
+      "homepage": "",
+      "download": "/api/dl/pipe-identifier",
+      "file": "/dl/pipe-identifier_0.2.0.thlp",
+      "pitch": {
+        "verb": "生成",
+        "obj": "管道三维标识",
+        "result": "色环、介质文字和流向箭头贴在管壁上",
+        "how": "点选",
+        "safe": "可撤销"
+      }
     }
   ],
   "lexicon": {
