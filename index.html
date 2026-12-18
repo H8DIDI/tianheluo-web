@@ -750,6 +750,34 @@
     <div class="pitch"><b class="pv">截图标注</b><span class="po">当前视图</span><i aria-hidden="true">→</i><span class="pr">圈出问题点，复制、保存或钉在屏幕上</span></div>
     <p>一键截下<em class="ho">当前视图</em>（或整个 Revit 窗口），在弹出的画板上用画笔、方框、箭头、文字、序号圈问题点。</p>
     <div class="meta"><span class="tag how" title="点一下按钮就执行，不用先选">一键</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/sheet-qr">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">码</span>
+      <h3>图纸验版二维码<small>sheet-qr</small></h3></div>
+    <div class="pitch"><b class="pv">生成</b><span class="po">图纸验版二维码</span><i aria-hidden="true">→</i><span class="pr">现场手机一扫，就知道手里这张图是不是过期版</span></div>
+    <p>给图纸<em class="hv">批量</em>盖一个验版二维码，里面写着图号和打印时的版本；现场扫码打开天河落验版页，和项目发布的最新版本清单比对，立刻显示「是最新版」或「已过期」。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/web-preview">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#F59E0B,#F59E0B99);border-color:#F59E0B88;color:#fff;font-weight:800">网</span>
+      <h3>模型网页预览漫游<small>web-preview</small></h3></div>
+    <div class="pitch"><b class="pv">导出</b><span class="po">可漫游的模型网页</span><i aria-hidden="true">→</i><span class="pr">一个 html 文件发给甲方，手机微信点开就能转着看、走进去</span></div>
+    <p>把当前三维视图里看得见的模型<em class="hv">导出</em>成一个网页文件：浏览器里环绕查看、WASD 漫游、水平剖切、按类别显示隐藏、点构件看族类型和楼层，手机微信也能直接打开。</p>
+    <div class="meta"><span class="tag how" title="点一下按钮就执行，不用先选">一键</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">导出</span></div>
+  </a>
+  <a class="pc" href="/plugins/energy-score">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#A78BFA,#A78BFA99);border-color:#A78BFA88;color:#fff;font-weight:800">能</span>
+      <h3>围护结构能耗粗评<small>energy-score</small></h3></div>
+    <div class="pitch"><b class="pv">检查</b><span class="po">围护结构节能</span><i aria-hidden="true">→</i><span class="pr">方案阶段一键打节能分，指出窗墙比、保温哪儿拖后腿</span></div>
+    <p>统计外墙、外窗、屋顶、首层地面的面积和传热系数，算各朝向窗墙比、体形系数，按气候区度日数粗估采暖空调用电，和按规范限值做的参照建筑比，给出 0~100 节能分和改进建议。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">模型维护</span></div>
+  </a>
+  <a class="pc" href="/plugins/model-patrol">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#A78BFA,#A78BFA99);border-color:#A78BFA88;color:#fff;font-weight:800">巡</span>
+      <h3>模型巡检视点<small>model-patrol</small></h3></div>
+    <div class="pitch"><b class="pv">体检</b><span class="po">整个模型</span><i aria-hidden="true">→</i><span class="pr">警告和没接上的管线按位置排成巡检点，一张张三维视图看过去</span></div>
+    <p>收集 Revit 警告和管线没接上的开口端，按楼层和位置聚成巡检点，每个点自动建一张带剖面框的三维视图并把问题构件标红，按问题多少排序，看完一个跳下一个。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">模型维护</span></div>
   </a><!--/seo:featured--></div>
   <div class="cta" style="justify-content:flex-start"><a class="btn" href="/store">查看全部插件 →</a></div>
 </div></section>
