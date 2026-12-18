@@ -100,6 +100,26 @@
       "color": "#EF4444",
       "tier": "official",
       "author": "didi"
+    },
+    {
+      "id": "well-extract",
+      "name": "井信息提取",
+      "version": "0.1.0",
+      "summary": "按图层读出市政图里每口井的编号、坐标、标高、井深、管径等参数，按井号顺序导出 Excel。",
+      "description": "从市政图里按图层读出每口井的编号、坐标和参数，按井号顺序导出 Excel。勾选井编号图层、参数图层（标高、井深、管径…）和井符号图层（块/圆）；参数文字自动归到最近的井，认得出的 X=/Y= 坐标、地面标高、井底标高、井深、DN 管径、i= 坡度、井尺寸、井类型各成一列，井块属性也各成一列，其余放「附近文字」列。只读，不改图。",
+      "category": "数据提取",
+      "acad": "2018+",
+      "hostApi": 1,
+      "status": "beta",
+      "download": "/dl/acad/well-extract_0.1.0.thlp",
+      "file": "/dl/acad/well-extract_0.1.0.thlp",
+      "sha256": "f14a4c69eeef8e86470784436618d45ed6c2d7b6f8d6fa603d5b1c8bd17d2c13",
+      "size": "36 KB",
+      "date": "2026-12-18",
+      "glyph": "井",
+      "color": "#3FA9FF",
+      "tier": "official",
+      "author": "didi"
     }
   ]
 }
