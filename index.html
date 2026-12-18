@@ -589,6 +589,62 @@
     <div class="pitch"><b class="pv">导入卫星图</b><span class="po">周边场景</span><i aria-hidden="true">→</i><span class="pr">输入地名导入卫星底图，按实时天气下雨下雪</span></div>
     <p>输入地名或在地图上点选，<em class="hv">导入</em>周边卫星影像当三维底图，按实时天气自动下雨下雪；需要时可一键放成项目里的真构件（常规模型，改边长就能改大小）。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/color-by-param">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">色</span>
+      <h3>按参数值着色<small>color-by-param</small></h3></div>
+    <div class="pitch"><b class="pv">着色</b><span class="po">视图中的构件</span><i aria-hidden="true">→</i><span class="pr">每个参数值一种颜色，附图例</span></div>
+    <p>在当前视图里，按某个参数的值给构件上色：选类别、选参数，每个不同的值自动配一种颜色（实体填充 + 投影线）。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/model-diff">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">变</span>
+      <h3>模型变化对比<small>model-diff</small></h3></div>
+    <div class="pitch"><b class="pv">对比</b><span class="po">新旧两版模型</span><i aria-hidden="true">→</i><span class="pr">列出新增、删除、修改的构件</span></div>
+    <p>收到合作方的新版模型，不知道改了哪里？先给旧模型拍一个「快照」（保存为 .json 文件），打开新模型后再「<em class="hv">对比</em>」。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/param-combine">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">组</span>
+      <h3>参数组合填写<small>param-combine</small></h3></div>
+    <div class="pitch"><b class="pv">拼接</b><span class="po">多个参数</span><i aria-hidden="true">→</i><span class="pr">按模板写进编号或注释</span></div>
+    <p>用一个模板把几个参数拼起来，写进目标参数，例如「{标高}-{类型名称}-{标记}」→ <em class="hv">编号</em>/注释。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/param-lookup">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">对</span>
+      <h3>对照表填参数<small>param-lookup</small></h3></div>
+    <div class="pitch"><b class="pv">按表填写</b><span class="po">构件参数</span><i aria-hidden="true">→</i><span class="pr">A 参数是什么值，B 参数就填什么</span></div>
+    <p>按对照表<em class="hv">批量</em>填参数：A 参数是什么值，B 参数就填什么。比如「类型名称 → 材料编码」「系统类型 → 管道颜色」。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/select-by-value">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">筛</span>
+      <h3>按参数值筛选选择<small>select-by-value</small></h3></div>
+    <div class="pitch"><b class="pv">选中</b><span class="po">符合条件的构件</span><i aria-hidden="true">→</i><span class="pr">按包含、等于、大于等条件一键选择</span></div>
+    <p>按条件<em class="hv">选中</em>构件：选类别和参数，再写条件，例如「包含 消防」「= 1F」「&gt; 2400」「为空」。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/dup-instances">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">叠</span>
+      <h3>重叠重复构件清理<small>dup-instances</small></h3></div>
+    <div class="pitch"><b class="pv">清理</b><span class="po">重叠的重复构件</span><i aria-hidden="true">→</i><span class="pr">同位置的多余构件一键删掉</span></div>
+    <p>找出同一位置重复放置的构件（同类型、同位置、同方向，误差 1 mm 内），例如复制粘贴两次的门、柱、设备、管段。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/room-tag-place">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">房</span>
+      <h3>房间标记归位<small>room-tag-place</small></h3></div>
+    <div class="pitch"><b class="pv">整理</b><span class="po">房间标记</span><i aria-hidden="true">→</i><span class="pr">统一摆到房间中心或角落</span></div>
+    <p>把当前平面里的<em class="ho">房间标记</em>统一摆到房间的同一位置：房间中心、房间定位点，或左上 / 右上 / 左下 / 右下角（离墙留边距）。</p>
+    <div class="meta"><span class="tag how" title="点一下按钮就执行，不用先选">一键</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
+  </a>
+  <a class="pc" href="/plugins/crop-fit">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">裁</span>
+      <h3>裁剪框贴合构件<small>crop-fit</small></h3></div>
+    <div class="pitch"><b class="pv">调整</b><span class="po">平面裁剪框</span><i aria-hidden="true">→</i><span class="pr">收到构件外轮廓再留边距</span></div>
+    <p>把平面 / 天花板 / 结构平面视图的裁剪框收到视图里模型构件的外轮廓，再留一圈边距（默认 1000 mm）。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸视图</span></div>
   </a><!--/seo:featured--></div>
   <div class="cta" style="justify-content:flex-start"><a class="btn" href="/store">查看全部插件 →</a></div>
 </div></section>
