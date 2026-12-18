@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revit 排水管坡度检查插件（坡度不足批量查找）| 天河落 THL</title>
+<meta name="description" content="检查重力管（排水、雨水、污水等）的坡度：列出坡度小于下限或大于上限的横管，导出 CSV 并选中。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<link rel="canonical" href="https://tianheluo.com/plugins/pipe-slope">
+<meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
+<meta property="og:title" content="Revit 排水管坡度检查插件（坡度不足批量查找）| 天河落 THL"><meta property="og:description" content="检查重力管（排水、雨水、污水等）的坡度：列出坡度小于下限或大于上限的横管，导出 CSV 并选中。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta property="og:url" content="https://tianheluo.com/plugins/pipe-slope"><meta property="og:image" content="https://tianheluo.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06080E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=7bb7edbc">
+<link rel="stylesheet" href="/fx.css?v=70c57853">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "管道坡度检查", "alternateName": "pipe-slope", "description": "检查重力管（排水、雨水、污水等）的坡度：列出坡度小于下限或大于上限的横管，导出 CSV 并选中。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/pipe-slope", "applicationCategory": "DesignApplication", "applicationSubCategory": "管线调整", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-18", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "管道坡度检查", "item": "https://tianheluo.com/plugins/pipe-slope"}]}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+<div class="wrap">
+  <a class="brand" href="/"><img class="logo" src="/img/logo-nav.svg" width="28" height="28" alt="">天河落</a>
+  <nav>
+    <a href="/store" class="on">插件商店</a>
+    <a href="/developers" class="">开发者</a>
+    <a href="/contact" class="">交流群</a>
+    <a href="/more" class="">更多</a>
+    <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与插件源码（GitHub）"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="hud-open" type="button" data-hud aria-label="搜索插件与页面（Ctrl+K）" title="搜索插件与页面（Ctrl K）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11.2 11.2 14.5 14.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+  <a class="btn sm pri" href="/api/dl/host-setup" download data-host-dl title="下载 THL-Setup.exe（约 11 MB）：先关闭 Revit，再双击安装">下载宿主</a>
+</div></header>
+<main class="wrap" id="detail" style="padding-bottom:40px">
+  <div class="crumb"><a href="/store">插件商店</a> / 管道坡度检查</div>
+  <div class="dh"><span class="pic" style="width:72px;height:72px;font-size:36px;background:linear-gradient(135deg,#14B8A6,#14B8A699);border-color:#14B8A688;color:#fff;font-weight:800">坡</span>
+    <div><h1>管道坡度检查</h1><div class="meta" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">管线调整</span></div></div></div>
+  <div class="pitch big"><b class="pv">检查</b><span class="po">重力管坡度</span><i aria-hidden="true">→</i><span class="pr">坡度不够或过大的管段一键选中</span></div>
+  <p class="lead" style="margin:10px 0 0;text-align:left;max-width:680px"><em class="hv">检查</em>重力管（排水、雨水、污水等）的坡度：列出坡度小于下限或大于上限的横管，<em class="hv">导出</em> CSV 并选中。</p>
+  <div class="dcols">
+    <div class="stack">
+
+      <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">排水、雨水管坡度不够要返工，几百根管段很难一根根看。</p></div>
+      <div class="panel"><h4>怎么用</h4><ol><li>运行插件，选「检查重力管坡度」。</li><li>勾选要检查的系统，输入最小坡度（可写范围 0.5-5）。</li><li>不合格管段被选中，明细导出到桌面 CSV。</li></ol></div>
+      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\pipe-slope.log 发回来。</li><li>不修改模型，只改变选择集。</li><li>功能思路参考 GitHub 开源项目 OxyzenDigital pyRevit-Extensions（Apache-2.0），代码是天河落独立重写的。</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>按系统批量检查横管坡度</li><li>可设下限和上限</li><li>明细 CSV 导出</li><li>两点量高差、距离和坡度</li></ul></div>
+      <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
+        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        有新版本时，插件中心会提示「更新」，一键即可。</p></div>
+      <div class="panel"><h4>同类插件</h4><ul><li><a href="/plugins/mep-break" style="color:var(--blue)">管线打断</a><span style="color:var(--dim)"> — 和 Revit 的 SL（拆分图元）一样用：直接在水管、风管…</span></li><li><a href="/plugins/mep-bundle" style="color:var(--blue)">管线并线绕行</a><span style="color:var(--dim)"> — 选一束互相平行的管线，保持间距一起平移绕开障碍，一次完成，不会各绕各的互相打架。</span></li><li><a href="/plugins/mep-clash" style="color:var(--blue)">管线碰撞检查</a><span style="color:var(--dim)"> — 只读：选水管、风管、桥架、线管或排管…</span></li><li><a href="/plugins/mep-continuity" style="color:var(--blue)">管线连续性检查</a><span style="color:var(--dim)"> — 只读：选管线，查有没有开口、接口没对上、邻接构件属于别的系统，导出清单…</span></li><li><a href="/plugins/mep-corridor" style="color:var(--blue)">管线多根协调绕行</a><span style="color:var(--dim)"> — 一次选很多根、互相交叉也行：自动选上/下/左/右，保证改完之后互相不冲突…</span></li></ul>
+        <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
+    </div>
+    <div class="panel"><dl class="kv">
+      <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
+      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>6 KB</dd><dt>更新</dt><dd>2026-12-18</dd>
+      <dt>下载</dt><dd><span data-dl="pipe-slope">暂无</span></dd>
+      
+      </dl>
+      
+      <a class="btn pri" href="/api/dl/pipe-slope" download>下载插件</a>
+      
+    </div>
+  </div>
+</main>
+<footer id="foot">
+<div class="wrap">
+  <div><b>天河落 Tianheluo</b>面向 Revit 的插件宿主与应用商店。<br>支持 Revit 2018 ~ 2026。</div>
+  <div><b>产品</b><a href="/store">插件商店</a><a href="/start">快速上手</a><a href="/install">安装指南</a><a href="/more">更多 · AutoCAD 插件</a><a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主源码</a><a href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a></div>
+  <div><b>联系与投稿</b><a href="mailto:jiajiabimer@gmail.com">jiajiabimer@gmail.com</a><a href="/contact">加微信 · 交流群</a><a href="/developers">开发者 · 提交插件</a><a href="/ai">AI 开发规范</a><a href="/privacy">隐私说明</a><a href="/privacy#code-signing">Code signing policy</a></div>
+  <div class="wx"><b>Revit 插件交流群</b><a href="/contact"><img src="/wechat-didi-sm.png" alt="微信二维码 didi" width="104" height="104" loading="lazy"></a><span>加微信 didi，拉你进群：提建议、反馈体验、投稿插件</span></div>
+  <div class="copy">© 2026 天河落 · Revit 是 Autodesk, Inc. 的商标，本站与 Autodesk 无关联。为改进网站，会记录访问 IP 与大致城市（保留 180 天，不出售、不分享），详见<a href="/privacy">隐私说明</a>。</div>
+</div></footer>
+<script src="/app.js?v=fc77a37a"></script>
+<script src="/fx.js?v=2544f625"></script>
+</body>
+</html>
