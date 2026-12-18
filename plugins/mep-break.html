@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Revit 管线打断插件（水管/风管/桥架/线管点一处断开，自动接接头件）| 天河落 THL</title>
-<meta name="description" content="在一根水管、风管、桥架或线管上点一个位置把它断开，两段之间自动接上接头件（桥架和线管没有接头件时直接对接），系统和保温保持。Revit 2026 免费开源插件，天河落一键安装。">
+<meta name="description" content="和 Revit 的 SL（拆分图元）一样用：直接在水管、风管、桥架或线管上点要断开的位置，连续点、Esc 结束，平面、剖面…Revit 2026 免费开源插件，天河落一键安装。">
 <link rel="canonical" href="https://tianheluo.com/plugins/mep-break">
 <meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
-<meta property="og:title" content="Revit 管线打断插件（水管/风管/桥架/线管点一处断开，自动接接头件）| 天河落 THL"><meta property="og:description" content="在一根水管、风管、桥架或线管上点一个位置把它断开，两段之间自动接上接头件（桥架和线管没有接头件时直接对接），系统和保温保持。Revit 2026 免费开源插件，天河落一键安装。">
+<meta property="og:title" content="Revit 管线打断插件（水管/风管/桥架/线管点一处断开，自动接接头件）| 天河落 THL"><meta property="og:description" content="和 Revit 的 SL（拆分图元）一样用：直接在水管、风管、桥架或线管上点要断开的位置，连续点、Esc 结束，平面、剖面…Revit 2026 免费开源插件，天河落一键安装。">
 <meta property="og:url" content="https://tianheluo.com/plugins/mep-break"><meta property="og:image" content="https://tianheluo.com/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "管线打断", "alternateName": "mep-break", "description": "在一根水管、风管、桥架或线管上点一个位置把它断开，两段之间自动接上接头件（桥架和线管没有接头件时直接对接），系统和保温保持。Revit 2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/mep-break", "applicationCategory": "DesignApplication", "applicationSubCategory": "管线调整", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-10-31", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "license": "https://opensource.org/license/mit", "codeRepository": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/mep-break", "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "管线打断", "item": "https://tianheluo.com/plugins/mep-break"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "管线打断", "alternateName": "mep-break", "description": "和 Revit 的 SL（拆分图元）一样用：直接在水管、风管、桥架或线管上点要断开的位置，连续点、Esc 结束，平面、剖面…Revit 2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/mep-break", "applicationCategory": "DesignApplication", "applicationSubCategory": "管线调整", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2026；天河落宿主", "softwareVersion": "0.1.2", "dateModified": "2026-12-18", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "license": "https://opensource.org/license/mit", "codeRepository": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/mep-break", "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "管线打断", "item": "https://tianheluo.com/plugins/mep-break"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -42,12 +42,12 @@
     <div><h1>管线打断</h1><div class="meta" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
       <span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-rs" title="可还原：配套的「还原」插件能接回原样">可还原</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">管线调整</span></div></div></div>
   <div class="pitch big"><b class="pv">打断</b><span class="po">管线</span><i aria-hidden="true">→</i><span class="pr">两段自动接上接头件</span></div>
-  <p class="lead" style="margin:10px 0 0;text-align:left;max-width:680px">在一根水管、风管、桥架或线管上点一个位置把它<em class="hv">断开</em>，两段之间自动接上接头件（桥架和线管没有接头件时直接对接），系统和保温保持。</p>
+  <p class="lead" style="margin:10px 0 0;text-align:left;max-width:680px">和 Revit 的 SL（拆分图元）一样用：直接在水管、风管、桥架或线管上点要<em class="hv">断开</em>的位置，连续点、Esc 结束，平面、剖面、三维视图都能点（立管也行）。</p>
   <div class="dcols">
     <div class="stack">
 
-      <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">在一根水管、风管、桥架或线管上点一个位置把它断开，两段之间自动接上接头件（桥架和线管没有接头件时直接对接），系统和保温保持。</p></div>
-      <div class="panel"><h4>怎么用</h4><ol><li>选一根管线。</li><li>点「管线打断」，在管线上点断开的位置。</li><li>完成；可用「管线还原」接回。</li></ol></div>
+      <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">和 Revit 的 SL（拆分图元）一样用：直接在水管、风管、桥架或线管上点要断开的位置，连续点、Esc 结束，平面、剖面、三维视图都能点（立管也行）。两段之间自动接接头件（风管类型没配活接头、桥架和线管没有接头件时直接对接），系统、保温层和风管内衬都保持。</p></div>
+      <div class="panel"><h4>怎么用</h4><ol><li>点「管线打断」。</li><li>直接在水管、风管、桥架或线管上点要断开的位置，可以连续点，平面、剖面、三维视图都行。</li><li>按 Esc 结束；可 Ctrl+Z 撤销，或用「管线还原」接回最近一次。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：已在测试项目里跑通，建议先在模型副本上用，写入前看清单。</li><li>所有改动可 Ctrl+Z 撤销；绕行和打断可用「管线还原」一次接回。</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
@@ -57,8 +57,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2026</dd>
-      <dt>大小</dt><dd>73 KB</dd><dt>更新</dt><dd>2026-10-31</dd>
+      <dt>版本</dt><dd>0.1.2</dd><dt>适配</dt><dd>Revit 2026</dd>
+      <dt>大小</dt><dd>75 KB</dd><dt>更新</dt><dd>2026-12-18</dd>
       <dt>下载</dt><dd><span data-dl="mep-break">暂无</span></dd>
       <dt>原作者</dt><dd>didi</dd>
       <dt>开源许可</dt><dd>MIT</dd></dl>
