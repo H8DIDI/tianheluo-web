@@ -1,0 +1,71 @@
+name: auto-publish
+
+# 自动上架 Python 插件（不需要开电脑）：
+# 从 tianheluo-core 的 main 取 tools/auto_publish.json 里列出的插件，打包、用天河落私钥签名、写进两份商店清单、
+# 重新生成页面并推回本仓库（Cloudflare Pages 随之部署）。线上已经是这个版本的插件会跳过，所以重复运行没有副作用。
+# 需要仓库密钥 THL_SIGN_KEY：内容是本机 %USERPROFILE%\.tianheluo\plugin-signing-key.pem 的全文。
+# 私钥和宿主内置公钥对不上时脚本会直接停止，不会上架装不上的包。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"     # 每小时检查一次 tianheluo-core 有没有新的或升了版本的插件
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: H8DIDI/tianheluo-core
+          ref: main
+          path: core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cryptography==43.* markdown
+      - name: 写入签名私钥
+        env:
+          KEY: ${{ secrets.THL_SIGN_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::仓库还没有 THL_SIGN_KEY 密钥"; exit 1; fi
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/thl.pem"
+      - name: 离线测试
+        working-directory: core
+        run: |
+          python -W ignore tests/test_python_plugins.py
+          python -W ignore tests/test_ref_ports.py
+      - name: 打包、签名、写商店清单
+        id: pub
+        env:
+          THL_SITE_DIR: ${{ github.workspace }}/site
+          THL_SIGN_KEY: ${{ runner.temp }}/thl.pem
+        run: python -W ignore core/tools/ci_publish_python.py
+      - name: 提交并推送
+        if: steps.pub.outputs.published != ''
+        working-directory: site
+        env:
+          MSG: ${{ steps.pub.outputs.published }}
+        run: |
+          git config user.name H8DIDI
+          git config user.email H8DIDI@users.noreply.github.com
+          git add -A
+          git commit -m "自动上架：$MSG"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+      - name: 清理私钥
+        if: always()
+        run: rm -f "$RUNNER_TEMP/thl.pem"
