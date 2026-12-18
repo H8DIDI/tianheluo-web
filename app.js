@@ -6,7 +6,7 @@ const MATURITY_NOTE = {
   beta: "做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。",
 };
 const matTag = (p) => { const m = MATURITY[p.maturity] ? p.maturity : "beta"; return `<span class="tag m-${m}" title="${esc(MATURITY_NOTE[m])}">${MATURITY[m]}</span>`; };
-const CAT_COLOR = { "井大样出图": "#818CF8", "井与管线": "#3FA9FF", "管线调整": "#14B8A6", "结构与算量": "#10B981", "图纸视图": "#06B6D4", "导出": "#F59E0B", "模型维护": "#A78BFA" };
+const CAT_COLOR = { "井大样出图": "#818CF8", "井与管线": "#3FA9FF", "管线调整": "#14B8A6", "结构与算量": "#10B981", "图纸视图": "#06B6D4", "导出": "#F59E0B", "模型维护": "#A78BFA", "工位小工具": "#F472B6" };
 // 全站插件累计下载低于这个数时，热榜还没有参考价值：标题改为“精选上架”，不再展示“还没有数据”的提示语
 const COLD_THRESHOLD = 50;
 // 插件详情页网址。用函数拼接，避免搜索引擎把 JS 里的字面量当成真实链接去抓取（会得到一个 404）
