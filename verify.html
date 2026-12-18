@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图纸验版 — 天河落 THL</title>
+<meta name="description" content="扫描图纸上的天河落验版二维码，查看这张图纸的图号、打印时的版本，并和项目发布的最新版本清单比对，判断手里的图纸是否已过期。">
+<meta name="keywords" content="图纸二维码,图纸版本核对,过期图纸,Revit,天河落">
+<link rel="canonical" href="https://tianheluo.com/verify">
+<meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
+<meta property="og:title" content="图纸验版 — 天河落 THL"><meta property="og:description" content="扫描图纸上的天河落验版二维码，查看这张图纸的图号、打印时的版本，并和项目发布的最新版本清单比对，判断手里的图纸是否已过期。">
+<meta property="og:url" content="https://tianheluo.com/verify"><meta property="og:image" content="https://tianheluo.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06080E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=7bb7edbc">
+<link rel="stylesheet" href="/fx.css?v=70c57853">
+<style>
+.vcard{margin-top:24px;padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.03);max-width:560px}
+.vstate{font-size:28px;font-weight:800;margin:0 0 12px}
+.vstate.ok{color:#3ddc84}.vstate.bad{color:#ff5a5a}.vstate.unk{color:#ffc145}
+.vgrid{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px}
+.vgrid dt{opacity:.65}.vgrid dd{margin:0;font-weight:600;word-break:break-all}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "图纸验版", "item": "https://tianheluo.com/verify"}]}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+<div class="wrap">
+  <a class="brand" href="/"><img class="logo" src="/img/logo-nav.svg" width="28" height="28" alt="">天河落</a>
+  <nav>
+    <a href="/store" class="">插件商店</a>
+    <a href="/developers" class="">开发者</a>
+    <a href="/contact" class="">交流群</a>
+    <a href="/more" class="">更多</a>
+    <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与插件源码（GitHub）"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="hud-open" type="button" data-hud aria-label="搜索插件与页面（Ctrl+K）" title="搜索插件与页面（Ctrl K）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11.2 11.2 14.5 14.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+  <a class="btn sm pri" href="/api/dl/host-setup" download data-host-dl title="下载 THL-Setup.exe（约 11 MB）：先关闭 Revit，再双击安装">下载宿主</a>
+</div></header>
+<main>
+<div class="wrap" style="padding-top:56px">
+  <div class="eyebrow">图纸验版</div>
+  <h1 class="pt">这张图纸是最新版吗？</h1>
+  <div class="vcard" id="vcard">
+    <p class="vstate unk" id="vstate">正在读取二维码信息…</p>
+    <dl class="vgrid">
+      <dt>图号</dt><dd id="v-s">—</dd>
+      <dt>图纸上的版本</dt><dd id="v-r">—</dd>
+      <dt>打印时的版本日期</dt><dd id="v-d">—</dd>
+      <dt>项目</dt><dd id="v-p">—</dd>
+      <dt>清单里的最新版本</dt><dd id="v-cur">—</dd>
+    </dl>
+    <p class="sub" id="vnote" style="margin-top:14px;font-size:14px"></p>
+  </div>
+  <p class="sub" style="margin-top:28px">二维码由 Revit 插件「<a href="/store">图纸验版二维码</a>」盖在图纸上，只记录图号、版本、日期。是否过期，取决于项目在「最新版本清单」里登记的版本，清单由出图单位自己维护。</p>
+</div>
+</main>
+<footer id="foot">
+<div class="wrap">
+  <div><b>天河落 Tianheluo</b>面向 Revit 的插件宿主与应用商店。<br>支持 Revit 2018 ~ 2026。</div>
+  <div><b>产品</b><a href="/store">插件商店</a><a href="/start">快速上手</a><a href="/install">安装指南</a><a href="/more">更多 · AutoCAD 插件</a><a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主源码</a><a href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a></div>
+  <div><b>联系与投稿</b><a href="mailto:jiajiabimer@gmail.com">jiajiabimer@gmail.com</a><a href="/contact">加微信 · 交流群</a><a href="/developers">开发者 · 提交插件</a><a href="/ai">AI 开发规范</a><a href="/privacy">隐私说明</a><a href="/privacy#code-signing">Code signing policy</a></div>
+  <div class="wx"><b>Revit 插件交流群</b><a href="/contact"><img src="/wechat-didi-sm.png" alt="微信二维码 didi" width="104" height="104" loading="lazy"></a><span>加微信 didi，拉你进群：提建议、反馈体验、投稿插件</span></div>
+  <div class="copy">© 2026 天河落 · Revit 是 Autodesk, Inc. 的商标，本站与 Autodesk 无关联。为改进网站，会记录访问 IP 与大致城市（保留 180 天，不出售、不分享），详见<a href="/privacy">隐私说明</a>。</div>
+</div></footer>
+<script src="/app.js?v=69d001b3"></script>
+<script src="/verify.js?v=1ddd05c4"></script>
+<script src="/fx.js?v=2544f625"></script>
+</body>
+</html>
