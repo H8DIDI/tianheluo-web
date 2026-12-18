@@ -4,6 +4,7 @@ name: auto-publish
 # 从 tianheluo-core 的 main 取 tools/auto_publish.json 里列出的插件，打包、用天河落私钥签名、写进两份商店清单、
 # 重新生成页面并推回本仓库（Cloudflare Pages 随之部署）。线上已经是这个版本的插件会跳过，所以重复运行没有副作用。
 #   - Python 插件（"plugins"）：一个包同时上 plugins.json 和 plugins2020.json，适用 Revit 2018~2026。
+#   - AutoCAD 插件（"acad"）：NuGet 上的 AutoCAD.NET 编 net48（2018~2024）和 net8（2025+），写进 pluginsacad.json（tools/ci_publish_acad.py）。
 #   - C# 插件（"dotnet"）：用 NuGet 上的 RevitAPI 编两份——net472 给 2018~2024、net8 给 2025/2026，
 #     上架前逐条核对 DLL 引用的 Revit 接口在各年份都在（tools/ci_publish_dotnet.py）。
 # 需要仓库密钥 THL_SIGN_KEY：内容是本机 %USERPROFILE%\.tianheluo\plugin-signing-key.pem 的全文。
@@ -63,14 +64,23 @@ jobs:
           THL_SITE_DIR: ${{ github.workspace }}/site
           THL_SIGN_KEY: ${{ runner.temp }}/thl.pem
         run: python -W ignore core/tools/ci_publish_dotnet.py
+      - name: AutoCAD 插件：编译（2018~2024 / 2025+ 两套）、签名、写 AutoCAD 商店清单
+        id: pubacad
+        env:
+          THL_SITE_DIR: ${{ github.workspace }}/site
+          THL_SIGN_KEY: ${{ runner.temp }}/thl.pem
+        run: |
+          if [ -f core/tools/ci_publish_acad.py ]; then python -W ignore core/tools/ci_publish_acad.py; fi
       - name: 提交并推送
-        if: steps.pub.outputs.published != '' || steps.pubnet.outputs.published != ''
+        if: steps.pub.outputs.published != '' || steps.pubnet.outputs.published != '' || steps.pubacad.outputs.published != ''
         working-directory: site
         env:
           PY: ${{ steps.pub.outputs.published }}
           NET: ${{ steps.pubnet.outputs.published }}
+          ACAD: ${{ steps.pubacad.outputs.published }}
         run: |
           MSG="${PY}${PY:+${NET:+、}}${NET}"
+          MSG="${MSG}${MSG:+${ACAD:+、}}${ACAD}"
           git config user.name H8DIDI
           git config user.email H8DIDI@users.noreply.github.com
           git add -A
