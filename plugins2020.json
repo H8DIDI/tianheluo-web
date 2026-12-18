@@ -4812,6 +4812,80 @@
       "date": "2026-12-18",
       "download": "/api/dl/r2020-highlight-sel",
       "file": "/dl/r2020/highlight-sel_0.1.0.thlp"
+    },
+    {
+      "id": "sel-sum",
+      "name": "选中构件长度面积合计",
+      "en": "sel-sum",
+      "category": "结构与算量",
+      "summary": "选中一批构件后运行，立刻看到按类别分组的数量、总长度（m）、总面积（m²）和总体积（m³），不用建明细表。",
+      "description": "选中一批构件后运行，立刻看到按类别分组的数量、总长度（m）、总面积（m²）和总体积（m³），不用建明细表。\n管道、风管、桥架、梁、墙按长度；墙、楼板、屋顶按面积；有体积的构件按体积。结果可复制，只读，不修改模型。",
+      "features": [
+        "按类别分组",
+        "长度、面积、体积自动识别",
+        "合计一目了然",
+        "不用建明细表"
+      ],
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "计",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "pitch": {
+        "verb": "统计",
+        "obj": "选中构件",
+        "result": "数量、长度、面积、体积立刻看到",
+        "how": "先选中",
+        "safe": "只读"
+      },
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "sha256": "e106e4f063edec77edb64f74b5b39687b606561c91089dca4ff7ad3814805bfe",
+      "date": "2026-12-18",
+      "download": "/api/dl/r2020-sel-sum",
+      "file": "/dl/r2020/sel-sum_0.1.0.thlp"
+    },
+    {
+      "id": "element-inspect",
+      "name": "构件信息导出",
+      "en": "element-inspect",
+      "category": "模型维护",
+      "summary": "选中构件，导出它们的完整信息：类别、族类型、标高、位置、主体、所在房间、工作集，以及全部实例参数和类型参数（含参数是否只读、存储类型）。",
+      "description": "选中构件，导出它们的完整信息：类别、族类型、标高、位置、主体、所在房间、工作集，以及全部实例参数和类型参数（含参数是否只读、存储类型）。\n输出 Markdown（适合发给同事或贴给 AI 助手分析）和 JSON 两个文件，保存在你选的位置。只读，不修改模型。",
+      "features": [
+        "实例参数和类型参数全部导出",
+        "标高、位置、主体、房间、工作集",
+        "Markdown 表格 + JSON",
+        "适合贴给 AI 助手"
+      ],
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "息",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "pitch": {
+        "verb": "导出",
+        "obj": "构件全部信息",
+        "result": "Markdown + JSON，发同事或给 AI 分析",
+        "how": "先选中",
+        "safe": "只读"
+      },
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "sha256": "4d16c2c7e9c49cc2acba962fbba393446e5b3587e1811b58b66bc7fc18f62143",
+      "date": "2026-12-18",
+      "download": "/api/dl/r2020-element-inspect",
+      "file": "/dl/r2020/element-inspect_0.1.0.thlp"
     }
   ],
   "lexicon": {

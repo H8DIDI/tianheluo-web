@@ -150,6 +150,7 @@
 <li><a href="/plugins/join-batch"><b>批量连接 / 取消连接</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">批量</b><span class="po">构件几何连接</span><i aria-hidden="true">→</i><span class="pr">一次连上或一次断开</span></div><span>对选中的墙、楼板、梁、柱、基础<em class="hv">批量</em>取消连接，或把实际相交但还没连接的构件一次连上。</span></li>
 <li><a href="/plugins/qty-summary"><b>分层分类工程量汇总</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">提量</b><span class="po">全模型构件</span><i aria-hidden="true">→</i><span class="pr">分层分类汇总表，改图前后能对比</span></div><span>按「楼层 × 类别 × 类型」汇总全模型或当前视图的数量、长度、面积、体积，<em class="hv">导出</em> CSV，还能和上一次比较变化。</span></li>
 <li><a href="/plugins/cost-estimate"><b>单价表造价估算</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">估算</b><span class="po">工程造价</span><i aria-hidden="true">→</i><span class="pr">按类型工程量乘单价出造价表</span></div><span>按类型统计工程量，配上你的单价表，算出分项和总造价。</span></li>
+<li><a href="/plugins/sel-sum"><b>选中构件长度面积合计</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">统计</b><span class="po">选中构件</span><i aria-hidden="true">→</i><span class="pr">数量、长度、面积、体积立刻看到</span></div><span>选中一批构件后运行，立刻看到按类别分组的数量、总长度（m）、总面积（m²）和总体积（m³），不用建明细表。</span></li>
 </ul>
 <h3 class="gh"><span class="gdot" style="background:#06B6D4"></span>图纸视图</h3><p class="gd">任何项目通用的图纸、视图、明细表和标注管理。</p><ul class="gl">
 <li><a href="/plugins/issue-manager"><b>图纸签发管理</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">签发</b><span class="po">图纸</span><i aria-hidden="true">→</i><span class="pr">按日期归档 + 签发记录明细表</span></div><span>把<em class="hv">签发</em>的<em class="ho">图纸</em><em class="hv">导出</em>到带日期的文件夹，维护签发记录，并在 Revit 里<em class="hv">生成</em>签发记录明细表。</span></li>
@@ -216,6 +217,7 @@
 <li><a href="/plugins/model-health"><b>模型体检报告</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">体检</b><span class="po">整个模型</span><i aria-hidden="true">→</i><span class="pr">出一份带体检分、构件统计和问题清单的网页报告，能直接发给别人</span></div><span>一键给模型打<em class="hv">体检</em>分并<em class="hv">生成</em>离线网页仪表盘：扣分明细、构件统计、问题清单（带 Revit ID 和 IFC GUID），合并规范条文校核结果，问题可<em class="hv">导出</em> BCF、Excel，双击定位。</span></li>
 <li><a href="/plugins/family-lib"><b>常用族库一键载入</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">载入</b><span class="po">常用族</span><i aria-hidden="true">→</i><span class="pr">登记一次族库文件夹，按关键字搜、勾选一键载入</span></div><span>把公司或个人的族库文件夹登记一次，以后按关键字搜、勾选几个族一键<em class="hv">载入</em>当前项目；常用的加收藏，最近载入过的自动记住，还能把项目里的族一次另存成族库。</span></li>
 <li><a href="/plugins/param-bind"><b>共享参数批量添加</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">添加</b><span class="po">一批共享参数</span><i aria-hidden="true">→</i><span class="pr">多个参数一次绑定到多个类别，已有的只补类别</span></div><span>一次给项目加<em class="ho">一批共享参数</em>并绑定到多个类别：从共享参数文件里勾选，或按清单（每行「参数名,类型,分组」）新建；选类别、实例/类型、属性分组，<em class="hs">先预览</em>再写入。</span></li>
+<li><a href="/plugins/element-inspect"><b>构件信息导出</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">导出</b><span class="po">构件全部信息</span><i aria-hidden="true">→</i><span class="pr">Markdown + JSON，发同事或给 AI 分析</span></div><span>选中构件，<em class="hv">导出</em>它们的完整信息：类别、族类型、标高、位置、主体、所在房间、工作集，以及全部实例参数和类型参数（含参数是否<em class="hs">只读</em>、存储类型）。</span></li>
 </ul>
 <h3 class="gh"><span class="gdot" style="background:#F472B6"></span>工位小工具</h3><p class="gd">不碰模型的常驻小窗：资讯、久坐提醒、待办、背单词、剪贴板历史、工位猫。只读，随开随关。</p><ul class="gl">
 <li><a href="/plugins/news-nook"><b>摸鱼资讯</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">浏览</b><span class="po">科技、建筑设计、BIM 资讯</span><i aria-hidden="true">→</i><span class="pr">在 Revit 旁边的小窗里看摘要，能朗读</span></div><span>在 Revit 旁边开一个小窗看资讯：<em class="ho">科技</em>、<em class="ho">建筑设计</em>、BIM、新闻等 RSS 频道，可自己添加订阅源。</span></li>
@@ -238,7 +240,7 @@
   <!--seo:maturity--><div class="mats">
 <div class="card"><h3><span class="tag m-proven">项目实战</span> 15 个</h3><p>已在市政项目的实际出图中使用（2026 年 10 月）。</p></div>
 <div class="card"><h3><span class="tag m-tested">已实测</span> 14 个</h3><p>在测试项目里自动跑通并核对了结果，还没在真实项目里用过，欢迎反馈。</p></div>
-<div class="card"><h3><span class="tag m-beta">试用</span> 102 个</h3><p>做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。</p></div>
+<div class="card"><h3><span class="tag m-beta">试用</span> 104 个</h3><p>做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。</p></div>
 </div><!--/seo:maturity-->
 
   <div class="note" style="margin-top:28px">
