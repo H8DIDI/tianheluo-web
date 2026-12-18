@@ -1,8 +1,11 @@
 name: auto-publish
 
-# 自动上架 Python 插件（不需要开电脑）：
+# 自动上架插件（不需要开电脑）：
 # 从 tianheluo-core 的 main 取 tools/auto_publish.json 里列出的插件，打包、用天河落私钥签名、写进两份商店清单、
 # 重新生成页面并推回本仓库（Cloudflare Pages 随之部署）。线上已经是这个版本的插件会跳过，所以重复运行没有副作用。
+#   - Python 插件（"plugins"）：一个包同时上 plugins.json 和 plugins2020.json，适用 Revit 2018~2026。
+#   - C# 插件（"dotnet"）：用 NuGet 上的 RevitAPI 编两份——net472 给 2018~2024、net8 给 2025/2026，
+#     上架前逐条核对 DLL 引用的 Revit 接口在各年份都在（tools/ci_publish_dotnet.py）。
 # 需要仓库密钥 THL_SIGN_KEY：内容是本机 %USERPROFILE%\.tianheluo\plugin-signing-key.pem 的全文。
 # 私钥和宿主内置公钥对不上时脚本会直接停止，不会上架装不上的包。
 on:
@@ -32,6 +35,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
       - run: pip install cryptography==43.* markdown
       - name: 写入签名私钥
         env:
@@ -51,12 +57,20 @@ jobs:
           THL_SITE_DIR: ${{ github.workspace }}/site
           THL_SIGN_KEY: ${{ runner.temp }}/thl.pem
         run: python -W ignore core/tools/ci_publish_python.py
+      - name: C# 插件：编译、核对各年份接口、签名、写商店清单
+        id: pubnet
+        env:
+          THL_SITE_DIR: ${{ github.workspace }}/site
+          THL_SIGN_KEY: ${{ runner.temp }}/thl.pem
+        run: python -W ignore core/tools/ci_publish_dotnet.py
       - name: 提交并推送
-        if: steps.pub.outputs.published != ''
+        if: steps.pub.outputs.published != '' || steps.pubnet.outputs.published != ''
         working-directory: site
         env:
-          MSG: ${{ steps.pub.outputs.published }}
+          PY: ${{ steps.pub.outputs.published }}
+          NET: ${{ steps.pubnet.outputs.published }}
         run: |
+          MSG="${PY}${PY:+${NET:+、}}${NET}"
           git config user.name H8DIDI
           git config user.email H8DIDI@users.noreply.github.com
           git add -A
