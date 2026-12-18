@@ -187,6 +187,8 @@
 <li><a href="/plugins/model-cleanup"><b>模型清理瘦身</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">清理</b><span class="po">重复图元与未使用的族类型</span><i aria-hidden="true">→</i><span class="pr">警告变少、文件变小</span></div><span>删掉「同一位置有相同实例」的重复图元，并按 Revit「清除未使用项」的清单<em class="hv">清理</em>未使用的族和类型；<em class="hs">先预览</em>确认，一次 <em class="hs">Ctrl+Z</em> 全部撤销。</span></li>
 <li><a href="/plugins/energy-score"><b>围护结构能耗粗评</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">检查</b><span class="po">围护结构节能</span><i aria-hidden="true">→</i><span class="pr">方案阶段一键打节能分，指出窗墙比、保温哪儿拖后腿</span></div><span>统计外墙、外窗、屋顶、首层地面的面积和传热系数，算各朝向窗墙比、体形系数，按气候区度日数粗估采暖空调用电，和按规范限值做的参照建筑比，给出 0~100 节能分和改进建议。</span></li>
 <li><a href="/plugins/model-patrol"><b>模型巡检视点</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">体检</b><span class="po">整个模型</span><i aria-hidden="true">→</i><span class="pr">警告和没接上的管线按位置排成巡检点，一张张三维视图看过去</span></div><span>收集 Revit 警告和管线没接上的开口端，按楼层和位置聚成巡检点，每个点自动建一张带剖面框的三维视图并把问题构件标红，按问题多少排序，看完一个跳下一个。</span></li>
+<li><a href="/plugins/code-check"><b>规范条文校核</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">检查</b><span class="po">模型是否符合建筑规范条文</span><i aria-hidden="true">→</i><span class="pr">每条问题给出构件 ID、实测值、规范阈值、条文号，双击定位</span></div><span>按建筑规范条文自动校核模型：防火门耐火极限、疏散门净宽、房间净高、楼梯踏步与梯段宽度、栏杆高度、低窗台；也能读 IDS 交付要求。每条问题带构件 ID、实测值、阈值、条文号，可<em class="hv">导出</em> BCF / Excel / HTML。</span></li>
+<li><a href="/plugins/model-health"><b>模型体检报告</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">体检</b><span class="po">整个模型</span><i aria-hidden="true">→</i><span class="pr">出一份带体检分、构件统计和问题清单的网页报告，能直接发给别人</span></div><span>一键给模型打<em class="hv">体检</em>分并<em class="hv">生成</em>离线网页仪表盘：扣分明细、构件统计、问题清单（带 Revit ID 和 IFC GUID），合并规范条文校核结果，问题可<em class="hv">导出</em> BCF、Excel，双击定位。</span></li>
 </ul>
 <h3 class="gh"><span class="gdot" style="background:#F472B6"></span>工位小工具</h3><p class="gd">不碰模型的常驻小窗：资讯、久坐提醒、待办、背单词、剪贴板历史、工位猫。只读，随开随关。</p><ul class="gl">
 <li><a href="/plugins/news-nook"><b>摸鱼资讯</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">浏览</b><span class="po">科技、建筑设计、BIM 资讯</span><i aria-hidden="true">→</i><span class="pr">在 Revit 旁边的小窗里看摘要，能朗读</span></div><span>在 Revit 旁边开一个小窗看资讯：<em class="ho">科技</em>、<em class="ho">建筑设计</em>、BIM、新闻等 RSS 频道，可自己添加订阅源。</span></li>
@@ -202,7 +204,7 @@
   <!--seo:maturity--><div class="mats">
 <div class="card"><h3><span class="tag m-proven">项目实战</span> 15 个</h3><p>已在市政项目的实际出图中使用（2026 年 10 月）。</p></div>
 <div class="card"><h3><span class="tag m-tested">已实测</span> 14 个</h3><p>在测试项目里自动跑通并核对了结果，还没在真实项目里用过，欢迎反馈。</p></div>
-<div class="card"><h3><span class="tag m-beta">试用</span> 68 个</h3><p>做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。</p></div>
+<div class="card"><h3><span class="tag m-beta">试用</span> 70 个</h3><p>做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。</p></div>
 </div><!--/seo:maturity-->
 
   <div class="note" style="margin-top:28px">
