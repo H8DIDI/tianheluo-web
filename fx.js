@@ -15,8 +15,10 @@
       x: x == null ? null : String(x).slice(0, 120),
     });
     try {
-      if (navigator.sendBeacon) navigator.sendBeacon("/api/event", body);
-      else fetch("/api/event", { method: "POST", body, keepalive: true });
+      // sendBeacon 在沙箱 iframe / 不透明源等环境会抛 SecurityError，失败就退回 fetch，再失败静默
+      let sent = false;
+      try { sent = !!(navigator.sendBeacon && navigator.sendBeacon("/api/event", body)); } catch { sent = false; }
+      if (!sent) fetch("/api/event", { method: "POST", body, keepalive: true }).catch(() => {});
     } catch { /* 统计失败不影响页面 */ }
   };
   window.thlTrack = track;
@@ -305,7 +307,7 @@
     window.addEventListener("error", (e) => track("js_error", null, (e.message || "unknown").slice(0, 100)));
     if ("PerformanceObserver" in window) {
       let lcp = null, cls = 0, sent = false;
-      try { new PerformanceObserver((l) => { const last = l.getEntries().at(-1); if (last) lcp = last.startTime; }).observe({ type: "largest-contentful-paint", buffered: true }); } catch {}
+      try { new PerformanceObserver((l) => { const es = l.getEntries(); const last = es[es.length - 1]; if (last) lcp = last.startTime; }).observe({ type: "largest-contentful-paint", buffered: true }); } catch {}
       try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch {}
       const flush = () => {
         if (sent) return;
