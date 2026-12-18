@@ -46,6 +46,13 @@
     <div class="frow"><span class="flabel">排序</span><span id="sorts" class="frow"></span>
     <input id="q" class="search" type="search" placeholder="搜索插件..." aria-label="搜索插件"></div></div>
   <div class="plist" id="plist"><!--seo:plist-->
+  <a class="pc" href="/plugins/mep-break">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB7185,#FB718599);border-color:#FB718588;color:#fff;font-weight:800">断</span>
+      <h3>管线打断<small>mep-break</small></h3></div>
+    <div class="pitch"><b class="pv">打断</b><span class="po">管线</span><i aria-hidden="true">→</i><span class="pr">两段自动接上接头件</span></div>
+    <p>和 Revit 的 SL（拆分图元）一样用：直接在水管、风管、桥架或线管上点要<em class="hv">断开</em>的位置，连续点、Esc 结束，平面、剖面、三维视图都能点（立管也行）。两段之间自动接接头件（风管类型没配活接头、桥架和线管没有接头件时直接对接），系统、保温层和风管内衬都保持。</p>
+    <div class="meta"><span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-rs" title="可还原：配套的「还原」插件能接回原样">可还原</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">管线调整</span></div>
+  </a>
   <a class="pc" href="/plugins/sheet-pack">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">排</span>
       <h3>视图自动排版上图<small>sheet-pack</small></h3></div>
@@ -374,13 +381,6 @@
     <div class="pitch"><b class="pv">竖向避让</b><span class="po">排管</span><i aria-hidden="true">→</i><span class="pr">自动算两端标高，避开井、沟和别的排管</span></div>
     <p>选范围、调参数，一键算出每根<em class="ho">排管</em>两端的标高来避开井、雨水沟和别的排管；还能在井处<em class="hv">断开</em>、给水管风管桥架线管做竖向或平面<em class="hv">绕行</em>。先看结果再写入，<em class="hs">一步撤销</em>，<em class="hs">可还原</em>。</p>
     <div class="meta"><span class="tag how" title="在视图里框一片构件">框选</span><span class="tag safe s-pv" title="先预览：看过结果再决定写不写入">先预览</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">井与管线</span></div>
-  </a>
-  <a class="pc" href="/plugins/mep-break">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB7185,#FB718599);border-color:#FB718588;color:#fff;font-weight:800">断</span>
-      <h3>管线打断<small>mep-break</small></h3></div>
-    <div class="pitch"><b class="pv">打断</b><span class="po">管线</span><i aria-hidden="true">→</i><span class="pr">两段自动接上接头件</span></div>
-    <p>在一根水管、风管、桥架或线管上点一个位置把它<em class="hv">断开</em>，两段之间自动接上接头件（桥架和线管没有接头件时直接对接），系统和保温保持。</p>
-    <div class="meta"><span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-rs" title="可还原：配套的「还原」插件能接回原样">可还原</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">管线调整</span></div>
   </a>
   <a class="pc" href="/plugins/mep-bundle">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#A78BFA,#A78BFA99);border-color:#A78BFA88;color:#fff;font-weight:800">并</span>
