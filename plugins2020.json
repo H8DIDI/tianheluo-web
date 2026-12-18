@@ -3542,6 +3542,82 @@
       "date": "2026-12-18",
       "download": "/api/dl/r2020-model-patrol",
       "file": "/dl/r2020/model-patrol_0.1.0.thlp"
+    },
+    {
+      "id": "code-check",
+      "name": "规范条文校核",
+      "en": "code-check",
+      "category": "模型维护",
+      "summary": "按建筑规范条文自动校核模型：防火门耐火极限、疏散门净宽、房间净高、楼梯踏步与梯段宽度、栏杆高度、低窗台；也能读 IDS 交付要求。每条问题带构件 ID、实测值、阈值、条文号，可导出 BCF / Excel / HTML。",
+      "description": "按建筑规范条文自动校核模型，每条问题列出：构件ID、实测值、规范阈值、条文号，双击即在模型里定位。\n内置：防火门耐火极限、疏散门净宽、房间净高、楼梯踏步宽高、梯段净宽、临空栏杆高度、低窗台防护（阈值和条文号可改）；也能读 buildingSMART IDS 交付要求文件（.ids）查参数。\n结果可导出 Excel、BCF（给 Navisworks/BIMcollab/Solibri 等定位）、HTML+JSON。只读，不改模型；自动校验只作辅助，结论需人工复核。",
+      "features": [
+        "7 条内置规范规则，阈值和条文号可改",
+        "读 buildingSMART IDS 交付要求文件",
+        "每条问题：构件 ID + 实测值 + 规范阈值 + 条文号",
+        "双击在模型里定位",
+        "导出 BCF（Navisworks、BIMcollab、Solibri 可定位）、Excel、HTML+JSON"
+      ],
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "规",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "pitch": {
+        "verb": "检查",
+        "obj": "模型是否符合建筑规范条文",
+        "result": "每条问题给出构件 ID、实测值、规范阈值、条文号，双击定位",
+        "how": "对话框",
+        "safe": "只读"
+      },
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "31 KB",
+      "sha256": "cbe11056f48261ce6ef9d15d8d996d6ae8176a6e4d3eed1d321ee0677f9877ac",
+      "date": "2026-12-18",
+      "download": "/api/dl/r2020-code-check",
+      "file": "/dl/r2020/code-check_0.1.0.thlp"
+    },
+    {
+      "id": "model-health",
+      "name": "模型体检报告",
+      "en": "model-health",
+      "category": "模型维护",
+      "summary": "一键给模型打体检分并生成离线网页仪表盘：扣分明细、构件统计、问题清单（带 Revit ID 和 IFC GUID），合并规范条文校核结果，问题可导出 BCF、Excel，双击定位。",
+      "description": "一键给模型打体检分，生成网页仪表盘：体检分、扣分明细、构件统计、问题清单（带 Revit ID 和 IFC GUID）。\n体检项：Revit 警告、未放置/未闭合房间、内建族、导入的 CAD、未上图纸的视图、未加载的链接、文件大小，再加「规范条文校核」的内置规则。\n报告是离线 HTML，可直接发给业主/总包；同时出 JSON 给看板或数据库用，问题可导出 BCF、Excel，双击可在模型里定位。只读，不改模型。",
+      "features": [
+        "100 分制体检分和等级",
+        "Revit 警告、房间、内建族、导入 CAD、视图、链接、文件大小",
+        "合并规范条文校核的规则结果",
+        "离线 HTML 仪表盘 + JSON 数据",
+        "问题双击定位，可导出 BCF / Excel"
+      ],
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "检",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "pitch": {
+        "verb": "体检",
+        "obj": "整个模型",
+        "result": "出一份带体检分、构件统计和问题清单的网页报告，能直接发给别人",
+        "how": "一键",
+        "safe": "只读"
+      },
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "28 KB",
+      "sha256": "38635bb859ea779fee78c6f5c7f37ae53e69ce2cb06980d59586621f6295b876",
+      "date": "2026-12-18",
+      "download": "/api/dl/r2020-model-health",
+      "file": "/dl/r2020/model-health_0.1.0.thlp"
     }
   ],
   "lexicon": {
