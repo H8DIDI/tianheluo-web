@@ -903,23 +903,23 @@
       "en": "model-cleanup",
       "category": "模型检查与清理",
       "summary": "删除重复图元、清除未使用的族和类型，并批量处理常见警告（取消不相交的连接、摆正偏离轴的线、重复标记加后缀、删重叠线和多余房间等）；先预览确认，一次 Ctrl+Z 全部撤销。",
-      "description": "删除重复图元、清除未使用的族和类型，并批量处理常见警告（取消不相交的连接、摆正偏离轴的线、重复标记加后缀、删重叠线和多余房间等）；先预览确认，一次 Ctrl+Z 全部撤销。 锁定的构件、组里的构件不动；不保存文件。",
-      "version": "0.2.0",
+      "description": "清理模型里的「垃圾」和常见警告：删除「同一位置有相同实例」的重复图元、按 Revit「清除未使用项」的清单清理未使用的族和类型，并可批量处理其它警告：已连接但不相交（取消连接）、线稍微偏离轴（摆正）、标记值重复（自动加后缀）、线重叠（删被盖住的短线）、多个房间/空间在同一区域（删多余的）、房间标记在房间外（移回房间）、房间未闭合（删除），其余警告可选「删除较新的构件」或导出清单。\n会修改模型：先预览确认，一次 Ctrl+Z 全部撤销。",
+      "version": "0.3.0",
       "revit": "2018-2026",
-      "size": "8 KB",
+      "size": "12 KB",
       "status": "beta",
-      "sha256": "b8be599bc90dde898dd6fe01725860eddda4347277a9fc0cc0ed024f42279f9f",
+      "sha256": "a109456da4d7352400173428eb19d9a70f1ff5c3ba099276e319774aad2ce52d",
       "hostApi": 1,
-      "date": "2026-12-13",
+      "date": "2026-12-19",
       "maturity": "beta",
       "glyph": "清",
       "color": "#A78BFA",
-      "tier": "community",
+      "tier": "official",
       "author": "yz",
       "license": "MIT",
       "homepage": "",
       "download": "/api/dl/r2020-model-cleanup",
-      "file": "/dl/r2020/model-cleanup_0.2.0.thlp",
+      "file": "/dl/r2020/model-cleanup_0.3.0.thlp",
       "features": [
         "删除「相同实例」重复图元，带门窗依附的保留",
         "清除未使用的族和类型（同 Revit 清除未使用项）",
@@ -3069,13 +3069,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.2.2",
-      "revit": "2024-2026",
-      "size": "30 KB",
-      "sha256": "291b5851f795dc643f6512febbe23d3b6a93770f3e83b08e14d57fe12119760f",
-      "date": "2026-12-18",
+      "version": "0.3.0",
+      "revit": "2018-2026",
+      "size": "36 KB",
+      "sha256": "e0093c7e59e8ba73e00e2d37cfc0c213d00aa5341457e9f5d4f06620b3a310cc",
+      "date": "2026-12-19",
       "download": "/api/dl/r2020-sheet-manager",
-      "file": "/dl/r2020/sheet-manager_0.2.2.thlp"
+      "file": "/dl/r2020/sheet-manager_0.3.0.thlp"
     },
     {
       "id": "view-manager",
@@ -3104,13 +3104,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.2.2",
-      "revit": "2024-2026",
-      "size": "31 KB",
-      "sha256": "0dad85d76d7712a7321f9ecbfc3e3e2aeca00844ff11d270b5eebe8f64843ce3",
-      "date": "2026-12-18",
+      "version": "0.3.0",
+      "revit": "2018-2026",
+      "size": "36 KB",
+      "sha256": "d9e5bbaaf8efd947f8b75776d63e80ba490152b2f3cef22beed2aff5266d2a85",
+      "date": "2026-12-19",
       "download": "/api/dl/r2020-view-manager",
-      "file": "/dl/r2020/view-manager_0.2.2.thlp"
+      "file": "/dl/r2020/view-manager_0.3.0.thlp"
     },
     {
       "id": "issue-manager",
@@ -3139,13 +3139,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.2.2",
-      "revit": "2024-2026",
-      "size": "30 KB",
-      "sha256": "d4c4141838aa13c9f2fc5b756faf30c356f9c564348eb9d2be3836db8d70986e",
-      "date": "2026-12-18",
+      "version": "0.3.0",
+      "revit": "2018-2026",
+      "size": "36 KB",
+      "sha256": "0214bf37079778a5cf62ae16a91b588eb18fc838eae418fffbcc444aecf48b0c",
+      "date": "2026-12-19",
       "download": "/api/dl/r2020-issue-manager",
-      "file": "/dl/r2020/issue-manager_0.2.2.thlp"
+      "file": "/dl/r2020/issue-manager_0.3.0.thlp"
     },
     {
       "id": "news-nook",
@@ -5012,6 +5012,43 @@
       "date": "2026-12-19",
       "download": "/api/dl/r2020-fill-blank",
       "file": "/dl/r2020/fill-blank_0.1.0.thlp"
+    },
+    {
+      "id": "sheet-print",
+      "name": "图纸批量打印",
+      "en": "sheet-print",
+      "category": "图纸与导出",
+      "summary": "勾选图纸一键批量打印：直接送打印机/绘图仪，或打印成 PDF（每张一个或合并）；按图框大小自动挑纸张和横竖向，可选彩色/灰度/黑白、份数。",
+      "description": "勾选图纸后一键批量打印：直接送打印机/绘图仪，或打印成 PDF（每张一个或合并成一个）。按每张图框大小自动挑纸张和横竖向（A0~A4、加长图都认），可选彩色/灰度/黑白、份数、1:1 或缩放到纸面。\nRevit 2018~2021 没有自带 PDF 导出，用系统的「Microsoft Print to PDF」打印机出 PDF；2022 起用 Revit 自带 PDF 导出。不修改模型。",
+      "features": [
+        "直接送打印机/绘图仪，份数可设",
+        "批量出 PDF，每张一个或合并一个",
+        "按图框自动配 A0~A4 和加长纸、横竖向",
+        "2018~2021 也能出 PDF（系统 PDF 打印机）"
+      ],
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "印",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "pitch": {
+        "verb": "打印",
+        "obj": "一批图纸",
+        "result": "直接出纸或出 PDF，纸张自动配",
+        "how": "对话框",
+        "safe": "只读"
+      },
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "11 KB",
+      "sha256": "f8248a7767359ff921d36e263f8e7d7738d8edcb9afbc00868bcb58fb8dd7456",
+      "date": "2026-12-19",
+      "download": "/api/dl/r2020-sheet-print",
+      "file": "/dl/r2020/sheet-print_0.1.0.thlp"
     }
   ],
   "lexicon": {
