@@ -5064,6 +5064,117 @@
         "how": "先选中",
         "safe": "只读"
       }
+    },
+    {
+      "id": "finish-base",
+      "name": "饰面墙基层写入",
+      "en": "finish-base",
+      "category": "结构与算量",
+      "summary": "找出每道饰面墙（抹灰、面砖、保温等单独建的薄墙）贴着的结构墙，把结构墙的某个参数（如「类型名称」「材质说明」）写进饰面墙的参数，装修做法表就能按基层分类。",
+      "description": "找出每道饰面墙（抹灰、面砖、保温等单独建的薄墙）贴着的结构墙，把结构墙的某个参数（如「类型名称」「材质说明」）写进饰面墙的参数，装修做法表就能按基层分类。\n饰面墙按关键字识别（类型名或你指定参数里含「饰面」「抹灰」等）；贴合判断：两墙平行、间距不超过容差、平面上有重叠。\n先预览，一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "关键字识别饰面墙",
+        "自动找贴合的结构墙",
+        "任意参数可带过去",
+        "只写有变化的"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "6 KB",
+      "status": "beta",
+      "sha256": "eac2b874dd2f8b83f55fd913d40e8fd233365a2da7712676f2f8bab2e6c7d632",
+      "hostApi": 1,
+      "date": "2026-12-19",
+      "maturity": "beta",
+      "glyph": "饰",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/finish-base",
+      "file": "/dl/finish-base_0.1.0.thlp",
+      "pitch": {
+        "verb": "写入",
+        "obj": "饰面墙基层",
+        "result": "装修做法表能按基层分类",
+        "how": "对话框",
+        "safe": "可撤销"
+      }
+    },
+    {
+      "id": "qty-fill",
+      "name": "数量参数统一填写",
+      "en": "qty-fill",
+      "category": "结构与算量",
+      "summary": "给机电和其他构件的一个数字参数（如「数量」「工程量」）统一写入计量数：个体构件写 1，管道/风管/桥架/线管写长度（m），保温层/内衬写面积（m²），墙楼板可选写面积或体积。",
+      "description": "给机电和其他构件的一个数字参数（如「数量」「工程量」）统一写入计量数：个体构件写 1，管道/风管/桥架/线管写长度（m），保温层/内衬写面积（m²），墙楼板可选写面积或体积。\n这样一张明细表就能把设备个数和管线米数加在一起出材料表。按类别勾选，先预览，一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "个体构件写 1",
+        "管线写长度 m",
+        "保温内衬写面积 m²",
+        "墙楼板写面积或体积"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "status": "beta",
+      "sha256": "8f482a06489a8dd00ba1fddf5fcfc6b3c2e6e9a9f8bab425fa50079b2b50d779",
+      "hostApi": 1,
+      "date": "2026-12-19",
+      "maturity": "beta",
+      "glyph": "量",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/qty-fill",
+      "file": "/dl/qty-fill_0.1.0.thlp",
+      "pitch": {
+        "verb": "填写",
+        "obj": "数量参数",
+        "result": "设备个数和管线米数一张表汇总",
+        "how": "对话框",
+        "safe": "可撤销"
+      }
+    },
+    {
+      "id": "fill-blank",
+      "name": "空参数批量补横杠",
+      "en": "fill-blank",
+      "category": "图纸视图",
+      "summary": "给明细表要用到的文字参数里的空值统一补上「—」（或你指定的文字），出表时不再出现一格格空白；也可以反过来把「—」清回空值。",
+      "description": "给明细表要用到的文字参数里的空值统一补上「—」（或你指定的文字），出表时不再出现一格格空白；也可以反过来把「—」清回空值。\n按类别和参数勾选；只改空值（或只改等于占位符的值），先统计，一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "只改空值",
+        "占位符可自定义",
+        "可反向清回空值",
+        "多类别多参数一次处理"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "status": "beta",
+      "sha256": "090877ee2811e1dfc5ee6ce324d960150f638a26bc4062b6528b3af900a1e68b",
+      "hostApi": 1,
+      "date": "2026-12-19",
+      "maturity": "beta",
+      "glyph": "空",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/fill-blank",
+      "file": "/dl/fill-blank_0.1.0.thlp",
+      "pitch": {
+        "verb": "补齐",
+        "obj": "空白参数",
+        "result": "明细表不再一格格空白",
+        "how": "对话框",
+        "safe": "可撤销"
+      }
     }
   ],
   "lexicon": {
