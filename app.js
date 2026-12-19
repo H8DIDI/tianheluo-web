@@ -83,7 +83,7 @@ function card(p, st, opts = {}) {
   const n = total(st, p.id);
   const href = opts.dl2020 ? `/api/dl/r2020-${encodeURIComponent(p.id)}` : pageUrl(p.id);
   const ver = opts.years && opts.years.size ? `<span class="tag ver" title="能在这些 Revit 版本里用">Revit ${esc(yearsText(opts.years))}</span>` : "";
-  const catTag = opts.years ? "" : `<span class="tag">${esc(p.category)}</span>`;   // 商店里已按分类分组，卡片上不再重复
+  const catTag = opts.years && !opts.showCat ? "" : `<span class="tag">${esc(p.category)}</span>`;   // 商店里已按分类分组，卡片上不再重复（搜索结果不分组，要显示）
   return `
   <a class="pc" href="${href}"${href.startsWith("/api/") ? ' title="下载插件包（也可以在 Revit 的「天河落 → 插件中心」里一键安装）"' : ""}>
     <div class="top">${badge(p, 44)}
@@ -177,6 +177,18 @@ function yearsText(ys) {
   return parts.join(" · ");
 }
 
+// 商店搜索：search.js 打分排序；万一 search.js 没加载到，退回原来的「包含这几个字」
+let _sIdx, _sFor;
+function searchRank(pool, q) {
+  const S = window.THLSearch;
+  if (!S) {
+    const k = q.toLowerCase();
+    return pool.filter(({ p }) => [p.name, p.en, p.summary, p.category, ...(p.aliases || []), ...(p.pitch ? [p.pitch.verb, p.pitch.obj, p.pitch.result] : [])].join(" ").toLowerCase().includes(k));
+  }
+  if (_sFor !== pool) { _sIdx = S.index(pool, (x) => S.pluginFields(x.p)); _sFor = pool; }
+  return S.rank(_sIdx, q).map((r) => r.item);
+}
+
 // 商店：版本筛选 + 按功能分组 + 搜索 + 排序。状态写进网址（?v=2020&cat=…&q=…&sort=…），复制链接发给别人就是同一个结果。
 // 两份清单合并成一份：plugins.json（Revit 2025/2026 宿主读）+ plugins2020.json（Revit 2018~2024 宿主读），按插件 id 合并年份。
 async function renderStore() {
@@ -243,13 +255,18 @@ async function renderStore() {
     const sortHtml = [["hot", "最热"], ["new", "最新"], ["name", "名称"]].map(([k, t]) => `<button class="chip ${k === sort ? "on" : ""}" data-s="${k}">${t}</button>`).join("");
     if (sorts !== chips) sorts.innerHTML = sortHtml;
     else chips.insertAdjacentHTML("beforeend", `<div class="frow"><span class="flabel">排序</span>${sortHtml}</div>`);   // 旧版页面没有排序行
-    const q = qRaw.trim().toLowerCase();
-    const list = all.filter(({ p, years }) =>
-      (!year || years.has(year)) && (!cat || p.category === cat) &&
-      [p.name, p.en, p.summary, p.category, ...(p.aliases || []), ...(p.pitch ? [p.pitch.verb, p.pitch.obj, p.pitch.result] : [])].join(" ").toLowerCase().includes(q));
+    const q = qRaw.trim();
+    const pool = all.filter(({ p, years }) => (!year || years.has(year)) && (!cat || p.category === cat));
+    // 有搜索词时按相关程度排成一列（search.js：拼音、首字母、同音错字、近义词都能搜到），不再按分类分组
+    const ranked = q ? searchRank(pool, q) : null;
+    const list = ranked || pool;
     lastCount = list.length;
     if (!list.length) {
-      box.innerHTML = `<div class="empty">${year ? `Revit ${year} 暂时没有匹配的插件` : "没有匹配的插件"}</div>`;
+      box.innerHTML = `<div class="empty">${year ? `Revit ${year} 暂时没有匹配的插件` : "没有匹配的插件"}<br><small>可以试试拼音（daochu）、首字母（dc）或换个说法</small></div>`;
+    } else if (ranked) {
+      box.innerHTML = `<section class="sgroup"><h2 class="sgh">搜索结果<small>${ranked.length}</small></h2>` +
+        `<p class="sgd">按相关程度排序，越靠前越贴近「${esc(q)}」。</p>` +
+        `<div class="sgrid">${ranked.map((x) => card(x.p, st, { years: x.years, dl2020: !x.page, showCat: true })).join("")}</div></section>`;
     } else {
       // 按功能分组：分组顺序跟清单里的 groups 一致，组内按所选方式排序
       box.innerHTML = (cat ? [cat] : cats).map((c) => {

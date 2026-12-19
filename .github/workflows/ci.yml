@@ -27,3 +27,5 @@ jobs:
           fi
       - name: 静态检查（链接、JSON、必备标签、sitemap）
         run: python tools/check_site.py
+      - name: 模糊搜索回归测试（search.js）
+        run: node tools/test_search.js
