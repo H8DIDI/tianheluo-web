@@ -160,14 +160,14 @@
       { name: "隐私说明", sub: "数据怎么收集、不收集什么", href: "/privacy", key: "隐私 privacy 数据" },
     ];
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    let root = null, input = null, list = null, shown = [], idx = 0, plugins = null, lastFocus = null;
+    let root = null, input = null, list = null, shown = [], idx = 0, plugins = null, lastFocus = null, sIdx = null;
 
     const build = () => {
       root = document.createElement("div");
       root.className = "hud";
       root.hidden = true;
       root.innerHTML = `<div class="hud-box" role="dialog" aria-modal="true" aria-label="搜索插件与页面">
-        <input class="hud-in" type="search" placeholder="搜索插件、页面…" aria-label="搜索插件与页面" autocomplete="off" spellcheck="false" aria-controls="hud-list">
+        <input class="hud-in" type="search" placeholder="搜索插件、页面…（拼音、首字母、说要干什么都行）" aria-label="搜索插件与页面" autocomplete="off" spellcheck="false" aria-controls="hud-list">
         <ul class="hud-list" id="hud-list" role="listbox"></ul>
         <div class="hud-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
       </div>`;
@@ -194,7 +194,7 @@
         window.__thlPlugins = window.__thlPlugins || fetch("/plugins.json", { cache: "no-cache" }).then((r) => r.json());
         const j = await window.__thlPlugins;
         plugins = (j.plugins || []).filter((p) => p.status !== "planned").map((p) => ({
-          name: p.name, sub: `${p.en} · ${p.category}`, href: `/plugins/${p.id}`,
+          p, name: p.name, sub: `${p.en} · ${p.category}`, href: `/plugins/${p.id}`,
           key: `${p.name} ${p.en} ${p.id} ${p.category} ${p.summary || ""} ${(p.aliases || []).join(" ")} ${p.pitch ? p.pitch.verb + " " + p.pitch.obj + " " + p.pitch.result : ""}`.toLowerCase(),
         }));
       } catch { plugins = []; }
@@ -204,7 +204,14 @@
     const render = () => {
       const q = input.value.trim().toLowerCase();
       const pool = [...STATIC, ...(plugins || [])];
-      shown = pool.filter((x) => !q || x.key.toLowerCase().includes(q) || x.name.toLowerCase().includes(q)).slice(0, 12);
+      const S = window.THLSearch;
+      if (!q) shown = pool.slice(0, 12);
+      else if (!S) shown = pool.filter((x) => x.key.toLowerCase().includes(q) || x.name.toLowerCase().includes(q)).slice(0, 12);
+      else {
+        // search.js：拼音、首字母、同音错字、近义词、一句话描述都能搜到，按相关程度排
+        if (!sIdx || sIdx.n !== pool.length) { sIdx = S.index(pool, (x) => x.p ? S.pluginFields(x.p) : [[x.name, 10], [x.key, 3]]); sIdx.n = pool.length; }
+        shown = S.rank(sIdx, q).slice(0, 12).map((r) => r.item);
+      }
       idx = Math.min(idx, Math.max(0, shown.length - 1));
       list.innerHTML = shown.length
         ? shown.map((x, i) => `<li role="option" aria-selected="${i === idx}"><a class="hud-it${i === idx ? " on" : ""}" href="${x.href}"><b>${esc(x.name)}</b><small>${esc(x.sub)}</small></a></li>`).join("")
