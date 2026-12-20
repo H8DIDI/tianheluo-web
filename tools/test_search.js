@@ -23,6 +23,10 @@ expect("改个族名字", "family-rename");
 expect("pengzhuang 管线", "mep-clash");   // 多个词
 expect("jingshen", "well-depth");
 expect("nwc", "export-nwc");
+expect("daolu", "road-builder");
+expect("dl", "road-builder");           // 名称开头对上的排前
+expect("生成道路", "road-builder");     // 词序不同
+expect("修路", "road-builder");         // 近义词
 const none = S.rank(idx, "钢琴").length === 0;
 console.log(`${none ? "PASS" : "FAIL"} 对不上的词没有结果`);
 if (!none) fail++;
