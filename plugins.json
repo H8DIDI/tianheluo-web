@@ -5927,6 +5927,117 @@
         "how": "对话框",
         "safe": "可撤销"
       }
+    },
+    {
+      "id": "vt-usage",
+      "name": "视图样板使用情况",
+      "en": "vt-usage",
+      "category": "模型检查与清理",
+      "summary": "列出每个视图样板被多少个视图套用着、被谁设成默认样板，点一个看具体视图；没人用的样板可以勾选后一次删掉，样板列表清爽好找。",
+      "description": "列出每个视图样板被多少个视图套用着、被谁设成默认样板，点一个看具体视图；没人用的样板可以勾选后一次删掉，样板列表清爽好找。\n查看是只读的；删除前会再确认，一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "统计套用视图数",
+        "识别视图类型默认样板",
+        "点选看具体视图",
+        "查看模式只读"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "status": "beta",
+      "sha256": "2aa7cfc8f395f3b6cd7462a2050f4c3b7b5b38ff9417351d579700e1e5aada15",
+      "hostApi": 1,
+      "date": "2026-12-20",
+      "maturity": "beta",
+      "glyph": "样",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/vt-usage",
+      "file": "/dl/vt-usage_0.1.0.thlp",
+      "pitch": {
+        "verb": "查清",
+        "obj": "视图样板用在哪",
+        "result": "没用的样板一次删掉",
+        "how": "对话框",
+        "safe": "可撤销"
+      }
+    },
+    {
+      "id": "room-batch",
+      "name": "房间清单批量创建",
+      "en": "room-batch",
+      "category": "参数与族",
+      "summary": "把房间清单（txt/csv，每行「编号,名称」，可再加一列部门）一次建成「未放置」的房间，之后在平面里用「放置房间」从下拉列表直接点放，编号名称不用再手敲。",
+      "description": "把房间清单（txt/csv，每行「编号,名称」，可再加一列部门）一次建成「未放置」的房间，之后在平面里用「放置房间」从下拉列表直接点放，编号名称不用再手敲。\n已有同编号的房间会跳过；先预览，一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "逗号、中文逗号、制表符都认",
+        "自动跳过表头和重复编号",
+        "已有编号不重复建",
+        "可写部门"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "status": "beta",
+      "sha256": "e0c63a8727e0c4bad6e827a6ccb62504218b493962638fa67dc37ac6c4e5d9e7",
+      "hostApi": 1,
+      "date": "2026-12-20",
+      "maturity": "beta",
+      "glyph": "房",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/room-batch",
+      "file": "/dl/room-batch_0.1.0.thlp",
+      "pitch": {
+        "verb": "批量建",
+        "obj": "房间清单",
+        "result": "放房间时直接从列表点选",
+        "how": "对话框",
+        "safe": "可撤销"
+      }
+    },
+    {
+      "id": "elev-marker-clean",
+      "name": "空立面符号清理",
+      "en": "elev-marker-clean",
+      "category": "模型检查与清理",
+      "summary": "找出平面里已经没有立面视图的「空」立面符号（删立面视图后留下的小圆圈），以及只剩部分立面的符号，列出数量后一次删掉空的。",
+      "description": "找出平面里已经没有立面视图的「空」立面符号（删立面视图后留下的小圆圈），以及只剩部分立面的符号，列出数量后一次删掉空的。\n只删一个立面都没有的符号，不会删任何立面视图；删除前会确认，一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "统计空/部分/完整立面符号",
+        "只删空符号，不动立面视图",
+        "锁定的也能删",
+        "一次 Ctrl+Z 撤销"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "4 KB",
+      "status": "beta",
+      "sha256": "059d08884ff3818431d7612ccb136d44f494cdb4f778c8f60e15e904ee800635",
+      "hostApi": 1,
+      "date": "2026-12-20",
+      "maturity": "beta",
+      "glyph": "立",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/elev-marker-clean",
+      "file": "/dl/elev-marker-clean_0.1.0.thlp",
+      "pitch": {
+        "verb": "清掉",
+        "obj": "空立面符号",
+        "result": "平面里不再留着没用的小圆圈",
+        "how": "一键",
+        "safe": "可撤销"
+      }
     }
   ],
   "lexicon": {
