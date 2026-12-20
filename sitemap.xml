@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tianheluo.com/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://tianheluo.com/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://tianheluo.com/ai</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/contact</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/developers</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/install</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/more</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/privacy</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://tianheluo.com/start</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://tianheluo.com/store</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://tianheluo.com/start</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://tianheluo.com/store</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://tianheluo.com/verify</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/bank-break</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/bank-clash</loc><lastmod>2026-12-18</lastmod></url>
@@ -157,4 +157,7 @@
   <url><loc>https://tianheluo.com/plugins/mep-arrange</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/well-round</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/gim-family</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/circuit-name</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/schedule-headers</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/cad-audit</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
