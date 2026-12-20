@@ -55,6 +55,8 @@
     ["截图", "截屏", "图片"],
     ["二维码", "扫码", "qr"],
     ["摸鱼", "休息", "放松"],
+    ["道路", "马路", "修路", "画路", "路网", "road"],
+    ["生成", "创建", "新建", "自动建"],
   ];
 
   const PY = Object.create(null);   // 汉字 → [读音…]
@@ -96,8 +98,8 @@
       if (!ok) bad.add(key);
       return ok;
     };
-    for (let i = 0; i < n; i++) if (f.r[i] || f.c[i] === s[0]) { if (go(i, 0)) return true; }
-    return false;
+    for (let i = 0; i < n; i++) if (f.r[i] || f.c[i] === s[0]) { if (go(i, 0)) return i; }
+    return -1;
   }
 
   // 含汉字的词 → 拼音串（多音字各种读法，最多 8 种）；有表里没有的字就返回空
@@ -141,9 +143,11 @@
     // 拼音：全拼哪个字段都比；首字母只比名称、用途这些短字段，免得满屏都是；跳字只比名称
     if (!q.py.length) return 0;
     const k = q.han ? 0.8 : 1;   // 中文词靠拼音对上的（同音错字）比直接打拼音的分低一点
-    for (const s of q.py) if (pyMatch(f, s, 0)) return 0.75 * k;
-    if (f.w >= 4) for (const s of q.py) if (pyMatch(f, s, 1)) return 0.7 * k;
-    if (f.w >= 9) for (const s of q.py) if (pyMatch(f, s, 2)) return 0.5 * k;
+    // 从字段开头就对上的（名称以它开头）多给一点，同分时排前
+    let at;
+    for (const s of q.py) if ((at = pyMatch(f, s, 0)) >= 0) return (at === 0 ? 0.8 : 0.75) * k;
+    if (f.w >= 4) for (const s of q.py) if ((at = pyMatch(f, s, 1)) >= 0) return (at === 0 ? 0.75 : 0.7) * k;
+    if (f.w >= 9) for (const s of q.py) if ((at = pyMatch(f, s, 2)) >= 0) return (at === 0 ? 0.55 : 0.5) * k;
     return 0;
   }
 
@@ -171,7 +175,8 @@
     for (const f of fs) {
       if (f.w < 6) continue;
       const hit = cs.filter((c) => f.t.includes(c)).length;
-      if (hit >= 2 && hit / cs.length >= 0.6) best = Math.max(best, (hit / cs.length) * 0.4 * f.w);
+      const r = hit / cs.length;   // 字全在（只是顺序不同，如「生成道路」→ 道路生成）给高分
+      if (hit >= 2 && r >= 0.6) best = Math.max(best, r === 1 ? 0.6 * f.w : r * 0.4 * f.w);
     }
     return best;
   }
@@ -193,7 +198,8 @@
       for (const q of qs) {
         let best = 0;
         for (const f of x.fs) { const v = termField(q, f) * f.w; if (v > best) best = v; }
-        if (!best) best = Math.max(bigram(q, x.all) * 4, charCover(q, x.fs));
+        best = Math.max(best, charCover(q, x.fs));
+        if (!best) best = bigram(q, x.all) * 4;
         if (best) got++; else if (need) return 0;
         sum += best;
       }
