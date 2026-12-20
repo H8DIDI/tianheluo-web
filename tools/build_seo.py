@@ -29,7 +29,7 @@ GH = ('<svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="
 ACTIVE = {"index": "", "more": "more", "start": "start", "store": "store", "install": "install", "developers": "developers", "ai": "developers", "contact": "contact", "privacy": "", "verify": "", "404": ""}
 # 页面文件名 → 面包屑里显示的名字（首页和 404 不需要）
 CRUMB = {"more": "更多", "start": "快速上手", "store": "插件商店", "install": "安装指南", "developers": "开发者", "contact": "交流群与联系", "privacy": "隐私说明", "verify": "图纸验版"}
-ASSETS = ("style.css", "fx.css", "app.js", "fx.js", "verify.js")   # 带版本号引用，配合 _headers 里的长缓存
+ASSETS = ("style.css", "fx.css", "search.js", "app.js", "fx.js", "verify.js")   # 带版本号引用，配合 _headers 里的长缓存
 LASTMOD_FILE = SITE / "tools" / "lastmod.json"        # 记录每个页面内容的哈希和最后修改日期，保证构建结果可重复
 
 
@@ -424,6 +424,7 @@ def plugin_page(p, plugins):
   </div>
 </main>
 <footer id="foot"></footer>
+<script src="/search.js"></script>
 <script src="/app.js"></script>
 <script src="/fx.js"></script>
 </body>
