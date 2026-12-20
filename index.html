@@ -1149,6 +1149,41 @@
     <div class="pitch"><b class="pv">清点</b><span class="po">CAD 导入和链接</span><i aria-hidden="true">→</i><span class="pr">导入的 CAD 和 IMPORT 线型一次清掉</span></div>
     <p>列出模型里所有 CAD：是「<em class="hv">导入</em>」还是「链接」、在哪个视图里、有没有锁定，勾选后一次删除；还能清掉 DWG 带进来的 IMPORT- 线型图案。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">模型检查与清理</span></div>
+  </a>
+  <a class="pc" href="/plugins/annotation-visibility">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">注</span>
+      <h3>注释可见性控制<small>annotation-visibility</small></h3></div>
+    <div class="pitch"><b class="pv">分组显隐</b><span class="po">当前视图构件</span><i aria-hidden="true">→</i><span class="pr">按「注释」参数一组一组显示或隐藏，可自动逐组播放</span></div>
+    <p>读取<em class="ho">当前视图构件</em>的「注释」参数，按注释值分组；每组一个勾选框控制显示/隐藏，还能按间隔自动逐组播放，适合演示施工顺序或分区。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span><span class="tag community">社区</span></div>
+  </a>
+  <a class="pc" href="/plugins/select-by-family-type">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#3FA9FF,#3FA9FF99);border-color:#3FA9FF88;color:#fff;font-weight:800">按</span>
+      <h3>按族类型筛选构件<small>select-by-family-type</small></h3></div>
+    <div class="pitch"><b class="pv">批量选中</b><span class="po">同族类型构件</span><i aria-hidden="true">→</i><span class="pr">勾几个类型，整个模型里这些类型的构件全部选上</span></div>
+    <p>框选一批构件后运行，按「类别 + 族类型」列出（带选中数/全模型数和搜索框），勾选类型即可在整个模型中选中这些类型的所有构件。</p>
+    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">建模辅助</span><span class="tag community">社区</span></div>
+  </a>
+  <a class="pc" href="/plugins/beam-end-disallow-join">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#3FA9FF,#3FA9FF99);border-color:#3FA9FF88;color:#fff;font-weight:800">梁</span>
+      <h3>梁端点连接设置<small>beam-end-disallow-join</small></h3></div>
+    <div class="pitch"><b class="pv">批量设置</b><span class="po">梁端点连接</span><i aria-hidden="true">→</i><span class="pr">选中的梁端点一次全部设成允许或不允许连接</span></div>
+    <p>框选一批结构梁，选「允许连接」或「不允许连接」，把选中梁的起点和终点<em class="hv">批量</em>设为对应状态。</p>
+    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">建模辅助</span><span class="tag community">社区</span></div>
+  </a>
+  <a class="pc" href="/plugins/beam-split-at-cross">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#3FA9FF,#3FA9FF99);border-color:#3FA9FF88;color:#fff;font-weight:800">梁</span>
+      <h3>梁交点打断<small>beam-split-at-cross</small></h3></div>
+    <div class="pitch"><b class="pv">打断</b><span class="po">选中的梁</span><i aria-hidden="true">→</i><span class="pr">在与其他梁三维真实相交的位置自动断开</span></div>
+    <p>框选要<em class="hv">打断</em>的梁，只要它与当前视图内任意梁在三维空间真实相交，就在交点处把<em class="ho">选中的梁</em>打断；未选中的梁不会被改动。</p>
+    <div class="meta"><span class="tag how" title="在视图里框一片构件">框选</span><span class="tag safe s-pv" title="先预览：看过结果再决定写不写入">先预览</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">建模辅助</span><span class="tag community">社区</span></div>
+  </a>
+  <a class="pc" href="/plugins/project-element-count">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#3FA9FF,#3FA9FF99);border-color:#3FA9FF88;color:#fff;font-weight:800">构</span>
+      <h3>项目构件统计<small>project-element-count</small></h3></div>
+    <div class="pitch"><b class="pv">统计</b><span class="po">项目各类别构件数量</span><i aria-hidden="true">→</i><span class="pr">一眼看出模型里什么构件最多，还能导出表格</span></div>
+    <p><em class="hv">统计</em>整个项目里各类别构件的数量，按数量从多到少排序显示，可<em class="hv">导出</em> CSV 表格。<em class="hs">只读</em>，不修改模型。</p>
+    <div class="meta"><span class="tag how" title="点一下按钮就执行，不用先选">一键</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">数据处理</span><span class="tag community">社区</span></div>
   </a><!--/seo:featured--></div>
   <div class="cta" style="justify-content:flex-start"><a class="btn" href="/store">查看全部插件 →</a></div>
 </div></section>
