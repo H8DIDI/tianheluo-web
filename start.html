@@ -229,6 +229,7 @@
 <li><a href="/plugins/gim-family"><b>电网 GIM 转族</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">转换</b><span class="po">电网 GIM 模型</span><i aria-hidden="true">→</i><span class="pr">每个设备一个 Revit 族</span></div><span>把电网 GIM 变电站模型转成 Revit 族：自动解包 .gim，按 CBM→DEV→PHM→MOD/STL 装配关系和矩阵，把长方体、圆柱、圆台、棱台、拉伸体、布尔体和 STL 网格建成族里的实体并按颜色配材质，每种设备存一个 .rfa；也能整站按原坐标<em class="hv">导入</em>当前项目。</span></li>
 <li><a href="/plugins/circuit-name"><b>回路负荷名称生成</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">生成</b><span class="po">回路负荷名称</span><i aria-hidden="true">→</i><span class="pr">配电盘明细表一眼看出回路接哪儿</span></div><span>按模板把回路所接设备的参数拼成「负荷名称」，例如「{房间<em class="hv">编号</em>}_{标记}」→「101_插座3」，配电盘明细表里一眼看出每条回路接的是哪儿。</span></li>
 <li><a href="/plugins/room-batch"><b>房间清单批量创建</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">批量建</b><span class="po">房间清单</span><i aria-hidden="true">→</i><span class="pr">放房间时直接从列表点选</span></div><span>把<em class="ho">房间清单</em>（txt/csv，每行「<em class="hv">编号</em>,名称」，可再加一列部门）一次建成「未放置」的房间，之后在平面里用「放置房间」从下拉列表直接点放，编号名称不用再手敲。</span></li>
+<li><a href="/plugins/zu-cloud"><b>云族库</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">上传、搜索载入、转换</b><span class="po">族和 SU / 犀牛 / OBJ 模型</span><i aria-hidden="true">→</i><span class="pr">一个按钮管好云族库：传族、找族、模型转可编辑族</span></div><span>天河落云族库 zu.tianheluo.com 一站式插件：把项目或文件夹里的族<em class="hv">批量</em><em class="hv">上传</em>（自动识别版本、类别、参数、<em class="hv">预览</em>图并按专业分类）；按专业、关键字搜族一键载入（只列当前版本能打开的）；把 SketchUp、<em class="ho">犀牛</em>、3D 模型转成能编辑、带参数和材质的 Revit 族。</span></li>
 </ul>
 <h3 class="gh"><span class="gdot" style="background:#A78BFA"></span>模型检查与清理</h3><p class="gd">交图前体检：规则质检、规范校核、重复构件和类型、工作集、模型对比、清理瘦身、能耗粗评。</p><ul class="gl">
 <li><a href="/plugins/model-cleanup"><b>模型清理瘦身</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">清理</b><span class="po">重复图元、未使用族类型和常见警告</span><i aria-hidden="true">→</i><span class="pr">警告变少、文件变小</span></div><span>删除<em class="ho">重复图元</em>、清除未使用的族和类型，并<em class="hv">批量</em>处理常见警告（取消不相交的连接、摆正偏离轴的线、重复标记加后缀、删重叠线和多余房间等）；<em class="hs">先预览</em>确认，一次 <em class="hs">Ctrl+Z</em> 全部撤销。</span></li>
@@ -269,7 +270,7 @@
   <!--seo:maturity--><div class="mats">
 <div class="card"><h3><span class="tag m-proven">项目实战</span> 15 个</h3><p>已在市政项目的实际出图中使用（2026 年 10 月）。</p></div>
 <div class="card"><h3><span class="tag m-tested">已实测</span> 14 个</h3><p>在测试项目里自动跑通并核对了结果，还没在真实项目里用过，欢迎反馈。</p></div>
-<div class="card"><h3><span class="tag m-beta">试用</span> 135 个</h3><p>做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。</p></div>
+<div class="card"><h3><span class="tag m-beta">试用</span> 136 个</h3><p>做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。</p></div>
 </div><!--/seo:maturity-->
 
   <div class="note" style="margin-top:28px">
