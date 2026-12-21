@@ -6075,6 +6075,117 @@
         "how": "对话框",
         "safe": "可撤销"
       }
+    },
+    {
+      "id": "dim-text-copy",
+      "name": "尺寸文字复制",
+      "en": "dim-text-copy",
+      "category": "标注与标记",
+      "summary": "把一个尺寸标注上手填的前缀、后缀、上方文字、下方文字或替换文字，复制到其它尺寸上，例如统一加「(净)」「EQ」「±0.000」。",
+      "description": "把一个尺寸标注上手填的前缀、后缀、上方文字、下方文字或替换文字，复制到其它尺寸上，例如统一加「(净)」「EQ」「±0.000」。\n先选中要改的尺寸再运行（也可运行后再框选），点一个尺寸当样板，勾选要复制哪几项；连续尺寸的每一段都会改；一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "五项文字任选复制",
+        "连续尺寸每段都改",
+        "样板为空时可用来批量清空",
+        "只改有变化的"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "status": "beta",
+      "sha256": "df8c81bf1f9d8d935ce2fde956213e3ee9e3bdc3b250798706ed7cf6387f3de7",
+      "hostApi": 1,
+      "date": "2026-12-21",
+      "maturity": "beta",
+      "glyph": "寸",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/dim-text-copy",
+      "file": "/dl/dim-text-copy_0.1.0.thlp",
+      "pitch": {
+        "verb": "复制",
+        "obj": "尺寸前后缀文字",
+        "result": "一批尺寸文字一次统一",
+        "how": "点选",
+        "safe": "可撤销"
+      }
+    },
+    {
+      "id": "rev-cloud-elements",
+      "name": "按构件画云线",
+      "en": "rev-cloud-elements",
+      "category": "图纸与导出",
+      "summary": "先选中改过的构件，一键在当前视图里沿它们的外框画修订云线并挂到指定的修订上，不用再手画云线；可以每个构件一朵，也可以合成一朵。",
+      "description": "先选中改过的构件，一键在当前视图里沿它们的外框画修订云线并挂到指定的修订上，不用再手画云线；可以每个构件一朵，也可以合成一朵。\n平面、立面、剖面、详图视图都能用；一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "每个构件一朵或合成一朵",
+        "外扩距离可调",
+        "平面、立面、剖面通用",
+        "直接挂到指定修订"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "status": "beta",
+      "sha256": "b71165e1673597692f08fa417657772083b62db0b4485d8cf3a0d65fed598f1c",
+      "hostApi": 1,
+      "date": "2026-12-21",
+      "maturity": "beta",
+      "glyph": "云",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/rev-cloud-elements",
+      "file": "/dl/rev-cloud-elements_0.1.0.thlp",
+      "pitch": {
+        "verb": "画",
+        "obj": "修订云线",
+        "result": "改过的构件一键圈出来",
+        "how": "先选中",
+        "safe": "可撤销"
+      }
+    },
+    {
+      "id": "graphics-match",
+      "name": "图形替换格式刷",
+      "en": "graphics-match",
+      "category": "视图与显示",
+      "summary": "像格式刷一样：点一个已经改过颜色、线型、填充或透明度的构件，把它在当前视图里的「替换视图中的图形」原样刷到其它构件上。",
+      "description": "像格式刷一样：点一个已经改过颜色、线型、填充或透明度的构件，把它在当前视图里的「替换视图中的图形」原样刷到其它构件上。\n先选中要刷的构件再运行（也可运行后框选），只影响当前视图；一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "颜色、线型、填充、透明度、半色调一起刷",
+        "只影响当前视图",
+        "样板没替换时可用来批量清除",
+        "一次 Ctrl+Z 撤销"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "4 KB",
+      "status": "beta",
+      "sha256": "a69df0db6543f1a0d244d97dae1e44bf4a47caab64aa8011819f5f30c8ce5330",
+      "hostApi": 1,
+      "date": "2026-12-21",
+      "maturity": "beta",
+      "glyph": "刷",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/graphics-match",
+      "file": "/dl/graphics-match_0.1.0.thlp",
+      "pitch": {
+        "verb": "刷",
+        "obj": "构件图形替换",
+        "result": "颜色线型填充一次刷给一批构件",
+        "how": "点选",
+        "safe": "可撤销"
+      }
     }
   ],
   "lexicon": {
