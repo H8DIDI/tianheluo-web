@@ -6226,6 +6226,117 @@
         "how": "对话框",
         "safe": "可撤销"
       }
+    },
+    {
+      "id": "int-elevs",
+      "name": "房间室内立面一键生成",
+      "en": "int-elevs",
+      "category": "视图与显示",
+      "summary": "在平面里给选中的房间（不选就从列表勾选）每间放一个立面符号、一次建好朝四个方向的室内立面，裁剪框按房间大小收好，视图名自动起成「101 办公室-北」这样。",
+      "description": "在平面里给选中的房间（不选就从列表勾选）每间放一个立面符号、一次建好朝四个方向的室内立面，裁剪框按房间大小收好，视图名自动起成「101 办公室-北」这样。\n需要在楼层平面里运行；可选立面类型、比例和视图样板；一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "一间房一个符号四个立面",
+        "裁剪框按房间大小收好",
+        "按朝向自动命名，重名自动加序号",
+        "可套视图样板"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "6 KB",
+      "status": "beta",
+      "sha256": "9a3923d537e94ad0296ba540128c9bf5151ac81cb15c8f8e0138c3ae99b609b0",
+      "hostApi": 1,
+      "date": "2026-12-21",
+      "maturity": "beta",
+      "glyph": "室",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/int-elevs",
+      "file": "/dl/int-elevs_0.1.0.thlp",
+      "pitch": {
+        "verb": "生成",
+        "obj": "房间室内立面",
+        "result": "每间房四个立面一次建好",
+        "how": "对话框",
+        "safe": "可撤销"
+      }
+    },
+    {
+      "id": "line-style-purge",
+      "name": "未使用线样式清理",
+      "en": "line-style-purge",
+      "category": "模型检查与清理",
+      "summary": "找出项目里自己建的、没有任何模型线或详图线在用的线样式（「线」类别下的子类别），列出来勾选后一次删掉，线样式列表不再一长串。",
+      "description": "找出项目里自己建的、没有任何模型线或详图线在用的线样式（「线」类别下的子类别），列出来勾选后一次删掉，线样式列表不再一长串。\nRevit 自带的线样式不会列出；删除前会确认，一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "只列自建线样式，不碰 Revit 自带的",
+        "统计模型线和详图线的使用",
+        "勾选删除",
+        "一次 Ctrl+Z 撤销"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "status": "beta",
+      "sha256": "2fdab5b6f789b92160833802b772880551ac3413bbc0717dee32978f903a8c50",
+      "hostApi": 1,
+      "date": "2026-12-21",
+      "maturity": "beta",
+      "glyph": "线",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/line-style-purge",
+      "file": "/dl/line-style-purge_0.1.0.thlp",
+      "pitch": {
+        "verb": "清理",
+        "obj": "没用的线样式",
+        "result": "线样式列表只剩在用的",
+        "how": "对话框",
+        "safe": "可撤销"
+      }
+    },
+    {
+      "id": "text-increment",
+      "name": "文字编号递增",
+      "en": "text-increment",
+      "category": "标注与标记",
+      "summary": "选中一批文字注释，把每个文字里最后一个数字加上（或减去）指定步长，补零位数保持不变：「A-09」→「A-10」、「3F」→「4F」。复制出来的编号文字一次改好。",
+      "description": "选中一批文字注释，把每个文字里最后一个数字加上（或减去）指定步长，补零位数保持不变：「A-09」→「A-10」、「3F」→「4F」。复制出来的编号文字一次改好。\n先选中文字再运行，可选所有文字同加一个数，或按位置从上到下、从左到右依次递增；一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "只改最后一个数字",
+        "保留补零位数（09→10）",
+        "按从上到下、从左到右顺序递增",
+        "步长可为负数"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "5 KB",
+      "status": "beta",
+      "sha256": "63e4682770bc59fd42e1d32986590e70cfbb969d86795604d00d0794b1f040b0",
+      "hostApi": 1,
+      "date": "2026-12-21",
+      "maturity": "beta",
+      "glyph": "增",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/text-increment",
+      "file": "/dl/text-increment_0.1.0.thlp",
+      "pitch": {
+        "verb": "递增",
+        "obj": "文字里的编号",
+        "result": "复制出来的编号文字一次改好",
+        "how": "先选中",
+        "safe": "可撤销"
+      }
     }
   ],
   "lexicon": {
