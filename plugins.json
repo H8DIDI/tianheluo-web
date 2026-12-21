@@ -6038,6 +6038,43 @@
         "how": "一键",
         "safe": "可撤销"
       }
+    },
+    {
+      "id": "show-grids-basepoint-3d",
+      "name": "三维轴网与基点显示控制",
+      "en": "show-grids-basepoint-3d",
+      "category": "视图与显示",
+      "summary": "在当前三维视图里选择显示或关闭轴网与项目基点；显示时勾选标高，轴网就出现在这些标高上。只改视图显示状态，不改模型。",
+      "description": "在当前三维视图里选「显示」或「关闭」轴网与项目基点。\n显示：勾选标高后在这些标高显示轴网并显示项目基点；关闭：关闭所有轴网显示并隐藏项目基点。只改视图显示，不改模型，可 Ctrl+Z 撤销。",
+      "features": [
+        "勾选多个标高，在这些标高上显示轴网（可搜索）",
+        "同时显示或隐藏项目基点",
+        "「关闭」一步清空该视图所有轴网显示",
+        "单事务完成，Ctrl+Z 一次撤销"
+      ],
+      "version": "0.2.0",
+      "revit": "2022-2026",
+      "size": "3 KB",
+      "status": "beta",
+      "sha256": "fc0c96c598afa8fca7ca8d8e4334f4c98e4a1e79e921738aaa093aa2e52ab48e",
+      "hostApi": 1,
+      "date": "2026-12-21",
+      "maturity": "beta",
+      "glyph": "三",
+      "color": "",
+      "tier": "community",
+      "author": "WanderCat",
+      "license": "MIT",
+      "homepage": "",
+      "download": "/api/dl/show-grids-basepoint-3d",
+      "file": "/dl/show-grids-basepoint-3d_0.2.0.thlp",
+      "pitch": {
+        "verb": "显示或关闭",
+        "obj": "三维视图里的轴网与项目基点",
+        "result": "在勾选的标高上看到轴网和基点，或一步全部关掉",
+        "how": "对话框",
+        "safe": "可撤销"
+      }
     }
   ],
   "lexicon": {
