@@ -3176,13 +3176,13 @@
         "how": "一键",
         "safe": "只读"
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
       "revit": "2018-2026",
-      "size": "10 KB",
-      "sha256": "e47a63a8760a4a7cc6d96c75f9d9d73bc40ffd154b0b5ce1495626ce0890ea63",
-      "date": "2026-12-18",
+      "size": "11 KB",
+      "sha256": "7b5d659da59ac9615f797dfbb34ed80d38771ca976d3f57d43d33e361fd63936",
+      "date": "2026-12-21",
       "download": "/api/dl/r2020-news-nook",
-      "file": "/dl/r2020/news-nook_0.1.0.thlp"
+      "file": "/dl/r2020/news-nook_0.1.1.thlp"
     },
     {
       "id": "desk-pulse",
