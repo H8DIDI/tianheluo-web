@@ -144,7 +144,7 @@
   &quot;name&quot;: &quot;按类别统计&quot;,
   &quot;version&quot;: &quot;0.1.0&quot;,
   &quot;description&quot;: &quot;统计当前视图中各类别构件数量。\n只读，不修改模型。&quot;,
-  &quot;category&quot;: &quot;数据处理&quot;,
+  &quot;category&quot;: &quot;参数与族&quot;,
   &quot;revit&quot;: &quot;2018-2026&quot;,
   &quot;type&quot;: &quot;python&quot;,
   &quot;script&quot;: &quot;script.py&quot;,
@@ -186,7 +186,7 @@
 <tr>
 <td><code>category</code></td>
 <td>✅</td>
-<td><code>市政管线</code> <code>出图打印</code> <code>数据处理</code> <code>建模辅助</code> <code>视图管理</code> <code>导出</code> <code>其他</code> 之一</td>
+<td><code>井大样出图</code> <code>井与管线</code> <code>管线调整</code> <code>结构与算量</code> <code>图纸与导出</code> <code>视图与显示</code> <code>标注与标记</code> <code>参数与族</code> <code>模型检查与清理</code> <code>协同联结</code> <code>工位小工具</code> 之一（与商店、插件中心的分类一致；拿不准选最接近的，维护者上架时可调整）</td>
 </tr>
 <tr>
 <td><code>revit</code></td>
@@ -498,7 +498,7 @@ FT3_M3 = 0.028316846592
   &quot;name&quot;: &quot;你好天河落&quot;,
   &quot;version&quot;: &quot;0.1.0&quot;,
   &quot;description&quot;: &quot;最小示例：弹出当前项目的名称和选中构件数量。&quot;,
-  &quot;category&quot;: &quot;其他&quot;,
+  &quot;category&quot;: &quot;模型检查与清理&quot;,
   &quot;revit&quot;: &quot;2018-2026&quot;,
   &quot;type&quot;: &quot;python&quot;,
   &quot;script&quot;: &quot;script.py&quot;,
@@ -698,7 +698,7 @@ if __name__ == &quot;__main__&quot;:
    - 自查：下载 <code>validate.py</code>（https://tianheluo.com/tools/validate.py），运行 <code>python validate.py my-plugin</code>。
    - 投稿：压缩成 zip，发邮件到 jiajiabimer@gmail.com，主题 <code>[天河落插件投稿] 插件名 v版本</code>。
 4. <strong>诚实声明</strong>：「我无法在你的 Revit 里运行这段代码，上面没有经过实际测试」。</p>
-<p><strong>plugin.json 的填写规则</strong>（再强调一遍）：<code>id</code> 小写连字符；<code>version</code> 从 <code>0.1.0</code> 开始；<code>author</code> 问用户；<code>license</code> 默认 <code>MIT</code>（请让用户确认）；<code>revit</code> 写用户确认能用的年份（如 <code>"2020-2026"</code>，不确定就问）；<code>type</code> 固定 <code>python</code>；<code>script</code> 固定 <code>script.py</code>；<code>glyph</code> 取名字里最有辨识度的 1 个字；<code>category</code> 只能是 市政管线 / 出图打印 / 数据处理 / 建模辅助 / 视图管理 / 导出 / 其他。</p>
+<p><strong>plugin.json 的填写规则</strong>（再强调一遍）：<code>id</code> 小写连字符；<code>version</code> 从 <code>0.1.0</code> 开始；<code>author</code> 问用户；<code>license</code> 默认 <code>MIT</code>（请让用户确认）；<code>revit</code> 写用户确认能用的年份（如 <code>"2020-2026"</code>，不确定就问）；<code>type</code> 固定 <code>python</code>；<code>script</code> 固定 <code>script.py</code>；<code>glyph</code> 取名字里最有辨识度的 1 个字；<code>category</code> 只能是 井大样出图 / 井与管线 / 管线调整 / 结构与算量 / 图纸与导出 / 视图与显示 / 标注与标记 / 参数与族 / 模型检查与清理 / 协同联结 / 工位小工具。</p>
 <p><strong>README.md 要写</strong>：一句话功能、使用步骤、<strong>会修改什么（只读则写「不修改模型」）</strong>、已知限制、作者。</p>
 <p><strong>LICENSE</strong>：用户选的开源许可证全文（默认 MIT，署名处填用户的名字和年份 2026）。</p>
 <hr />
@@ -711,7 +711,7 @@ if __name__ == &quot;__main__&quot;:
   &quot;name&quot;: &quot;你好天河落&quot;,
   &quot;version&quot;: &quot;0.1.0&quot;,
   &quot;description&quot;: &quot;最小示例：弹出当前项目名称和选中构件数量。\n只读，不修改模型。&quot;,
-  &quot;category&quot;: &quot;其他&quot;,
+  &quot;category&quot;: &quot;模型检查与清理&quot;,
   &quot;revit&quot;: &quot;2026&quot;,
   &quot;type&quot;: &quot;python&quot;,
   &quot;script&quot;: &quot;script.py&quot;,
@@ -750,7 +750,7 @@ if __name__ == &quot;__main__&quot;:
   &quot;name&quot;: &quot;按类别统计&quot;,
   &quot;version&quot;: &quot;0.1.0&quot;,
   &quot;description&quot;: &quot;统计当前视图或整个项目中各类别构件的数量（前 30 类）。\n只读，不修改模型。&quot;,
-  &quot;category&quot;: &quot;数据处理&quot;,
+  &quot;category&quot;: &quot;模型检查与清理&quot;,
   &quot;revit&quot;: &quot;2026&quot;,
   &quot;type&quot;: &quot;python&quot;,
   &quot;script&quot;: &quot;script.py&quot;,
@@ -814,7 +814,7 @@ if __name__ == &quot;__main__&quot;:
   &quot;name&quot;: &quot;批量写注释&quot;,
   &quot;version&quot;: &quot;0.1.0&quot;,
   &quot;description&quot;: &quot;给选中的构件批量写入「注释」参数（先预览确认，可一步撤销）。&quot;,
-  &quot;category&quot;: &quot;数据处理&quot;,
+  &quot;category&quot;: &quot;参数与族&quot;,
   &quot;revit&quot;: &quot;2026&quot;,
   &quot;type&quot;: &quot;python&quot;,
   &quot;script&quot;: &quot;script.py&quot;,
