@@ -280,6 +280,46 @@
       "color": "#6366F1",
       "tier": "official",
       "author": "didi"
+    },
+    {
+      "id": "dwg-compare",
+      "name": "图纸比对",
+      "version": "0.1.0",
+      "summary": "两版图纸逐个对象比，列出改了哪些字、挪了什么、加了删了什么，画云线，导出变更清单；两个文件夹成对比（试用）。",
+      "description": "两版图纸逐个对象比，告诉你具体改了什么：文字从什么改成什么、图块换了还是挪了多远、线的形状变没变、加了什么删了什么。双击清单在图上看位置，勾选的可以画到图上：新增绿色云线、改动黄色云线，删掉的旧内容用红色画回来；也能导出 Excel 变更清单。重新画过、编号全变了也能配上；整张图挪了位置会自动对上再比。还能把新旧两个文件夹成对比完，出一份总的变更清单，名字末尾的版本号和日期不同也能配对。不改原来的对象，画上去的标记可以一键清掉。试用版，还没在真实 AutoCAD 里跑过。",
+      "category": "审图",
+      "acad": "2018+",
+      "hostApi": 1,
+      "status": "beta",
+      "download": "/dl/acad/dwg-compare_0.1.0.thlp",
+      "file": "/dl/acad/dwg-compare_0.1.0.thlp",
+      "sha256": "cdf2fdcd4d3fb1f4473d06258a0844e10e9bf2564eae27e02aed4e9aad92e47d",
+      "size": "100 KB",
+      "date": "2026-12-22",
+      "glyph": "比",
+      "color": "#EF4444",
+      "tier": "official",
+      "author": "didi"
+    },
+    {
+      "id": "line-tools",
+      "name": "线条批量处理",
+      "version": "0.1.0",
+      "summary": "散线连成多段线、删多余顶点、交叉处断开或跳弧、画中线和双线、压平高度，选一片一次做完（试用）。",
+      "description": "选一片线一次处理完。① 把散的直线、圆弧、多段线首尾连成多段线，中间有小缝也能接上，三条以上碰在一点时不乱连。② 删掉多余的顶点；样条曲线、椭圆、三维多段线转成普通多段线。③ 交叉的地方批量断开或者画跳弧，可以选动竖的、动横的，或者自己分两次选。④ 点两条线画正中间的线；按总宽把一条线画成双线，两头可以封口，适合管道和墙。⑤ 高度不是 0 的对象一次压平，量距离、连线、填充就正常。每次处理都能按 Ctrl+Z 撤销。试用版，还没在真实 AutoCAD 里跑过。",
+      "category": "批量处理",
+      "acad": "2018+",
+      "hostApi": 1,
+      "status": "beta",
+      "download": "/dl/acad/line-tools_0.1.0.thlp",
+      "file": "/dl/acad/line-tools_0.1.0.thlp",
+      "sha256": "01a6a7c0b10cb24da8e242a9f40feb31a623cd1ce4efe394a0f7560efedefc76",
+      "size": "102 KB",
+      "date": "2026-12-22",
+      "glyph": "线",
+      "color": "#0891B2",
+      "tier": "official",
+      "author": "didi"
     }
   ]
 }
