@@ -7632,6 +7632,44 @@
         "how": "一键",
         "safe": "可撤销"
       }
+    },
+    {
+      "id": "cad-to-model",
+      "name": "CAD 图纸翻模",
+      "en": "cad-to-model",
+      "category": "协同与对接",
+      "summary": "从链接或导入的 DWG 按图层识别轴网、柱、墙、梁、门窗，核对清单后生成 Revit 构件。",
+      "description": "从链接或导入的 DWG 按图层识别轴网、柱、墙、梁、门窗，核对清单后生成 Revit 构件。\n能认的：直线轴网，矩形柱和圆柱，双线直墙，双线直梁，平开门和平面窗。拿不准的单独标成橙色，默认不勾、不生成。\nRevit 读不到 CAD 里的文字；另选一份同图另存的 DXF，才能读出轴号、梁截面和门窗编号，不选也能用。\n生成是一个事务，Ctrl+Z 一次撤销；再次运行会跳过已经生成过的位置。",
+      "features": [
+        "直线轴网、矩形柱和圆柱、双线直墙、双线直梁、平开门和平面窗",
+        "拿不准的单独标出，不自动生成",
+        "清单和图纸对照着核对，点一行就定位",
+        "可选同图 DXF，读轴号、梁截面和门窗编号",
+        "一次撤销，重跑跳过已生成的位置"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "40 KB",
+      "status": "beta",
+      "sha256": "8bfb73a7d699733653c6ce87a3cf446c5a41e8a72dc0cbcc4a083d1c9c0a3987",
+      "hostApi": 1,
+      "date": "2026-12-22",
+      "maturity": "beta",
+      "glyph": "翻",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "download": "/api/dl/cad-to-model",
+      "file": "/dl/cad-to-model_0.1.0.thlp",
+      "pitch": {
+        "verb": "生成",
+        "obj": "轴网、柱、墙、梁、门窗",
+        "result": "从 DWG 图层识别，核对清单后建成 Revit 构件",
+        "how": "对话框",
+        "safe": "先预览"
+      }
     }
   ],
   "lexicon": {
