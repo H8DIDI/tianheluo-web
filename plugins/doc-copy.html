@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "跨项目复制", "alternateName": "doc-copy", "description": "从另一个打开着的项目里，把绘图视图、图例、明细表、材质、过滤器和各种类型搬到当前项目。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/doc-copy", "applicationCategory": "DesignApplication", "applicationSubCategory": "协同与对接", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "跨项目复制", "item": "https://tianheluo.com/plugins/doc-copy"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "跨项目复制", "alternateName": "doc-copy", "description": "从另一个打开着的项目里，把绘图视图、图例、明细表、材质、过滤器和各种类型搬到当前项目。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/doc-copy", "applicationCategory": "DesignApplication", "applicationSubCategory": "协同与对接", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "跨项目复制", "item": "https://tianheluo.com/plugins/doc-copy"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,7 +49,7 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">上个项目画好的节点详图、说明、明细表，要一张张打开复制粘贴。</p><p style="color:var(--mute);margin:0 0 10px">「传递项目标准」一传就是一整类，挑不了单个。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>在同一个 Revit 里把来源项目也打开。</li><li>运行插件，选来源项目和要复制的种类。</li><li>勾选具体内容，确认后复制过来。</li><li>修改模型的操作是一个事务，Ctrl+Z 可撤销。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\doc-copy.log 发回来。</li><li>在当前项目新建视图、明细表、材质、过滤器或类型；反向复制时在目标项目新建构件。</li><li>复制图例要求当前项目里至少已有一个图例。</li><li>视图样板请用「视图样板搬运」。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>绘图视图和图例连里面的内容一起搬</li><li>十几种类型可以单个挑</li><li>同名的沿用已有，不覆盖</li><li>选中的构件可原位粘贴到几个打开的项目，按内部原点或共享坐标对齐</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>绘图视图和图例连里面的内容一起搬</li><li>范围框、标高轴网和十几种类型可以单个挑</li><li>同名的沿用已有，不覆盖</li><li>选中的构件可原位粘贴到几个打开的项目，按内部原点或共享坐标对齐</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,7 +58,7 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
       <dt>大小</dt><dd>18 KB</dd><dt>更新</dt><dd>2026-12-22</dd>
       <dt>下载</dt><dd><span data-dl="doc-copy">暂无</span></dd>
       
