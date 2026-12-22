@@ -3740,13 +3740,13 @@
         "how": "一键",
         "safe": "只读"
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
       "revit": "2018-2026",
       "size": "24 KB",
-      "sha256": "06ac688f5a9cf848bc8741c066b65f2fc182e9a3b33bf89c02009fac790d6ed4",
-      "date": "2026-12-18",
+      "sha256": "79e326e86734b0a422cfcc223a3a1fdf9bb6fba7d63358bc8d69427cde3f5dcc",
+      "date": "2026-12-22",
       "download": "/api/dl/r2020-lan-view",
-      "file": "/dl/r2020/lan-view_0.1.0.thlp"
+      "file": "/dl/r2020/lan-view_0.1.1.thlp"
     },
     {
       "id": "proj-vault",
