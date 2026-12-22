@@ -123,3 +123,6 @@
 /plugins/:slug)。 /plugins/:slug 301
 /plugins/:slug, /plugins/:slug 301
 /plugins/:slug。 /plugins/:slug 301
+/plugins/:slug%29 /plugins/:slug 301
+/plugins/:slug%E3%80%82 /plugins/:slug 301
+/plugins/:slug%29%E3%80%82 /plugins/:slug 301
