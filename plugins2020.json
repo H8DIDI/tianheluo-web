@@ -6316,13 +6316,13 @@
         "how": "对话框",
         "safe": "只读"
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
       "revit": "2018-2026",
-      "size": "37 KB",
-      "sha256": "135531e32fd5362690b34753b086573b1635424a91bda5ed8a5f17aa85905e23",
+      "size": "38 KB",
+      "sha256": "1ee316f0af8ca901513094b1882998f479d5efd7d76cc460369cd7b47f567d02",
       "date": "2026-12-22",
       "download": "/api/dl/r2020-cmd-search",
-      "file": "/dl/r2020/cmd-search_0.1.0.thlp"
+      "file": "/dl/r2020/cmd-search_0.1.1.thlp"
     },
     {
       "id": "mep-opening",
@@ -6471,13 +6471,13 @@
       "author": "didi",
       "license": "MIT",
       "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/auto-save",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "revit": "2018-2024",
-      "size": "21 KB",
-      "sha256": "06544facacbf84828e4a15b22cdb2f3c6501f35e2c17da99df2b8c9179099533",
+      "size": "22 KB",
+      "sha256": "f8cd99c81e9077fe7a77598493fea5431a1a86aded6c05541ac1536387842c21",
       "date": "2026-12-22",
       "download": "/api/dl/r2020-auto-save",
-      "file": "/dl/r2020/auto-save_0.1.0.thlp",
+      "file": "/dl/r2020/auto-save_0.1.1.thlp",
       "pitch": {
         "verb": "定时保存",
         "obj": "打开的文件",
