@@ -69,7 +69,7 @@
   <url><loc>https://tianheluo.com/plugins/tag-auto</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/dim-auto</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/legend-maker</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/assembly-sheets</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/assembly-sheets</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/tag-align</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/snap-to-face</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/family-rename</loc><lastmod>2026-12-18</lastmod></url>
@@ -201,4 +201,15 @@
   <url><loc>https://tianheluo.com/plugins/car-ramp</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/legend-labels</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/dim-freeze</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/sheet-layout</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/rev-manager</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/excel-table</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/sheet-qa</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/bulk-rename</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/param-grid</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/param-flow</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/match-props</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/schedule-kit</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/layer-text</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/param-audit</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
