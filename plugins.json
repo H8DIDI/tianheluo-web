@@ -6547,6 +6547,37 @@
         "how": "对话框",
         "safe": "先预览"
       }
+    },
+    {
+      "id": "dim-split-merge",
+      "name": "尺寸拆分合并",
+      "en": "dim-split-merge",
+      "category": "标注与标记",
+      "summary": "把连续尺寸在点选的界线处断成两条或全部拆成单段，把几条平行尺寸合并成一条，或给连续尺寸加一条总尺寸，不用删了重标。",
+      "description": "把连续尺寸在点选的界线处断成两条，或全部拆成单段；把几条平行的尺寸合并成一条连续尺寸；给连续尺寸加一条总尺寸。\n新尺寸沿用原来的类型、位置、前缀后缀和替换文字，做完会核对每一段的数值，对不上就不改。有锁定或等分约束的尺寸不动。Ctrl+Z 可撤销。",
+      "version": "0.1.0",
+      "revit": "2025-2026",
+      "size": "25 KB",
+      "status": "beta",
+      "sha256": "d4c619674b9fd2ccc352fd11754ee64bc2b6837b40b2db3509a599feb5595821",
+      "hostApi": 1,
+      "date": "2026-12-22",
+      "maturity": "beta",
+      "glyph": "拆",
+      "color": "#E879F9",
+      "tier": "official",
+      "author": "didi",
+      "license": "MIT",
+      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/dim-split-merge",
+      "download": "/api/dl/dim-split-merge",
+      "file": "/dl/dim-split-merge_0.1.0.thlp",
+      "pitch": {
+        "verb": "拆分合并",
+        "obj": "连续尺寸",
+        "result": "断开、并成一条、加总尺寸，不用重标",
+        "how": "点选",
+        "safe": "可撤销"
+      }
     }
   ],
   "lexicon": {
