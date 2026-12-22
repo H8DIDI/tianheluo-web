@@ -115,3 +115,11 @@
 /plugins/pile-cleanup /plugins/pile-cushion 301
 /plugins/well-list-check /plugins/well-audit 301
 /plugins/road-builder-pro /plugins/road-builder 301
+
+# 外部 Markdown/AI 引用把尾随标点连进 URL（2026-12-21 实测 22 次 404）→ 剥尾 301
+/plugins/:slug) /plugins/:slug 301
+/plugins/:slug). /plugins/:slug 301
+/plugins/:slug), /plugins/:slug 301
+/plugins/:slug)。 /plugins/:slug 301
+/plugins/:slug, /plugins/:slug 301
+/plugins/:slug。 /plugins/:slug 301
