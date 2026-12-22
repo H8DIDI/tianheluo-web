@@ -39,7 +39,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-      - run: pip install cryptography==43.* markdown
+      - run: pip install cryptography==43.* markdown pyflakes
       - name: 写入签名私钥
         env:
           KEY: ${{ secrets.THL_SIGN_KEY }}
