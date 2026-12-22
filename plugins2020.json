@@ -6321,6 +6321,37 @@
       "date": "2026-12-22",
       "download": "/api/dl/r2020-cmd-search",
       "file": "/dl/r2020/cmd-search_0.1.0.thlp"
+    },
+    {
+      "id": "mep-opening",
+      "name": "管线开洞与套管",
+      "en": "mep-opening",
+      "category": "管线调整",
+      "summary": "找出水管、风管、桥架、线管穿过墙、楼板、梁的位置，先列清单，勾选后批量开洞、放套管。",
+      "description": "找出水管、风管、桥架、线管穿过墙、楼板、梁的位置，先列清单，勾选后批量开洞、放套管。\n管线和墙板梁都可以来自链接模型：本模型的墙板梁直接开洞，链接里的只放套管（套管同时当提资用的洞口标记）。\n圆管按外径加间隙自动选套管规格，风管桥架四周留间隙；挨得近的洞可合并成一个矩形洞；管线挪动后再运行会更新套管位置。清单可导出，Ctrl+Z 可撤销。",
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "洞",
+      "color": "#F59E0B",
+      "tier": "official",
+      "author": "didi",
+      "license": "MIT",
+      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/mep-opening",
+      "version": "0.1.0",
+      "revit": "2018-2024",
+      "size": "37 KB",
+      "sha256": "3c525a50b1bcecbef91b9695111e67996752f69be15b4ddbb0934987470e4e20",
+      "date": "2026-12-22",
+      "download": "/api/dl/r2020-mep-opening",
+      "file": "/dl/r2020/mep-opening_0.1.0.thlp",
+      "pitch": {
+        "verb": "批量开洞",
+        "obj": "管线穿墙板梁处",
+        "result": "洞口和套管一次放好，附清单",
+        "how": "对话框",
+        "safe": "先预览"
+      }
     }
   ],
   "lexicon": {
