@@ -320,6 +320,26 @@
       "color": "#0891B2",
       "tier": "official",
       "author": "didi"
+    },
+    {
+      "id": "long-section",
+      "name": "管道纵断面",
+      "version": "0.1.0",
+      "summary": "照 Excel 里的井号、桩号、标高、管径画管道纵断面图和数据表，先预览再画，表改了可以替换（试用）。",
+      "description": "照 Excel 画管道纵断面图。每行一口井，填井号、桩号（或间距、坐标）、地面标高、管底标高、管径，就能画出地面线、井、管线、标尺和下面的数据表：标高、埋深、管径、坡度、距离、桩号、井号。画之前有预览，表里哪一行缺数、坡度和标高对不上、有倒坡、管顶高出地面，都会列出来。可以标交叉管，太长的可以分段往下排。Excel 改了再画一次就能替换图上原来那份。能存一份模板照着填，「井信息提取」导出的表补上缺的标高也能直接用。只照给的标高画，不算流量，不定管径。试用版，还没在真实 AutoCAD 里跑过。",
+      "category": "出图",
+      "acad": "2018+",
+      "hostApi": 1,
+      "status": "beta",
+      "download": "/dl/acad/long-section_0.1.0.thlp",
+      "file": "/dl/acad/long-section_0.1.0.thlp",
+      "sha256": "bb8acd63c9b9ee636345a43920e8a34b9288cc9e8232d32659ce88eccedfe92d",
+      "size": "100 KB",
+      "date": "2026-12-22",
+      "glyph": "纵",
+      "color": "#0D9488",
+      "tier": "official",
+      "author": "didi"
     }
   ]
 }
