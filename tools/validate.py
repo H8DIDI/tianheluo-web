@@ -17,7 +17,7 @@ import sys
 import tempfile
 import zipfile
 
-CATEGORIES = ["市政管线", "出图打印", "数据处理", "建模辅助", "视图管理", "导出", "其他"]
+CATEGORIES = ["井大样出图", "井与排管", "场地与道路", "机电管线", "结构与钢筋", "砌体与装修", "工程量统计", "图纸与导出", "视图与显示", "标注与标记", "参数与族", "模型检查与清理", "协同与对接", "工位小工具"]  # 与 tianheluo-core/tools/plugin_map.json 的 groups 一致
 LICENSES = {
     "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unlicense", "CC0-1.0", "0BSD",
     "GPL-2.0-only", "GPL-2.0-or-later", "GPL-3.0-only", "GPL-3.0-or-later",

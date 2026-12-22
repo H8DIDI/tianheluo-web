@@ -3,7 +3,7 @@
   "name": "批量写注释",
   "version": "0.1.0",
   "description": "给选中的构件批量写入「注释」参数（先预览确认，可一步撤销）。",
-  "category": "数据处理",
+  "category": "参数与族",
   "revit": "2026",
   "type": "python",
   "script": "script.py",

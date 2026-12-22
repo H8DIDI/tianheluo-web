@@ -15,7 +15,7 @@
     "name": { "type": "string", "minLength": 1, "maxLength": 20, "description": "显示名" },
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "语义化版本；更新时必须递增" },
     "description": { "type": "string", "minLength": 1, "maxLength": 400, "description": "第一行是一句话摘要" },
-    "category": { "enum": ["市政管线", "出图打印", "数据处理", "建模辅助", "视图管理", "导出", "其他"] },
+    "category": { "enum": ["井大样出图", "井与排管", "场地与道路", "机电管线", "结构与钢筋", "砌体与装修", "工程量统计", "图纸与导出", "视图与显示", "标注与标记", "参数与族", "模型检查与清理", "协同与对接", "工位小工具"] },
     "revit": { "const": "2026" },
     "type": { "const": "python", "description": "社区插件只接受 python" },
     "script": { "type": "string", "pattern": "^[^/\\\\]+\\.py$", "description": "入口脚本文件名，不含路径" },
@@ -29,6 +29,7 @@
     "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
     "homepage": { "type": "string", "pattern": "^https?://" },
     "hostApi": { "const": 1, "description": "宿主接口版本；目前只有 1，缺省即 1" },
+    "startup": { "type": "boolean", "default": false, "description": "支持随 Revit 启动（插件中心多一个开关，默认不勾）" },
     "network": { "type": "boolean", "default": false, "description": "需要联网才填 true，并在 README 说明" }
   }
 }
