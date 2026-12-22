@@ -119,6 +119,7 @@
 <li><a href="/plugins/pipe-identifier"><b>管道标识</b></a><span class="tag m-tested" title="在测试项目里自动跑通并核对了结果，还没在真实项目里用过，欢迎反馈。">已实测</span><div class="pitch"><b class="pv">生成</b><span class="po">管道三维标识</span><i aria-hidden="true">→</i><span class="pr">色环、介质文字和流向箭头贴在管壁上</span></div><span>在 Revit 管道表面<em class="hv">生成</em>贴合管壁的三维色环、底色贴标、介质文字和流向箭头；视图里先实时<em class="hv">预览</em>、可微调，确认后一次 <em class="hs">Ctrl+Z</em> 撤销。</span></li>
 <li><a href="/plugins/pipe-profile"><b>管网纵断面图</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">生成</b><span class="po">室外管网纵断面图</span><i aria-hidden="true">→</i><span class="pr">地面线、管道、井和桩号标高表格一键画好</span></div><span>选一路室外管线（雨水、污水、给水管，或结构框架做的排管）和沿线的井，一键<em class="hv">生成</em>纵断面图：地面线、管顶管底线、井，下面带桩号、地面标高、管底标高、埋深、管径、坡度、距离表格，数据同时<em class="hv">导出</em> Excel。</span></li>
 <li><a href="/plugins/survey-topo"><b>测量点生成地形</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">生成</b><span class="po">地形</span><i aria-hidden="true">→</i><span class="pr">测量员的 CASS / CSV 高程点直接变成 Revit 地形</span></div><span>把测量员给的高程点文件（南方 CASS 的 .dat，或 CSV / TXT）直接<em class="hv">生成</em> Revit <em class="ho">地形</em>：2024 及以后生成地形实体，更早版本生成地形表面；按项目共享坐标落位或平移到原点附近，可抽稀、剔除重复点和录错的高程。</span></li>
+<li><a href="/plugins/bank-cable"><b>电缆占孔与长度统计</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">统计</b><span class="po">排管占孔、桥架填充率</span><i aria-hidden="true">→</i><span class="pr">每段还剩几孔、每根电缆多长</span></div><span>读一张电缆清单（起点井、终点井、外径、根数），沿模型里的排管、线管和桥架找最短路径，算出每段排管占了几孔、还剩几孔，<em class="ho">桥架填充率</em>，以及每根电缆的长度。</span></li>
 </ul>
 <h3 class="gh"><span class="gdot" style="background:#14B8A6"></span>管线调整</h3><p class="gd">水管、风管、桥架、线管改线：翻弯、绕行、并线、打断、还原、对齐标高，以及碰撞、坡度、连续性检查。</p><ul class="gl">
 <li><a href="/plugins/mep-break"><b>管线打断</b></a><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><div class="pitch"><b class="pv">打断</b><span class="po">管线</span><i aria-hidden="true">→</i><span class="pr">两段自动接上接头件</span></div><span>和 Revit 的 SL（拆分图元）一样用：直接在水管、风管、桥架或线管上点要<em class="hv">断开</em>的位置，连续点、Esc 结束，平面、剖面、三维视图都能点（立管也行）。两段之间自动接接头件（风管类型没配活接头、桥架和线管没有接头件时直接对接），系统、保温层和风管内衬都保持。</span></li>
@@ -280,7 +281,7 @@
   <!--seo:maturity--><div class="mats">
 <div class="card"><h3><span class="tag m-proven">项目实战</span> 15 个</h3><p>已在市政项目的实际出图中使用（2026 年 10 月）。</p></div>
 <div class="card"><h3><span class="tag m-tested">已实测</span> 14 个</h3><p>在测试项目里自动跑通并核对了结果，还没在真实项目里用过，欢迎反馈。</p></div>
-<div class="card"><h3><span class="tag m-beta">试用</span> 145 个</h3><p>做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。</p></div>
+<div class="card"><h3><span class="tag m-beta">试用</span> 146 个</h3><p>做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。</p></div>
 </div><!--/seo:maturity-->
 
   <div class="note" style="margin-top:28px">
