@@ -115,7 +115,7 @@
   <url><loc>https://tianheluo.com/plugins/proj-vault</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/submit-log</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/clearance-check</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/family-lib</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/family-lib</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/param-bind</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/pipe-profile</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/survey-topo</loc><lastmod>2026-12-18</lastmod></url>
@@ -186,4 +186,10 @@
   <url><loc>https://tianheluo.com/plugins/dim-split-merge</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/bank-cable</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/auto-save</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/link-batch</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/model-export</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/param-swap</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/nested-params</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/rebar-bsw</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/pipe-spool</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
