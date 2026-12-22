@@ -140,6 +140,26 @@
       "color": "#F97316",
       "tier": "official",
       "author": "didi"
+    },
+    {
+      "id": "table-sync",
+      "name": "Excel 表格互通",
+      "version": "0.1.0",
+      "summary": "Excel 插进图里变成 CAD 表格，两边改了都能互相更新，先看差别再确认；线画的表也能导出 Excel（试用）。",
+      "description": "把 Excel 里的一块表插进图里，变成真正的 CAD 表格，并记住来自哪个文件、哪个工作表、哪个范围。以后 Excel 改了，一键更新图上的表；图上改了，也能写回 Excel。更新前先列出每个格子「原来 → 改成」，确认才动手；写回前自动备份原 Excel，公式和格式不动。图上现有的表格、用线和文字画的表也能导出成 Excel。不用装 Excel，支持 .xlsx、.xlsm、.csv。试用版，还没在真实 AutoCAD 里跑过。",
+      "category": "表格与数据",
+      "acad": "2018+",
+      "hostApi": 1,
+      "status": "beta",
+      "download": "/dl/acad/table-sync_0.1.0.thlp",
+      "file": "/dl/acad/table-sync_0.1.0.thlp",
+      "sha256": "2edcc4790bfabd39a7bb96f03cc7332f90e925b4248737c9f7cf82ccb1e084b6",
+      "size": "88 KB",
+      "date": "2026-12-22",
+      "glyph": "表",
+      "color": "#16A34A",
+      "tier": "official",
+      "author": "didi"
     }
   ]
 }
