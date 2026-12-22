@@ -127,7 +127,7 @@
   <url><loc>https://tianheluo.com/plugins/cost-estimate</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/level-change</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/where-visible</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/section-box-fit</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/section-box-fit</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/crop-copy</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/filter-audit</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/room-mass</loc><lastmod>2026-12-18</lastmod></url>
@@ -213,4 +213,18 @@
   <url><loc>https://tianheluo.com/plugins/layer-text</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/param-audit</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/cad-to-model</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/keynote-edit</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/dim-line</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/dim-tidy</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/spot-batch</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/anno-copy</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/style-merge</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/note-kit</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/text-io</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/quick-section</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/vis-across</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/why-hidden</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/view-marks</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/view-batch</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tianheluo.com/plugins/view-sync</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
