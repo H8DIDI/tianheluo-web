@@ -6452,6 +6452,37 @@
       "date": "2026-12-22",
       "download": "/api/dl/r2020-bank-cable",
       "file": "/dl/r2020/bank-cable_0.1.0.thlp"
+    },
+    {
+      "id": "auto-save",
+      "name": "自动保存",
+      "en": "auto-save",
+      "category": "模型检查与清理",
+      "summary": "一个小窗列出现在打开的文件，勾选后按设定间隔提醒保存，或自动保存。",
+      "description": "一个小窗列出现在打开的文件，勾选后按设定间隔提醒保存，或自动保存。\n自动保存前先把硬盘上的上一版复制到备份文件夹（默认留最近 5 份），备份没成功就不保存。等你停手几秒才存，不打断正在进行的操作；本地文件只存本地，不同步到中心。\n第一次用要自己选「只提醒」还是「自动保存」。每次打开 Revit 后点一下开启，关掉小窗就停。",
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "存",
+      "color": "#10B981",
+      "tier": "official",
+      "author": "didi",
+      "license": "MIT",
+      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/auto-save",
+      "version": "0.1.0",
+      "revit": "2018-2024",
+      "size": "21 KB",
+      "sha256": "06544facacbf84828e4a15b22cdb2f3c6501f35e2c17da99df2b8c9179099533",
+      "date": "2026-12-22",
+      "download": "/api/dl/r2020-auto-save",
+      "file": "/dl/r2020/auto-save_0.1.0.thlp",
+      "pitch": {
+        "verb": "定时保存",
+        "obj": "打开的文件",
+        "result": "到点提醒或自动存盘，上一版先备份",
+        "how": "对话框",
+        "safe": "先预览"
+      }
     }
   ],
   "lexicon": {
