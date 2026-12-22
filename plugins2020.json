@@ -6981,6 +6981,81 @@
       "date": "2026-12-22",
       "download": "/api/dl/r2020-car-ramp",
       "file": "/dl/r2020/car-ramp_0.1.0.thlp"
+    },
+    {
+      "id": "legend-labels",
+      "name": "图例构件批量标注",
+      "en": "legend-labels",
+      "category": "标注与标记",
+      "summary": "在当前图例视图里，给每个图例构件下方写上它的类型标记、类型名称或项目里的数量，门窗表、设备图例不用再一个个手打。",
+      "description": "在当前图例视图里，给每个图例构件下方写上它的类型标记、类型名称或项目里的数量，门窗表、设备图例不用再一个个手打。\n再运行一次会更新已写的文字（构件下方原有的那条文字直接改内容），数量随模型变化重新统计；一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "类型标记为空时自动用类型名称兜底",
+        "数量按项目里该类型的实例实时统计",
+        "再次运行原位更新，不会重复写一堆文字",
+        "文字水平居中放在构件正下方"
+      ],
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "例",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "pitch": {
+        "verb": "批量标注",
+        "obj": "图例里的构件",
+        "result": "每个构件下方写好编号和数量",
+        "how": "一键",
+        "safe": "可撤销"
+      },
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "6 KB",
+      "sha256": "0e078e426109d65837da456444595bb328c74a638176631ef51c1c055b450d39",
+      "date": "2026-12-22",
+      "download": "/api/dl/r2020-legend-labels",
+      "file": "/dl/r2020/legend-labels_0.1.0.thlp"
+    },
+    {
+      "id": "dim-freeze",
+      "name": "尺寸标注冻结",
+      "en": "dim-freeze",
+      "category": "标注与标记",
+      "summary": "把当前视图（或选中的）线性尺寸从墙、门窗、设备上「摘下来」，改为量到同位置的短详图线，数值和文字不变。",
+      "description": "把当前视图（或选中的）线性尺寸从墙、门窗、设备上「摘下来」，改为量到同位置的短详图线，数值和文字不变。\n之后替换族、删改墙体，这些尺寸不会被删掉也不会跟着变，适合定稿的大样、报审图。轴网、标高、参照平面上的端点可以保留。\n短线放在自己的线样式「冻结尺寸界线」里，可在可见性里统一隐藏；一个事务，Ctrl+Z 可撤销。",
+      "features": [
+        "数值、前缀、后缀、上下文字、替换值原样保留",
+        "可只处理选中的尺寸",
+        "轴网、标高、参照平面端点可保留",
+        "短线集中在一个线样式里，可在可见性里一键隐藏",
+        "单个尺寸失败不影响其他，列出原因"
+      ],
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "冻",
+      "color": "",
+      "tier": "official",
+      "author": "",
+      "license": "",
+      "homepage": "",
+      "pitch": {
+        "verb": "冻结",
+        "obj": "视图里的线性尺寸",
+        "result": "换族、删墙后尺寸照样在",
+        "how": "一键",
+        "safe": "可撤销"
+      },
+      "version": "0.1.0",
+      "revit": "2018-2026",
+      "size": "7 KB",
+      "sha256": "7eec3615efef8d018e2066f84b2b162d2f0efe2e73995236e59f631dea7b718d",
+      "date": "2026-12-22",
+      "download": "/api/dl/r2020-dim-freeze",
+      "file": "/dl/r2020/dim-freeze_0.1.0.thlp"
     }
   ],
   "lexicon": {
