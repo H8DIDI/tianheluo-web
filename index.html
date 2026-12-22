@@ -921,9 +921,9 @@
   </a>
   <a class="pc" href="/plugins/section-box-fit">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">框</span>
-      <h3>三维剖切框框住所选<small>section-box-fit</small></h3></div>
-    <div class="pitch"><b class="pv">框住</b><span class="po">所选构件</span><i aria-hidden="true">→</i><span class="pr">三维里只看这一块</span></div>
-    <p>选中构件后运行，在三维视图里把剖切框收到这些构件周围（可留边距），快速局部看节点、碰撞位置。</p>
+      <h3>局部三维剖切框<small>section-box-fit</small></h3></div>
+    <div class="pitch"><b class="pv">生成</b><span class="po">局部三维</span><i aria-hidden="true">→</i><span class="pr">框一下就只看这一块</span></div>
+    <p>快速看<em class="ho">局部三维</em>：框住选中的构件、平面里框一块、当前剖面范围、连续几个楼层，都能一键出三维。</p>
     <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
   </a>
   <a class="pc" href="/plugins/crop-copy">
@@ -1520,6 +1520,104 @@
     <div class="pitch"><b class="pv">生成</b><span class="po">轴网、柱、墙、梁、门窗</span><i aria-hidden="true">→</i><span class="pr">从 DWG 图层识别，核对清单后建成 Revit 构件</span></div>
     <p>从链接或<em class="hv">导入</em>的 DWG 按图层识别<em class="ho">轴网</em>、<em class="ho">柱</em>、<em class="ho">墙</em>、<em class="ho">梁</em>、<em class="ho">门窗</em>，核对清单后<em class="hv">生成</em> Revit 构件。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-pv" title="先预览：看过结果再决定写不写入">先预览</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">协同与对接</span></div>
+  </a>
+  <a class="pc" href="/plugins/keynote-edit">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">记</span>
+      <h3>注释记号表编辑<small>keynote-edit</small></h3></div>
+    <div class="pitch"><b class="pv">编辑</b><span class="po">注释记号文件</span><i aria-hidden="true">→</i><span class="pr">不用开记事本，改完自动载入</span></div>
+    <p>在 Revit 里直接改<em class="ho">注释记号文件</em>：搜索、增删、改<em class="hv">编号</em>和文字，保存后自动重新载入。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-rs" title="可恢复：一键恢复原来的显示">可恢复</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
+  <a class="pc" href="/plugins/dim-line">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">沿</span>
+      <h3>沿线标尺寸<small>dim-line</small></h3></div>
+    <div class="pitch"><b class="pv">标注</b><span class="po">一条线穿过的构件</span><i aria-hidden="true">→</i><span class="pr">两点画线就出连续尺寸</span></div>
+    <p>在平面里点两个点拉一条线，线穿过的墙、轴网、柱、门窗自动标成一条连续尺寸。</p>
+    <div class="meta"><span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
+  <a class="pc" href="/plugins/dim-tidy">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">理</span>
+      <h3>尺寸标注整理<small>dim-tidy</small></h3></div>
+    <div class="pitch"><b class="pv">整理</b><span class="po">标好的尺寸</span><i aria-hidden="true">→</i><span class="pr">线距一致，小数字不打架</span></div>
+    <p>把<em class="ho">标好的尺寸</em><em class="hv">整理</em>清爽：平行尺寸线等距排开，挤在一起的小数字错开避让。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
+  <a class="pc" href="/plugins/spot-batch">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">高</span>
+      <h3>高程点坐标点批量标注<small>spot-batch</small></h3></div>
+    <div class="pitch"><b class="pv">批量标</b><span class="po">高程点和坐标点</span><i aria-hidden="true">→</i><span class="pr">每个构件顶面自动放一个</span></div>
+    <p>在平面里给一批构件自动放高程点或坐标点：楼板、屋顶、坡道、柱、基础、设备都行。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
+  <a class="pc" href="/plugins/anno-copy">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">贴</span>
+      <h3>注释复制到其他视图<small>anno-copy</small></h3></div>
+    <div class="pitch"><b class="pv">复制</b><span class="po">视图里的注释</span><i aria-hidden="true">→</i><span class="pr">很多视图同一位置一次贴好</span></div>
+    <p>把当前视图里的文字、尺寸、标记、详图线、填充区域一次<em class="hv">复制</em>到很多个视图的同一位置。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
+  <a class="pc" href="/plugins/style-merge">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">统</span>
+      <h3>文字尺寸样式统一<small>style-merge</small></h3></div>
+    <div class="pitch"><b class="pv">合并</b><span class="po">文字和尺寸样式</span><i aria-hidden="true">→</i><span class="pr">几十种并成几种，字体统一</span></div>
+    <p>把乱七八糟的文字样式、尺寸样式<em class="hv">合并</em>成几种，并把全项目的字体一次换掉。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
+  <a class="pc" href="/plugins/note-kit">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">说</span>
+      <h3>常用说明与参数文字<small>note-kit</small></h3></div>
+    <div class="pitch"><b class="pv">放置</b><span class="po">常用说明和参数文字</span><i aria-hidden="true">→</i><span class="pr">说明点一下就有，参数文字能更新</span></div>
+    <p>把常用的设计说明存成说明库，点一下位置就放到图上；库文件可放共享盘大家一起用。</p>
+    <div class="meta"><span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
+  <a class="pc" href="/plugins/text-io">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">译</span>
+      <h3>图面文字导出翻译回写<small>text-io</small></h3></div>
+    <div class="pitch"><b class="pv">导出</b><span class="po">全部图面文字</span><i aria-hidden="true">→</i><span class="pr">在 Excel 里改好一次写回</span></div>
+    <p>把项目里的文字注释、图名、视图标题、房间名<em class="hv">导出</em>成 Excel，填好译文再一次写回来。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-pv" title="先预览：看过结果再决定写不写入">先预览</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
+  <a class="pc" href="/plugins/quick-section">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">剖</span>
+      <h3>快速剖面<small>quick-section</small></h3></div>
+    <div class="pitch"><b class="pv">生成</b><span class="po">剖面</span><i aria-hidden="true">→</i><span class="pr">选中构件或点两下就出剖面</span></div>
+    <p>点两下就出<em class="ho">剖面</em>：在平面里拉一条线，或者选中墙、梁、管线，自动建平行或垂直的剖面并打开。</p>
+    <div class="meta"><span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
+  </a>
+  <a class="pc" href="/plugins/vis-across">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">隐</span>
+      <h3>多视图批量显隐<small>vis-across</small></h3></div>
+    <div class="pitch"><b class="pv">开关</b><span class="po">构件和类别</span><i aria-hidden="true">→</i><span class="pr">很多视图一次隐藏或显示</span></div>
+    <p>把选中的构件在很多个视图里一起隐藏或显示，或者只留在当前视图、其他视图都隐藏。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
+  </a>
+  <a class="pc" href="/plugins/why-hidden">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">找</span>
+      <h3>构件为什么看不见<small>why-hidden</small></h3></div>
+    <div class="pitch"><b class="pv">诊断</b><span class="po">看不见的构件</span><i aria-hidden="true">→</i><span class="pr">列出全部原因，能修的直接修</span></div>
+    <p>构件明明在模型里，视图里却看不见？逐项查原因：类别关了、单独隐藏、过滤器、工作集、阶段、</p>
+    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
+  </a>
+  <a class="pc" href="/plugins/view-marks">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">符</span>
+      <h3>剖面立面符号整理<small>view-marks</small></h3></div>
+    <div class="pitch"><b class="pv">隐藏</b><span class="po">多余的剖面立面符号</span><i aria-hidden="true">→</i><span class="pr">图面只留该出现的符号</span></div>
+    <p>平面里剖面、立面、详图索引符号太多太乱？一次<em class="hv">隐藏</em>没上图纸的、属于别的图纸的，或比例不合适的。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
+  </a>
+  <a class="pc" href="/plugins/view-batch">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">批</span>
+      <h3>视图批量设置与复制<small>view-batch</small></h3></div>
+    <div class="pitch"><b class="pv">批量改</b><span class="po">视图设置</span><i aria-hidden="true">→</i><span class="pr">只改填了的项，其余不动</span></div>
+    <p>一次改很多个视图：比例、详细程度、规程、视图样板、范围框、裁剪、视图范围、远剪裁、底图、阶段。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
+  </a>
+  <a class="pc" href="/plugins/view-sync">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">步</span>
+      <h3>视图同步与跳转<small>view-sync</small></h3></div>
+    <div class="pitch"><b class="pv">同步</b><span class="po">打开的平面</span><i aria-hidden="true">→</i><span class="pr">一起平移缩放，上下层对照看</span></div>
+    <p>开一个小窗：打开的多个平面一起平移缩放，方便上下层、各专业对照看图。</p>
+    <div class="meta"><span class="tag how" title="点一下按钮就执行，不用先选">一键</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
   </a><!--/seo:featured--></div>
   <div class="cta" style="justify-content:flex-start"><a class="btn" href="/store">查看全部插件 →</a></div>
 </div></section>
