@@ -30,6 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_PLUGINS_TOKEN: ${{ secrets.PLUGINS_REPO_TOKEN != '' }}
+      HOLD_ACAD: "1"               # 1 = 暂不上架 AutoCAD 插件（2026-12-23 起，等真实图纸测出的崩溃修好）；改成 "0" 恢复
     steps:
       - uses: actions/checkout@v4
         with:
@@ -110,7 +111,9 @@ jobs:
           THL_SIGN_KEY: ${{ runner.temp }}/thl.pem
           THL_PUBLIC_LOG: "1"          # 出错时不打印私有仓库的代码细节
         run: |
-          if [ "$HAS_PLUGINS_TOKEN" != "true" ]; then
+          if [ "$HOLD_ACAD" = "1" ]; then
+            echo "::notice::AutoCAD 插件暂不上架（HOLD_ACAD=1）"
+          elif [ "$HAS_PLUGINS_TOKEN" != "true" ]; then
             echo "::notice::没有 PLUGINS_REPO_TOKEN 密钥，这次不上架 AutoCAD 插件"
           elif [ "${{ steps.acad.outcome }}" != "success" ]; then
             echo "::error::读不了 tianheluo-acad-plugins，检查令牌是否过期、有没有选上这个仓库"
