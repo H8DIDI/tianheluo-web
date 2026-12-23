@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_PLUGINS_TOKEN: ${{ secrets.PLUGINS_REPO_TOKEN != '' }}
-      HOLD_ACAD: "0"               # 1 = 暂不上架任何 AutoCAD 插件；0 = 只上架 tianheluo-acad-plugins 里 acad_tested 列出的
+      HOLD_ACAD: "1"               # 1 = 暂不上架任何 AutoCAD 插件（用户 2026-12-23：先只装本地）；改成 "0" 后只上架 tianheluo-acad-plugins 里 acad_tested 列出的
       HOLD_REVIT: "1"              # 1 = 暂不上架 Revit 插件（用户 2026-12-23 暂停）；改成 "0" 恢复
     steps:
       - uses: actions/checkout@v4
