@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "尺寸标注整理", "alternateName": "dim-tidy", "description": "把标好的尺寸整理清爽：平行尺寸线等距排开，挤在一起的小数字错开避让。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/dim-tidy", "applicationCategory": "DesignApplication", "applicationSubCategory": "标注与标记", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "尺寸标注整理", "item": "https://tianheluo.com/plugins/dim-tidy"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "尺寸标注整理", "alternateName": "dim-tidy", "description": "把标好的尺寸整理清爽：平行尺寸线等距排开，挤在一起的小数字错开避让。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/dim-tidy", "applicationCategory": "DesignApplication", "applicationSubCategory": "标注与标记", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.2.0", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "尺寸标注整理", "item": "https://tianheluo.com/plugins/dim-tidy"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,7 +49,7 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">小尺寸的数字挤成一团，要一个个往外拖。</p><p style="color:var(--mute);margin:0 0 10px">几道尺寸线间距不一样，图面很乱。</p><p style="color:var(--mute);margin:0 0 10px">有人把尺寸数字手工改过，和模型对不上。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>选中尺寸（不选就处理当前视图全部）。</li><li>运行插件，选要做的整理。</li><li>找假尺寸会列出整个项目的清单，双击可定位。</li><li>修改模型的操作是一个事务，Ctrl+Z 可撤销。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\dim-tidy.log 发回来。</li><li>尺寸线位置、尺寸文字位置、锁定状态；恢复真实值时清掉手工改的数字。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>放不下的数字自动错开两层</li><li>平行尺寸线等距，离构件最近的不动</li><li>全项目找改过数字的尺寸</li><li>批量锁定、解锁、文字复位</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>放不下的数字自动错开两层</li><li>平行尺寸线等距，离构件最近的不动</li><li>全项目找改过数字的尺寸</li><li>批量锁定、解锁、文字复位</li><li>尺寸线间距会记住上次填的</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,7 +58,7 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>版本</dt><dd>0.2.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
       <dt>大小</dt><dd>20 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
       <dt>下载</dt><dd><span data-dl="dim-tidy">暂无</span></dd>
       

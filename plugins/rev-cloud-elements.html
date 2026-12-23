@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "按构件画云线", "alternateName": "rev-cloud-elements", "description": "先选中改过的构件，一键在当前视图里沿它们的外框画修订云线并挂到指定的修订上，不用再手画云线；可以每个构件一朵，也可以合成一朵。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/rev-cloud-elements", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-21", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "按构件画云线", "item": "https://tianheluo.com/plugins/rev-cloud-elements"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "按构件画云线", "alternateName": "rev-cloud-elements", "description": "先选中改过的构件，一键在当前视图里沿它们的外框画修订云线并挂到指定的修订上，不用再手画云线；可以每个构件一朵，也可以合成一朵。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/rev-cloud-elements", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.2.0", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "按构件画云线", "item": "https://tianheluo.com/plugins/rev-cloud-elements"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,7 +49,7 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">改图后要在每个改动处手画云线，又慢又容易漏。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>在平面、立面、剖面或详图里先选中改过的构件。</li><li>运行插件，选修订、每个构件一朵还是合成一朵、外扩距离。</li><li>云线自动画好并挂到该修订上。</li><li>修改模型的操作是一个事务，Ctrl+Z 可撤销。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\rev-cloud-elements.log 发回来。</li><li>在当前视图新建修订云线。</li><li>功能思路参考 GitHub 公开项目 AJ-Tools 的功能名称（该项目保留所有权利，未看也未用其代码），代码全部由天河落独立编写。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>每个构件一朵或合成一朵</li><li>外扩距离可调</li><li>平面、立面、剖面通用</li><li>直接挂到指定修订</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>每个构件一朵或合成一朵</li><li>外扩距离可调</li><li>平面、立面、剖面通用</li><li>直接挂到指定修订</li><li>外扩距离、圈法和云线备注在一个窗口里设</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>5 KB</dd><dt>更新</dt><dd>2026-12-21</dd>
+      <dt>版本</dt><dd>0.2.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>19 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
       <dt>下载</dt><dd><span data-dl="rev-cloud-elements">暂无</span></dd>
       
       </dl>
