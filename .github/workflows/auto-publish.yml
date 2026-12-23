@@ -30,7 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_PLUGINS_TOKEN: ${{ secrets.PLUGINS_REPO_TOKEN != '' }}
-      HOLD_ACAD: "1"               # 1 = 暂不上架 AutoCAD 插件（2026-12-23 起，等真实图纸测出的崩溃修好）；改成 "0" 恢复
+      HOLD_ACAD: "0"               # 1 = 暂不上架任何 AutoCAD 插件；0 = 只上架 tianheluo-acad-plugins 里 acad_tested 列出的
+      HOLD_REVIT: "1"              # 1 = 暂不上架 Revit 插件（用户 2026-12-23 暂停）；改成 "0" 恢复
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,7 +44,7 @@ jobs:
           path: core
       - name: 取私有仓库的新插件
         id: closed
-        if: env.HAS_PLUGINS_TOKEN == 'true'
+        if: env.HAS_PLUGINS_TOKEN == 'true' && env.HOLD_REVIT != '1'
         continue-on-error: true
         uses: actions/checkout@v4
         with:
@@ -78,11 +79,13 @@ jobs:
           umask 077
           printf '%s\n' "$KEY" > "$RUNNER_TEMP/thl.pem"
       - name: 离线测试
+        if: env.HOLD_REVIT != '1'
         working-directory: core
         run: |
           python -W ignore tests/test_python_plugins.py
           python -W ignore tests/test_ref_ports.py
       - name: 把新插件拼进来
+        if: env.HOLD_REVIT != '1'
         run: |
           if [ "$HAS_PLUGINS_TOKEN" != "true" ]; then
             echo "::notice::没有 PLUGINS_REPO_TOKEN 密钥，这次只上架公开仓库的插件"
@@ -92,12 +95,14 @@ jobs:
             python closed/tools/join.py core || echo "::error::新插件没拼上，这次只上架公开仓库的插件"
           fi
       - name: 打包、签名、写商店清单
+        if: env.HOLD_REVIT != '1'
         id: pub
         env:
           THL_SITE_DIR: ${{ github.workspace }}/site
           THL_SIGN_KEY: ${{ runner.temp }}/thl.pem
         run: python -W ignore core/tools/ci_publish_python.py
       - name: C# 插件：编译、核对各年份接口、签名、写商店清单
+        if: env.HOLD_REVIT != '1'
         id: pubnet
         env:
           THL_SITE_DIR: ${{ github.workspace }}/site
