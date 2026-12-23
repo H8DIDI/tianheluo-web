@@ -252,15 +252,15 @@
       "features": [
         "两种用法：① 选中视图里已放的 CAD → 对位；② 选一个 DWG 文件 → 链接进当前平面视图（原点、毫米）并对位。先预览每个 CAD 的旋转、平移和匹配到的轴线数，确认后才动；匹配不够的不动并说明。整次可 Ctrl+Z。"
       ],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "9 KB",
+      "size": "22 KB",
       "status": "beta",
       "download": "/api/dl/r2020-cad-align",
-      "file": "/dl/r2020/cad-align_0.1.1.thlp",
-      "sha256": "87ce052fc63151dba9f8898d2ae6457e610779e19ed677991a323aee81ff59a9",
+      "file": "/dl/r2020/cad-align_0.2.0.thlp",
+      "sha256": "9daff38b4b51b215954ec78eeb7ff47afa0aeef44e4b5d17e601ac1c0a6fad2e",
       "hostApi": 1,
-      "date": "2026-12-18",
+      "date": "2026-12-23",
       "maturity": "beta",
       "glyph": "位",
       "color": "",
@@ -1643,11 +1643,11 @@
         "可包括链接模型里的楼板",
         "找不到面的构件原地不动并列出"
       ],
-      "version": "0.1.2",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "6 KB",
+      "size": "20 KB",
       "status": "beta",
-      "sha256": "97f015aaf2984c34a72f2b48fd5c9136614e982bebef5003497e83714708523c",
+      "sha256": "76d6d555a80a1b471b334cef5c4888343c14b6a29c52d11b28bea2f00f01db14",
       "hostApi": 1,
       "date": "2026-12-23",
       "maturity": "beta",
@@ -1658,7 +1658,7 @@
       "license": "",
       "homepage": "",
       "download": "/api/dl/r2020-snap-to-face",
-      "file": "/dl/r2020/snap-to-face_0.1.2.thlp",
+      "file": "/dl/r2020/snap-to-face_0.2.0.thlp",
       "pitch": {
         "verb": "贴到",
         "obj": "族构件",
@@ -2197,15 +2197,16 @@
         "6 种位置：中心、定位点、四角",
         "异形房间中心在外时退回定位点",
         "可同时把房间定位点移到中心",
-        "只处理当前视图或所选标记"
+        "只处理当前视图或所选标记",
+        "离边界多远、再挪多少、去不去引线都可以设"
       ],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
+      "size": "19 KB",
       "status": "beta",
-      "sha256": "17c56a3f2990997ef0a55d416034633d8e7c490671b803966f52400a4fbdddae",
+      "sha256": "1e1e59b07f388881168e44a0e05c911024c97e26788ef12fedb6eed94ecdbb7e",
       "hostApi": 1,
-      "date": "2026-12-18",
+      "date": "2026-12-23",
       "maturity": "beta",
       "glyph": "房",
       "color": "",
@@ -2214,7 +2215,7 @@
       "license": "",
       "homepage": "",
       "download": "/api/dl/r2020-room-tag-place",
-      "file": "/dl/r2020/room-tag-place_0.1.1.thlp",
+      "file": "/dl/r2020/room-tag-place_0.2.0.thlp",
       "pitch": {
         "verb": "整理",
         "obj": "房间标记",
@@ -2234,15 +2235,16 @@
         "多张平面一次处理",
         "自动剔除最远 2% 的离群构件",
         "可只按部分类别计算",
-        "先关裁剪再计算，框外构件也算在内"
+        "先关裁剪再计算，框外构件也算在内",
+        "四边边距分别填，可以忽略离得很远的零散构件"
       ],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "6 KB",
+      "size": "19 KB",
       "status": "beta",
-      "sha256": "cca40302a2e75dba743f4fec7480f5d2330280b30deda4f9706c92c14f8e17ea",
+      "sha256": "1102cd091c492453aa4962f7a870d405ecd4205228111365f8ac6879f56ab4d8",
       "hostApi": 1,
-      "date": "2026-12-18",
+      "date": "2026-12-23",
       "maturity": "beta",
       "glyph": "裁",
       "color": "",
@@ -2251,7 +2253,7 @@
       "license": "",
       "homepage": "",
       "download": "/api/dl/r2020-crop-fit",
-      "file": "/dl/r2020/crop-fit_0.1.1.thlp",
+      "file": "/dl/r2020/crop-fit_0.2.0.thlp",
       "pitch": {
         "verb": "调整",
         "obj": "平面裁剪框",
@@ -4002,7 +4004,8 @@
         "南方 CASS 的 .dat、CSV、TXT 高程点",
         "ESRI 格网高程 .asc",
         "剔除重复点、录错的高程，可抽稀",
-        "按共享坐标落位或移到原点附近"
+        "按共享坐标落位或移到原点附近",
+        "抽稀、落位、高程整体加减在一个窗口里设"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -4020,13 +4023,13 @@
         "how": "对话框",
         "safe": "先预览"
       },
-      "version": "0.2.0",
+      "version": "0.3.0",
       "revit": "2018-2026",
-      "size": "9 KB",
-      "sha256": "1e24351831bc889d9e05bdd68a1c8aa32901edb91bb8f85ec31e1a56d3ce0899",
-      "date": "2026-12-22",
+      "size": "23 KB",
+      "sha256": "8424ca71171654a1f2ccdb158e914c1a691b116bb34ed28b85cc5de7e2d0c1c5",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-survey-topo",
-      "file": "/dl/r2020/survey-topo_0.2.0.thlp"
+      "file": "/dl/r2020/survey-topo_0.3.0.thlp"
     },
     {
       "id": "text-replace",
@@ -4187,7 +4190,8 @@
         "按系统批量检查横管坡度",
         "可设下限和上限",
         "明细 CSV 导出",
-        "两点量高差、距离和坡度"
+        "两点量高差、距离和坡度",
+        "最小、最大坡度分开填，可以跳过很短的管段"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -4205,13 +4209,13 @@
         "how": "对话框",
         "safe": "只读"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "6 KB",
-      "sha256": "84cea3c4fc7fbe90cbb3376c13811527c9d7766766ec5c55e616435786f33b89",
-      "date": "2026-12-18",
+      "size": "19 KB",
+      "sha256": "a413a893a7fc41c1e2b77b9a296f1a280c8c91fc85c07717e0d4808f0c6105f5",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-pipe-slope",
-      "file": "/dl/r2020/pipe-slope_0.1.0.thlp"
+      "file": "/dl/r2020/pipe-slope_0.2.0.thlp"
     },
     {
       "id": "cost-estimate",
@@ -5188,7 +5192,8 @@
         "相交自动修剪/延伸加弯头",
         "端头对着主管中间自动打断加三通",
         "高度不同自动加立管翻弯连接",
-        "多根自动配对，失败的那对自动还原"
+        "多根自动配对，失败的那对自动还原",
+        "配对距离、轴线允许错开多少、端头范围都可以调"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -5206,13 +5211,13 @@
         "how": "先选中",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "9 KB",
-      "sha256": "cdacb4c6c78f29a1a37938a35ae40d40cf2353bfa815d77804033d292ea84291",
-      "date": "2026-12-19",
+      "size": "23 KB",
+      "sha256": "f391592ff57dc44da5b9057deba125c9c387678b5e4043d4ae118c146bc48498",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-pipe-connect",
-      "file": "/dl/r2020/pipe-connect_0.1.0.thlp"
+      "file": "/dl/r2020/pipe-connect_0.2.0.thlp"
     },
     {
       "id": "fitting-prefs",
@@ -5830,7 +5835,8 @@
         "各楼层围合区域自动放房间",
         "按位置从上到下、从左到右编号",
         "太小的管井、烟道可以不放",
-        "按清单建未放置的房间"
+        "按清单建未放置的房间",
+        "自动放房间时可以指定阶段和房间名称"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -5848,13 +5854,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.2.0",
+      "version": "0.3.0",
       "revit": "2018-2026",
-      "size": "7 KB",
-      "sha256": "203fd033c67e99307e4f2d837d9ae0dbc27792be31c99e31891d1dfaedca832f",
-      "date": "2026-12-22",
+      "size": "21 KB",
+      "sha256": "cfa191ab68e923e2728e3c052e33b8a14dfeb4a9c886d7cae986af922fa39280",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-room-batch",
-      "file": "/dl/r2020/room-batch_0.2.0.thlp"
+      "file": "/dl/r2020/room-batch_0.3.0.thlp"
     },
     {
       "id": "elev-marker-clean",
@@ -5978,7 +5984,8 @@
         "每个构件一朵或合成一朵",
         "外扩距离可调",
         "平面、立面、剖面通用",
-        "直接挂到指定修订"
+        "直接挂到指定修订",
+        "外扩距离、圈法和云线备注在一个窗口里设"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -5996,13 +6003,13 @@
         "how": "先选中",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "b71165e1673597692f08fa417657772083b62db0b4485d8cf3a0d65fed598f1c",
-      "date": "2026-12-21",
+      "size": "19 KB",
+      "sha256": "d4f93d423e6868d76f0676d5bd90cf4735cdb74ef310c9b76f39360c7d92e3f0",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-rev-cloud-elements",
-      "file": "/dl/r2020/rev-cloud-elements_0.1.0.thlp"
+      "file": "/dl/r2020/rev-cloud-elements_0.2.0.thlp"
     },
     {
       "id": "graphics-match",
@@ -6090,7 +6097,8 @@
         "一间房一个符号四个立面",
         "裁剪框按房间大小收好",
         "按朝向自动命名，重名自动加序号",
-        "可套视图样板"
+        "可套视图样板",
+        "立面类型、比例、样板、裁剪外扩和视图命名在一个窗口里设，会记住上次的"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -6108,13 +6116,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "6 KB",
-      "sha256": "9a3923d537e94ad0296ba540128c9bf5151ac81cb15c8f8e0138c3ae99b609b0",
-      "date": "2026-12-21",
+      "size": "19 KB",
+      "sha256": "bfda3743895ac74321a36ad90ba815584830f98bc73bda45179f75a1cfc1ac27",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-int-elevs",
-      "file": "/dl/r2020/int-elevs_0.1.0.thlp"
+      "file": "/dl/r2020/int-elevs_0.2.0.thlp"
     },
     {
       "id": "line-style-purge",
@@ -6275,7 +6283,8 @@
         "范围按房间外框自动外扩",
         "自动命名，重名加序号",
         "可设比例和视图样板",
-        "批量一次建"
+        "批量一次建",
+        "外扩、比例、视图样板、视图命名在一个窗口里设，会记住上次的"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -6293,13 +6302,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "95be02dc2914393d4434a61ccb67df6a4cf52cbf7a325b786293227cadf15641",
-      "date": "2026-12-22",
+      "size": "19 KB",
+      "sha256": "baf7a6bd14dde4400815e4af5286d8f25847b9102ebae6d1dc4c64a41283040b",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-room-callouts",
-      "file": "/dl/r2020/room-callouts_0.1.0.thlp"
+      "file": "/dl/r2020/room-callouts_0.2.0.thlp"
     },
     {
       "id": "cmd-search",
@@ -7612,7 +7621,8 @@
         "放不下的数字自动错开两层",
         "平行尺寸线等距，离构件最近的不动",
         "全项目找改过数字的尺寸",
-        "批量锁定、解锁、文字复位"
+        "批量锁定、解锁、文字复位",
+        "尺寸线间距会记住上次填的"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -7630,13 +7640,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2026",
       "size": "20 KB",
-      "sha256": "fbfa157dac6ad2ee95b9148647fcee5ebc4dc202dd70d98a759af787f6662c9c",
+      "sha256": "d2c221228f8f3bf34d1b7eb27be6d702efee919bd7a54dac7198585ba8a6978d",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-dim-tidy",
-      "file": "/dl/r2020/dim-tidy_0.1.1.thlp"
+      "file": "/dl/r2020/dim-tidy_0.2.0.thlp"
     },
     {
       "id": "spot-batch",
