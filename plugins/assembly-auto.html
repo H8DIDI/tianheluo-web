@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "部件自动生成标注", "alternateName": "assembly-auto", "description": "选中构件，按相连管线、按参数值或整体自动合成部件，并一次生成部件三维图、正/顶/侧立面详图、零件明细表和部件图纸，详图里自动放标记…Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/assembly-auto", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-19", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "部件自动生成标注", "item": "https://tianheluo.com/plugins/assembly-auto"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "部件自动生成标注", "alternateName": "assembly-auto", "description": "选中构件，按相连管线、按参数值或整体自动合成部件，并一次生成部件三维图、正/顶/侧立面详图、零件明细表和部件图纸，详图里自动放标记…Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/assembly-auto", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.2.0", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "部件自动生成标注", "item": "https://tianheluo.com/plugins/assembly-auto"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,7 +49,7 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">预制管段、支吊架出加工图要一个个创建部件、建视图、放图纸、手动标注，几十个部件要做一整天。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>选中要做部件的构件（或已有部件）。</li><li>运行插件，选分组方式和前缀，勾选要生成的视图、标记、尺寸和图纸。</li><li>检查生成的部件图纸，个别尺寸位置手动挪一下。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\assembly-auto.log 发回来。</li><li>标记要项目里已载入对应类别的标记族，没载入的会在结果里列出。</li><li>尺寸按构件平面面自动找，圆管只能标端面，个别复杂族可能标不上。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>按相连管线自动分段成部件</li><li>按标记等参数值分组，自动命名</li><li>一次出三维图、三向详图、零件表、图纸</li><li>详图自动标记 + 总尺寸 + 逐段尺寸</li><li>已有部件也能补出图</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>按相连管线自动分段成部件</li><li>按标记等参数值分组，自动命名</li><li>一次出三维图、三向详图、零件表、图纸</li><li>详图自动标记 + 总尺寸 + 逐段尺寸</li><li>已有部件也能补出图</li><li>分组参数、比例、最少构件数、生成哪些内容都在一个窗口里设</li><li>参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>10 KB</dd><dt>更新</dt><dd>2026-12-19</dd>
+      <dt>版本</dt><dd>0.2.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>24 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
       <dt>下载</dt><dd><span data-dl="assembly-auto">暂无</span></dd>
       
       </dl>

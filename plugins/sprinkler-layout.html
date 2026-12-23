@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "喷淋布点与连管", "alternateName": "sprinkler-layout", "description": "选房间，按你填的最大间距和离墙距离自动排喷头，L 形等不规则房间会分块排；再按排好的行自动生成支管、主管、立管短管和弯头三通。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/sprinkler-layout", "applicationCategory": "DesignApplication", "applicationSubCategory": "机电管线", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "喷淋布点与连管", "item": "https://tianheluo.com/plugins/sprinkler-layout"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "喷淋布点与连管", "alternateName": "sprinkler-layout", "description": "选房间，按你填的最大间距和离墙距离自动排喷头，L 形等不规则房间会分块排；再按排好的行自动生成支管、主管、立管短管和弯头三通。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/sprinkler-layout", "applicationCategory": "DesignApplication", "applicationSubCategory": "机电管线", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.2.0", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "喷淋布点与连管", "item": "https://tianheluo.com/plugins/sprinkler-layout"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,7 +49,7 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">喷头一个个放、一根根连，几百个喷头要点大半天。</p><p style="color:var(--mute);margin:0 0 10px">房间改了大小或间距要求变了，又要重新排一遍。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>选中要布置的房间（不选就从列表里勾，链接模型里的房间也行）；已有喷头的先选中喷头，只连管。</li><li>填最大间距、离墙距离、喷头和支管高度，选喷头类型、管道类型和系统。</li><li>看平面预览：橙点是喷头，蓝线支管，红线主管，有问题的房间会提醒。</li><li>点「生成」，喷头、支管、主管、短管和弯头三通一次生成，再把主管端头接到立管。</li><li>修改模型的操作是一个事务，Ctrl+Z 可撤销。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\sprinkler-layout.log 发回来。</li><li>新建喷头、管道和管件，不改已有构件；全部在一个事务里，Ctrl+Z 一次撤销。</li><li>只做几何布置：不做水力计算，也不代表符合某条消防规范。间距默认值和「带几个喷头用多大管」只是常见取值，请由设计确认后再填。</li><li>喷头族要是「基于标高」放置的；基于面、基于天花板的族暂不支持。</li><li>没有避让梁、风管和灯具。管件用管道类型「布管系统配置」里设的族，没设会接不上并列出来。</li><li>给已有喷头连管时，一次选同一个方向、同一片的喷头；喷头要排成直线才能连成一根支管。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>按房间形状排，L 形、U 形自动分块，避开柱子和井道</li><li>间距、离墙不超过你填的数，偏远和太近的地方会提醒</li><li>自动生成支管、主管、短管、弯头、三通、四通、变径</li><li>也能给选中的已有喷头只连管</li><li>链接建筑模型里的房间直接用</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>按房间形状排，L 形、U 形自动分块，避开柱子和井道</li><li>间距、离墙不超过你填的数，偏远和太近的地方会提醒</li><li>自动生成支管、主管、短管、弯头、三通、四通、变径</li><li>也能给选中的已有喷头只连管</li><li>链接建筑模型里的房间直接用</li><li>没有合适的族不用先退出：在窗口里点「载入族…」选自己的 .rfa，载入后直接能用</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>22 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
+      <dt>版本</dt><dd>0.2.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>23 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
       <dt>下载</dt><dd><span data-dl="sprinkler-layout">暂无</span></dd>
       
       </dl>
