@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revit 扩展存储清理、插件残留数据查看插件| 天河落 THL</title>
+<meta name="description" content="查出各家插件在模型里存的隐藏数据，存在哪些构件上，不要的清掉。Revit 2025-2026 免费开源插件，天河落一键安装。">
+<link rel="canonical" href="https://tianheluo.com/plugins/schema-scan">
+<meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
+<meta property="og:title" content="Revit 扩展存储清理、插件残留数据查看插件| 天河落 THL"><meta property="og:description" content="查出各家插件在模型里存的隐藏数据，存在哪些构件上，不要的清掉。Revit 2025-2026 免费开源插件，天河落一键安装。">
+<meta property="og:url" content="https://tianheluo.com/plugins/schema-scan"><meta property="og:image" content="https://tianheluo.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06080E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=7bb7edbc">
+<link rel="stylesheet" href="/fx.css?v=70c57853">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "插件残留数据检查", "alternateName": "schema-scan", "description": "查出各家插件在模型里存的隐藏数据，存在哪些构件上，不要的清掉。Revit 2025-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/schema-scan", "applicationCategory": "DesignApplication", "applicationSubCategory": "模型检查与清理", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2025-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "license": "https://opensource.org/license/mit", "codeRepository": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/schema-scan", "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "插件残留数据检查", "item": "https://tianheluo.com/plugins/schema-scan"}]}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+<div class="wrap">
+  <a class="brand" href="/"><img class="logo" src="/img/logo-nav.svg" width="28" height="28" alt="">天河落</a>
+  <nav>
+    <a href="/store" class="on">插件商店</a>
+    <a href="/developers" class="">开发者</a>
+    <a href="/contact" class="">交流群</a>
+    <a href="/more" class="">更多</a>
+    <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与插件源码（GitHub）"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="hud-open" type="button" data-hud aria-label="搜索插件与页面（Ctrl+K）" title="搜索插件与页面（Ctrl K）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11.2 11.2 14.5 14.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+  <a class="btn sm pri" href="/api/dl/host-setup" download data-host-dl title="下载 THL-Setup.exe（约 11 MB）：先关闭 Revit，再双击安装">下载宿主</a>
+</div></header>
+<main class="wrap" id="detail" style="padding-bottom:40px">
+  <div class="crumb"><a href="/store">插件商店</a> / 插件残留数据检查</div>
+  <div class="dh"><span class="pic" style="width:72px;height:72px;font-size:36px;background:linear-gradient(135deg,#A78BFA,#A78BFA99);border-color:#A78BFA88;color:#fff;font-weight:800">残</span>
+    <div><h1>插件残留数据检查</h1><div class="meta" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-pv" title="先预览：看过结果再决定写不写入">先预览</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">模型检查与清理</span></div></div></div>
+  <div class="pitch big"><b class="pv">清理</b><span class="po">插件隐藏数据</span><i aria-hidden="true">→</i><span class="pr">看清是谁存的，不要的删掉</span></div>
+  <p class="lead" style="margin:10px 0 0;text-align:left;max-width:680px">查出各家插件在模型里存的隐藏数据，存在哪些构件上，不要的清掉。</p>
+  <div class="dcols">
+    <div class="stack">
+
+      <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">模型传了几家公司，里面留了一堆看不见的插件数据。</p></div>
+      <div class="panel"><h4>怎么用</h4><ol><li>点插件看清单。</li><li>确认不要的，用第三项清掉。</li></ol></div>
+      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗截图发回来。</li><li>删掉后原来的插件可能认不出自己做的东西。</li></ul></div>
+      <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
+        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        有新版本时，插件中心会提示「更新」，一键即可。</p></div>
+      <div class="panel"><h4>同类插件</h4><ul><li><a href="/plugins/model-cleanup" style="color:var(--blue)">模型清理瘦身</a><span style="color:var(--dim)"> — 删除重复图元、清除未使用的族和类型，并批量处理常见警告（取消不相交的连接…</span></li><li><a href="/plugins/model-lint" style="color:var(--blue)">模型规则质检</a><span style="color:var(--dim)"> — 一键跑一遍常见模型质检规则：未放置/未闭合房间、没上图的视图、镜像门窗…</span></li><li><a href="/plugins/dup-types" style="color:var(--blue)">重复类型查找合并</a><span style="color:var(--dim)"> — 找出参数完全相同、只是名字不同的重复类型，按类别列出…</span></li><li><a href="/plugins/model-diff" style="color:var(--blue)">模型变化对比</a><span style="color:var(--dim)"> — 收到合作方的新版模型，不知道改了哪里？</span></li><li><a href="/plugins/dup-instances" style="color:var(--blue)">重叠重复构件清理</a><span style="color:var(--dim)"> — 找出同一位置重复放置的构件（同类型、同位置、同方向，误差 1 mm 内）…</span></li></ul>
+        <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
+    </div>
+    <div class="panel"><dl class="kv">
+      <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
+      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2025-2026</dd>
+      <dt>大小</dt><dd>92 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
+      <dt>下载</dt><dd><span data-dl="schema-scan">暂无</span></dd>
+      <dt>原作者</dt><dd>didi</dd>
+      <dt>开源许可</dt><dd>MIT</dd></dl>
+      
+      <a class="btn pri" href="/api/dl/schema-scan" download>下载插件</a>
+      <a class="btn" style="margin-top:10px" href="https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/schema-scan" target="_blank" rel="noopener"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> 查看源码</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">源码公开（GitHub），可阅读、学习、改进。</p>
+    </div>
+  </div>
+</main>
+<footer id="foot">
+<div class="wrap">
+  <div><b>天河落 Tianheluo</b>面向 Revit 的插件宿主与应用商店。<br>支持 Revit 2018 ~ 2026。</div>
+  <div><b>产品</b><a href="/store">插件商店</a><a href="/start">快速上手</a><a href="/install">安装指南</a><a href="/more">更多 · AutoCAD 插件</a><a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主源码</a><a href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a></div>
+  <div><b>联系与投稿</b><a href="mailto:jiajiabimer@gmail.com">jiajiabimer@gmail.com</a><a href="/contact">加微信 · 交流群</a><a href="/developers">开发者 · 提交插件</a><a href="/ai">AI 开发规范</a><a href="/privacy">隐私说明</a><a href="/privacy#code-signing">Code signing policy</a></div>
+  <div class="wx"><b>Revit 插件交流群</b><a href="/contact"><img src="/wechat-didi-sm.png" alt="微信二维码 didi" width="104" height="104" loading="lazy"></a><span>加微信 didi，拉你进群：提建议、反馈体验、投稿插件</span></div>
+  <div class="copy">© 2026 天河落 · Revit 是 Autodesk, Inc. 的商标，本站与 Autodesk 无关联。为改进网站，会记录访问 IP 与大致城市（保留 180 天，不出售、不分享），详见<a href="/privacy">隐私说明</a>。</div>
+</div></footer>
+<script src="/search.js?v=959c170e"></script>
+<script src="/app.js?v=0c987f1e"></script>
+<script src="/fx.js?v=98c1005e"></script>
+</body>
+</html>
