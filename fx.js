@@ -89,7 +89,7 @@
   // 4. 滚动渐显 (.reveal)
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: 0.12 });
+  }), { threshold: 0, rootMargin: "0px 0px -8% 0px" });   // 用 0 而不是比例：很高的区块（比如长列表）永远露不到一成，会一直透明
   const watch = () => document.querySelectorAll(".reveal:not(.in)").forEach((el) => io.observe(el));
   watch();
   new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });

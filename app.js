@@ -145,12 +145,18 @@ function rankRow(r, i) {
       </a>`;
 }
 
-// 首页：精选
+// 首页：精选（与 tools/build_seo.py 的 FEATURED_N 保持一致）
+const FEATURED_N = 12;
 async function renderFeatured() {
   const box = document.getElementById("featured");
   if (!box) return;
   const [{ plugins }, st] = await Promise.all([loadData(), loadStats()]);
-  box.innerHTML = plugins.filter((p) => p.status !== "planned").map((p) => card(p, st)).join("");
+  // 只放 FEATURED_N 个（按累计下载排序，没有数据时按清单顺序），其余在商店里看；全部塞进来会让首页变成几万像素高的长列表
+  const live = plugins.filter((p) => p.status !== "planned");
+  const rows = live.map((p, i) => ({ p, i, n: total(st, p.id) })).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, FEATURED_N);
+  box.innerHTML = rows.map((r) => card(r.p, st)).join("");
+  const more = document.querySelector("[data-store-all]");
+  if (more) more.textContent = `查看全部 ${live.length} 个插件 →`;
 }
 
 // ---- Revit 年份：插件清单里 revit 字段的写法同 plugin.json（"2026"、"2020,2026"、"2018-2026"、"2024+"） ----

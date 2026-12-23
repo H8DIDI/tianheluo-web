@@ -292,9 +292,12 @@ def maturity_html(catalog):
     return "\n".join(out)
 
 
+FEATURED_N = 12   # 首页“从这些开始”只放这么多个（与 app.js 的 FEATURED_N 一致），其余在商店里看
+
+
 def inject_lists(text, plugins, catalog=None):
     live = [p for p in plugins if p["status"] != "planned"]
-    lists = {"featured": live, "plist": sorted(plugins, key=lambda p: p.get("date") or "", reverse=True)}
+    lists = {"featured": live[:FEATURED_N], "plist": sorted(plugins, key=lambda p: p.get("date") or "", reverse=True)}
     blocks = {"route": route_html, "groups": groups_html, "maturity": maturity_html} if catalog else {}
     text = re.sub(r"<!--seo:(route|groups|maturity)-->.*?<!--/seo:\1-->",
                   lambda m: f"<!--seo:{m.group(1)}-->" + (blocks[m.group(1)](catalog) if m.group(1) in blocks else "") + f"<!--/seo:{m.group(1)}-->",
@@ -309,22 +312,72 @@ def inject_lists(text, plugins, catalog=None):
     return re.sub(r"<!--seo:(\w+)-->.*?<!--/seo:\1-->", sub, text, flags=re.S)
 
 
+# ---------- Revit 年份：两份清单合并（与 app.js 的 parseYears()/yearsText()/renderStore() 同一套规则） ----------
+YEARS = list(range(2018, 2027))
+OLD = {}   # id → plugins2020.json 里的条目（Revit 2018~2024 宿主读的那份）
+
+
+def parse_years(spec):
+    out = set()
+    for part in str(spec or "2026").split(","):
+        m = re.fullmatch(r"(\d{4})(?:(\+)|-(\d{4}))?", part.strip())
+        if not m:
+            continue
+        a = int(m.group(1))
+        b = 2026 if m.group(2) else int(m.group(3) or m.group(1))
+        out |= {y for y in range(a, b + 1) if y in YEARS}
+    return out
+
+
+def years_text(ys):
+    s, parts, i = sorted(ys), [], 0
+    while i < len(s):
+        j = i
+        while j + 1 < len(s) and s[j + 1] == s[j] + 1:
+            j += 1
+        parts.append(f"{s[i]}-{s[j]}" if j - i >= 2 else "、".join(map(str, s[i:j + 1])))
+        i = j + 1
+    return "、".join(parts)
+
+
+def revit_info(p):
+    """商店卡片上的年份 = plugins.json 里 2025 以后的年份 + plugins2020.json 里 2024 以前的年份。
+    返回 (适配年份文字, 2018~2024 单独的下载包或 None)。"""
+    covered = {y for y in parse_years(p["revit"])}
+    old_p = OLD.get(p["id"])
+    old = {y for y in parse_years(old_p["revit"]) if y <= 2024} if old_p and old_p.get("status") != "planned" else set()
+    ys = {y for y in covered if y >= 2025} | {y for y in covered if y <= 2024} | old
+    extra = None
+    if old - covered and old_p.get("download") and old_p["download"] != p.get("download"):
+        extra = (old_p, years_text(old - covered))
+    return (years_text(ys) or p["revit"]), extra
+
+
+def human_size(s):
+    """“21357 KB” → “20.9 MB”；小于 1 MB 的原样显示。"""
+    m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*KB\s*", str(s or ""))
+    if not m or float(m.group(1)) < 1024:
+        return s
+    return f"{float(m.group(1)) / 1024:.1f} MB"
+
+
 # ---------- 插件详情页 ----------
 def plugin_page(p, plugins):
     pid = p["id"]
+    revit, extra = revit_info(p)
     url = f"{BASE}/plugins/{pid}"
     lead = brief(first_line(p), 110)
     c = CONTENT.get(pid, {})
-    title = c.get("seoTitle") or f'{p["name"]} — Revit {p["revit"]} 插件免费下载 | 天河落 THL'
+    title = c.get("seoTitle") or f'{p["name"]} — Revit {revit} 插件免费下载 | 天河落 THL'
     head = brief(first_line(p), 70)
-    desc = f'{head}{"" if head[-1] in "。！？…）)" else "。"}Revit {p["revit"]} 免费开源插件，天河落一键安装。'
+    desc = f'{head}{"" if head[-1] in "。！？…）)" else "。"}Revit {revit} 免费开源插件，天河落一键安装。'
     ready = p["status"] != "planned" and p.get("download")
     feats = [f for f in p.get("features", []) if f and f != "详见使用指南"]
 
     app = {
         "@type": "SoftwareApplication", "name": p["name"], "alternateName": p["en"], "description": desc, "url": url,
         "applicationCategory": "DesignApplication", "applicationSubCategory": p["category"], "operatingSystem": "Windows",
-        "softwareRequirements": f'Autodesk Revit {p["revit"]}；天河落宿主',
+        "softwareRequirements": f'Autodesk Revit {revit}；天河落宿主',
         "softwareVersion": p["version"], "dateModified": p.get("date") or TODAY, "inLanguage": "zh-CN",
         "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
         "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": BASE + "/"},
@@ -347,8 +400,15 @@ def plugin_page(p, plugins):
     related_html = "".join(f'<li><a href="/plugins/{q["id"]}" style="color:var(--blue)">{esc(q["name"])}</a>'
                            f'<span style="color:var(--dim)"> — {esc(brief(first_line(q), 40))}</span></li>' for q in related)
 
-    btn = (f'<a class="btn pri" href="{esc(p["download"])}" download>下载插件</a>' if ready
-           else f'<a class="btn" aria-disabled="true">{"开发中" if p["status"] == "planned" else "即将上架"}</a>')
+    if ready and extra:
+        old_p, old_years = extra
+        new_years = years_text(parse_years(p["revit"]))
+        btn = (f'<a class="btn pri" href="{esc(p["download"])}" download>下载插件（Revit {new_years}）</a>'
+               f'<a class="btn" style="margin-top:10px" href="{esc(old_p["download"])}" download>下载插件（Revit {old_years}）</a>'
+               f'<p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">两个年份段是分开编译的包，按你的 Revit 版本选一个；在插件中心里安装会自动选对。</p>')
+    else:
+        btn = (f'<a class="btn pri" href="{esc(p["download"])}" download>下载插件</a>' if ready
+               else f'<a class="btn" aria-disabled="true">{"开发中" if p["status"] == "planned" else "即将上架"}</a>')
     src = (f'<a class="btn" style="margin-top:10px" href="{esc(p["source"])}" target="_blank" rel="noopener">{GH} 查看源码</a>'
            '<p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">源码公开（GitHub），可阅读、学习、改进。</p>') if p.get("source") else ""
     home = (f'<p style="font-size:13px;color:var(--dim);margin:-6px 0 14px">基于开源项目，<a href="{esc(p["homepage"])}" target="_blank" rel="noopener" style="color:var(--blue)">查看原项目</a>。</p>'
@@ -412,8 +472,8 @@ def plugin_page(p, plugins):
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="{esc(MATURITY_NOTE[p.get("maturity") or "beta"])}">{MATURITY[p.get("maturity") or "beta"]}</dd>
-      <dt>版本</dt><dd>{esc(p["version"])}</dd><dt>适配</dt><dd>Revit {esc(p["revit"])}</dd>
-      <dt>大小</dt><dd>{esc(p["size"])}</dd><dt>更新</dt><dd>{esc(p.get("date") or "")}</dd>
+      <dt>版本</dt><dd>{esc(p["version"])}</dd><dt>适配</dt><dd>Revit {esc(revit)}</dd>
+      <dt>大小</dt><dd>{esc(human_size(p["size"]))}</dd><dt>更新</dt><dd>{esc(p.get("date") or "")}</dd>
       <dt>下载</dt><dd><span data-dl="{pid}">暂无</span></dd>
       {f'<dt>原作者</dt><dd>{esc(p["author"])}</dd>' if p.get("author") else ""}
       {f'<dt>开源许可</dt><dd>{esc(p["license"])}</dd>' if p.get("license") else ""}</dl>
@@ -537,6 +597,10 @@ def main():
                 out = out.replace("\n", "\r\n")
             path.write_bytes(out.encode("utf-8"))
             changed.append(f"{fname}（名字/一句话/摘要）")
+
+    p2020 = SITE / "plugins2020.json"
+    if p2020.exists():
+        OLD.update({q["id"]: q for q in json.loads(p2020.read_text(encoding="utf-8")).get("plugins", [])})
 
     # 1) 插件详情页（并清掉已下架插件遗留的页面）
     pdir = SITE / "plugins"
