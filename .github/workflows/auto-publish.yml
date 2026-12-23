@@ -4,11 +4,12 @@ name: auto-publish
 # 从 tianheluo-core 的 main 取 tools/auto_publish.json 里列出的插件，打包、用天河落私钥签名、写进两份商店清单、
 # 重新生成页面并推回本仓库（Cloudflare Pages 随之部署）。线上已经是这个版本的插件会跳过，所以重复运行没有副作用。
 #   - Python 插件（"plugins"）：一个包同时上 plugins.json 和 plugins2020.json，适用 Revit 2018~2026。
-#   - AutoCAD 插件（"acad"）：NuGet 上的 AutoCAD.NET 编 net48（2018~2024）和 net8（2025+），写进 pluginsacad.json（tools/ci_publish_acad.py）。
+#   - AutoCAD 插件：源码都在私有仓库 tianheluo-acad-plugins，用它自己的 tools/ci_publish_acad.py 编译上架，写进 pluginsacad.json。
 #   - C# 插件（"dotnet"）：用 NuGet 上的 RevitAPI 编两份——net472 给 2018~2024、net8 给 2025/2026，
 #     上架前逐条核对 DLL 引用的 Revit 接口在各年份都在（tools/ci_publish_dotnet.py）。
-# 插件有两个来源：公开仓库 tianheluo-core（老插件、共用代码和上架脚本），私有仓库 tianheluo-plugins（2026-12-23 起的新插件，不公开源码）。
-# 读私有仓库要仓库密钥 PLUGINS_REPO_TOKEN（只读 tianheluo-plugins 的细粒度令牌）。没配、过期或拼不上时只跳过新插件，老插件照常上架。
+# Revit 插件有两个来源：公开仓库 tianheluo-core（老插件、共用代码和上架脚本），私有仓库 tianheluo-plugins（2026-12-23 起的新插件，不公开源码）。
+# 读私有仓库要仓库密钥 PLUGINS_REPO_TOKEN（细粒度令牌，只读 tianheluo-plugins 和 tianheluo-acad-plugins）。
+# 没配、过期或拼不上时，只跳过 Revit 新插件和 AutoCAD 插件，Revit 老插件照常上架。
 # 本仓库的运行日志是公开的：不要在这里打印私有仓库的代码。
 # 需要仓库密钥 THL_SIGN_KEY：内容是本机 %USERPROFILE%\.tianheluo\plugin-signing-key.pem 的全文。
 # 私钥和宿主内置公钥对不上时脚本会直接停止，不会上架装不上的包。
@@ -48,6 +49,17 @@ jobs:
           repository: H8DIDI/tianheluo-plugins
           ref: main
           path: closed
+          token: ${{ secrets.PLUGINS_REPO_TOKEN }}
+          persist-credentials: false
+      - name: 取私有仓库的 AutoCAD 插件
+        id: acad
+        if: env.HAS_PLUGINS_TOKEN == 'true'
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: H8DIDI/tianheluo-acad-plugins
+          ref: main
+          path: acad
           token: ${{ secrets.PLUGINS_REPO_TOKEN }}
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -92,11 +104,19 @@ jobs:
         run: python -W ignore core/tools/ci_publish_dotnet.py
       - name: AutoCAD 插件：编译（2018~2024 / 2025+ 两套）、签名、写 AutoCAD 商店清单
         id: pubacad
+        continue-on-error: true      # AutoCAD 这边出错，不拦住 Revit 插件上架
         env:
           THL_SITE_DIR: ${{ github.workspace }}/site
           THL_SIGN_KEY: ${{ runner.temp }}/thl.pem
+          THL_PUBLIC_LOG: "1"          # 出错时不打印私有仓库的代码细节
         run: |
-          if [ -f core/tools/ci_publish_acad.py ]; then python -W ignore core/tools/ci_publish_acad.py; fi
+          if [ "$HAS_PLUGINS_TOKEN" != "true" ]; then
+            echo "::notice::没有 PLUGINS_REPO_TOKEN 密钥，这次不上架 AutoCAD 插件"
+          elif [ "${{ steps.acad.outcome }}" != "success" ]; then
+            echo "::error::读不了 tianheluo-acad-plugins，检查令牌是否过期、有没有选上这个仓库"
+          else
+            python -W ignore acad/tools/ci_publish_acad.py
+          fi
       - name: 提交并推送
         if: steps.pub.outputs.published != '' || steps.pubnet.outputs.published != '' || steps.pubacad.outputs.published != ''
         working-directory: site
