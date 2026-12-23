@@ -38,14 +38,19 @@ fails, warns = [], []
 def req(url, method="GET", timeout=40):
     """返回 (状态码, 响应头, 正文字节)；不自动跟随跳转，出错的状态码也照常返回。"""
     r = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
-    for attempt in range(3):
+    for attempt in range(8):
         try:
             with OPENER.open(r, timeout=timeout) as resp:
                 return resp.status, resp.headers, (resp.read() if method != "HEAD" else b"")
         except urllib.error.HTTPError as e:
+            # 插件多了以后连续请求会碰到网站的限流（429），等一会儿再试，不算网站故障
+            if e.code == 429 and attempt < 7:
+                wait = e.headers.get("Retry-After", "")
+                time.sleep(min(int(wait), 60) if wait.isdigit() else 10)
+                continue
             return e.code, e.headers, (e.read() if method != "HEAD" else b"")
         except Exception as e:  # 网络抖动：重试两次
-            if attempt == 2:
+            if attempt >= 2:
                 return 0, {}, str(e).encode()
             time.sleep(3)
 
@@ -133,20 +138,30 @@ def check_files(base, quick):
         st, _, _ = req(base + p["download"], "HEAD")
         if st != 200:
             bad(f'{p["id"]} 下载入口 {p["download"]} HEAD 状态 {st}')
-    st, _, b = req(base + "/host.json")
-    if st != 200:
-        return bad(f"host.json 状态 {st}")
-    host = json.loads(b)
-    for name, a in host["assets"].items():
-        if quick:
-            st, _, _ = req(base + a["file"], "HEAD")
-            (ok if st == 200 else bad)(f"宿主 {name} {host['version']}：HEAD {st}")
-        else:
-            st, _, data = req(base + a["file"], timeout=120)
-            good = st == 200 and sha256(data) == a["sha256"] and len(data) == a["size"]
-            (ok if good else bad)(f"宿主 {name} {host['version']}：" + ("SHA256 与大小一致" if good else f"状态 {st}，校验不一致"))
-    st, _, _ = req(base + host["installer"]["file"], "HEAD")
-    (ok if st == 200 else bad)(f"宿主安装包 HEAD {st}")
+    for manifest in ("host.json", "host2020.json"):
+        st, _, b = req(f"{base}/{manifest}")
+        if st != 200:
+            bad(f"{manifest} 状态 {st}")
+            continue
+        host = json.loads(b)
+        for name, a in host["assets"].items():
+            if quick:
+                st, _, _ = req(base + a["file"], "HEAD")
+                (ok if st == 200 else bad)(f"宿主 {name} {host['version']}：HEAD {st}")
+            else:
+                st, _, data = req(base + a["file"], timeout=120)
+                good = st == 200 and sha256(data) == a["sha256"] and len(data) == a["size"]
+                (ok if good else bad)(f"宿主 {name} {host['version']}：" + ("SHA256 与大小一致" if good else f"状态 {st}，校验不一致"))
+            st, _, _ = req(base + a["url"], "HEAD")
+            (ok if st in (200, 301, 302, 307, 308) else bad)(f"宿主 {name} 下载入口 {a['url']} HEAD {st}")
+    for f in (host["installer"]["file"], host["setup"]["file"]):
+        st, _, _ = req(base + f, "HEAD")
+        (ok if st == 200 else bad)(f"安装包 {f} HEAD {st}")
+    # 安装指南里给用户退回上一版用的安装程序
+    st, _, b = req(base + "/install")
+    for f in sorted(set(re.findall(r'href="(/dl/THL-Setup_[\d.]+\.exe)"', b.decode("utf-8", "replace")))):
+        st, _, _ = req(base + f, "HEAD")
+        (ok if st == 200 else bad)(f"安装指南里的 {f} HEAD {st}")
     st, _, b = req(base + "/api/stats")
     try:
         good = st == 200 and "plugins" in json.loads(b)
