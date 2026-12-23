@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revit CAD 图纸翻模插件（DWG 识别轴网、柱、墙、梁、门窗，核对后生成）| 天河落 THL</title>
+<meta name="description" content="从链接或导入的 DWG 按图层识别轴网、柱、墙、梁、门窗，核对清单后生成 Revit 构件。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<link rel="canonical" href="https://tianheluo.com/plugins/cad-to-model">
+<meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
+<meta property="og:title" content="Revit CAD 图纸翻模插件（DWG 识别轴网、柱、墙、梁、门窗，核对后生成）| 天河落 THL"><meta property="og:description" content="从链接或导入的 DWG 按图层识别轴网、柱、墙、梁、门窗，核对清单后生成 Revit 构件。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta property="og:url" content="https://tianheluo.com/plugins/cad-to-model"><meta property="og:image" content="https://tianheluo.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06080E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=7bb7edbc">
+<link rel="stylesheet" href="/fx.css?v=70c57853">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "CAD 图纸翻模", "alternateName": "cad-to-model", "description": "从链接或导入的 DWG 按图层识别轴网、柱、墙、梁、门窗，核对清单后生成 Revit 构件。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/cad-to-model", "applicationCategory": "DesignApplication", "applicationSubCategory": "协同与对接", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "CAD 图纸翻模", "item": "https://tianheluo.com/plugins/cad-to-model"}]}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+<div class="wrap">
+  <a class="brand" href="/"><img class="logo" src="/img/logo-nav.svg" width="28" height="28" alt="">天河落</a>
+  <nav>
+    <a href="/store" class="on">插件商店</a>
+    <a href="/developers" class="">开发者</a>
+    <a href="/contact" class="">交流群</a>
+    <a href="/more" class="">更多</a>
+    <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与插件源码（GitHub）"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="hud-open" type="button" data-hud aria-label="搜索插件与页面（Ctrl+K）" title="搜索插件与页面（Ctrl K）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11.2 11.2 14.5 14.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+  <a class="btn sm pri" href="/api/dl/host-setup" download data-host-dl title="下载 THL-Setup.exe（约 11 MB）：先关闭 Revit，再双击安装">下载宿主</a>
+</div></header>
+<main class="wrap" id="detail" style="padding-bottom:40px">
+  <div class="crumb"><a href="/store">插件商店</a> / CAD 图纸翻模</div>
+  <div class="dh"><span class="pic" style="width:72px;height:72px;font-size:36px;background:linear-gradient(135deg,#84CC16,#84CC1699);border-color:#84CC1688;color:#fff;font-weight:800">翻</span>
+    <div><h1>CAD 图纸翻模</h1><div class="meta" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-pv" title="先预览：看过结果再决定写不写入">先预览</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">协同与对接</span></div></div></div>
+  <div class="pitch big"><b class="pv">生成</b><span class="po">轴网、柱、墙、梁、门窗</span><i aria-hidden="true">→</i><span class="pr">从 DWG 图层识别，核对清单后建成 Revit 构件</span></div>
+  <p class="lead" style="margin:10px 0 0;text-align:left;max-width:680px">从链接或<em class="hv">导入</em>的 DWG 按图层识别<em class="ho">轴网</em>、<em class="ho">柱</em>、<em class="ho">墙</em>、<em class="ho">梁</em>、<em class="ho">门窗</em>，核对清单后<em class="hv">生成</em> Revit 构件。</p>
+  <div class="dcols">
+    <div class="stack">
+
+      <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">照着 CAD 底图描轴网、柱、墙、梁、门窗，一层就要画大半天，尺寸不同的柱和梁还要一个个新建类型。</p></div>
+      <div class="panel"><h4>怎么用</h4><ol><li>链接或导入 DWG，打开放着图纸的楼层平面或结构平面运行；一个 DWG 里有几张平面时，框选其中一张。</li><li>核对每个图层当什么用（按图层名先猜好），选墙柱顶到哪个标高、用哪些族。想读轴号、梁截面和门窗编号，再选一份同图另存的 DXF。</li><li>点「识别并核对」：左边是识别清单，右边是图纸对照，点一行就放大到那个位置。橙色是拿不准的，默认不勾。</li><li>按墙厚指定墙类型（默认找同厚度的，没有就新建），点「生成勾选的」。</li></ol></div>
+      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\cad-to-model.log 发回来。</li><li>新建轴网、结构柱、墙、梁、门窗，以及缺少的尺寸类型和墙类型；构件的「注释」写「THL翻模」。整次是一个事务，Ctrl+Z 一次撤销。已有构件不改，同一位置已有的会跳过。</li><li>能自动生成的只有：直线轴网、矩形柱、圆柱、双线直墙、双线直梁、平开门（单扇、双扇）和墙洞里画了两条以上平行线的窗。异形柱、弧形墙、弧形梁、弧形轴线、幕墙、推拉门、楼板、楼梯不会生成。</li><li>Revit 读不到 CAD 里的文字。不选 DXF 时轴号按顺序编；梁高没有依据，要填「默认梁高」才生成梁；门窗高和窗台高用填的默认值。</li><li>识别靠图层和线条，图纸越规矩越准。只用程序自己画的图纸线条测过识别，没有用真实项目图纸测过，生成后请对照底图检查。</li><li>天正图纸请先导出为天正 T3 或普通 DWG，自定义对象在 Revit 里可能读不到线条。</li><li>柱、梁、门窗要先在项目里载入能改尺寸的族。</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>直线轴网、矩形柱和圆柱、双线直墙、双线直梁、平开门和平面窗</li><li>拿不准的单独标出，不自动生成</li><li>清单和图纸对照着核对，点一行就定位</li><li>可选同图 DXF，读轴号、梁截面和门窗编号</li><li>一次撤销，重跑跳过已生成的位置</li></ul></div>
+      <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
+        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        有新版本时，插件中心会提示「更新」，一键即可。</p></div>
+      <div class="panel"><h4>同类插件</h4><ul><li><a href="/plugins/cad-align" style="color:var(--blue)">CAD 链接自动对位</a><span style="color:var(--dim)"> — 把链接或导入的 DWG 按轴网自动算出旋转和平移…</span></li><li><a href="/plugins/bi-feed" style="color:var(--blue)">Power BI 数据源</a><span style="color:var(--dim)"> — 把 Revit 模型的构件、类别汇总、楼层、图纸、房间…</span></li><li><a href="/plugins/clash-back" style="color:var(--blue)">Navisworks 碰撞回传</a><span style="color:var(--dim)"> — 读 Navisworks Clash Detective 导出的 XML 报告…</span></li><li><a href="/plugins/lan-view" style="color:var(--blue)">局域网扫码看模型</a><span style="color:var(--dim)"> — 在 Revit 里开一个只在局域网里能访问的小网站：同一 WiFi 的手机…</span></li><li><a href="/plugins/proj-vault" style="color:var(--blue)">项目文件柜</a><span style="color:var(--dim)"> — 把模型和项目文件夹绑定：按模板建标准目录，体检 Revit 链接、CAD、图片…</span></li></ul>
+        <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
+    </div>
+    <div class="panel"><dl class="kv">
+      <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
+      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>40 KB</dd><dt>更新</dt><dd>2026-12-22</dd>
+      <dt>下载</dt><dd><span data-dl="cad-to-model">暂无</span></dd>
+      
+      </dl>
+      
+      <a class="btn pri" href="/api/dl/cad-to-model" download>下载插件</a>
+      
+    </div>
+  </div>
+</main>
+<footer id="foot">
+<div class="wrap">
+  <div><b>天河落 Tianheluo</b>面向 Revit 的插件宿主与应用商店。<br>支持 Revit 2018 ~ 2026。</div>
+  <div><b>产品</b><a href="/store">插件商店</a><a href="/start">快速上手</a><a href="/install">安装指南</a><a href="/more">更多 · AutoCAD 插件</a><a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主源码</a><a href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a></div>
+  <div><b>联系与投稿</b><a href="mailto:jiajiabimer@gmail.com">jiajiabimer@gmail.com</a><a href="/contact">加微信 · 交流群</a><a href="/developers">开发者 · 提交插件</a><a href="/ai">AI 开发规范</a><a href="/privacy">隐私说明</a><a href="/privacy#code-signing">Code signing policy</a></div>
+  <div class="wx"><b>Revit 插件交流群</b><a href="/contact"><img src="/wechat-didi-sm.png" alt="微信二维码 didi" width="104" height="104" loading="lazy"></a><span>加微信 didi，拉你进群：提建议、反馈体验、投稿插件</span></div>
+  <div class="copy">© 2026 天河落 · Revit 是 Autodesk, Inc. 的商标，本站与 Autodesk 无关联。为改进网站，会记录访问 IP 与大致城市（保留 180 天，不出售、不分享），详见<a href="/privacy">隐私说明</a>。</div>
+</div></footer>
+<script src="/search.js?v=959c170e"></script>
+<script src="/app.js?v=0c987f1e"></script>
+<script src="/fx.js?v=98c1005e"></script>
+</body>
+</html>

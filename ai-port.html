@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 端口教程：让 Claude、WorkBuddy 等 AI 操作 Revit — 天河落 THL</title>
+<meta name="description" content="天河落 AI 端口步骤：安装 Python、启动端口、把 MCP 配置粘到 Claude 桌面版或 WorkBuddy，用聊天查构件、改参数、出图；含权限选择、撤销方法和连不上时的排查。">
+<meta name="keywords" content="Revit MCP,Revit AI,AI操作Revit,Claude Revit,WorkBuddy Revit,天河落">
+<link rel="canonical" href="https://tianheluo.com/ai-port">
+<meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
+<meta property="og:title" content="AI 端口教程：让 Claude、WorkBuddy 等 AI 操作 Revit — 天河落 THL"><meta property="og:description" content="天河落 AI 端口步骤：安装 Python、启动端口、把 MCP 配置粘到 Claude 桌面版或 WorkBuddy，用聊天查构件、改参数、出图；含权限选择、撤销方法和连不上时的排查。">
+<meta property="og:url" content="https://tianheluo.com/ai-port"><meta property="og:image" content="https://tianheluo.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06080E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=7bb7edbc">
+<link rel="stylesheet" href="/fx.css?v=70c57853">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "AI 端口教程", "item": "https://tianheluo.com/ai-port"}]}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+<div class="wrap">
+  <a class="brand" href="/"><img class="logo" src="/img/logo-nav.svg" width="28" height="28" alt="">天河落</a>
+  <nav>
+    <a href="/store" class="">插件商店</a>
+    <a href="/developers" class="">开发者</a>
+    <a href="/contact" class="">交流群</a>
+    <a href="/more" class="">更多</a>
+    <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与插件源码（GitHub）"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="hud-open" type="button" data-hud aria-label="搜索插件与页面（Ctrl+K）" title="搜索插件与页面（Ctrl K）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11.2 11.2 14.5 14.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+  <a class="btn sm pri" href="/api/dl/host-setup" download data-host-dl title="下载 THL-Setup.exe（约 11 MB）：先关闭 Revit，再双击安装">下载宿主</a>
+</div></header>
+<main class="wrap" style="padding-top:56px;padding-bottom:40px">
+  <div class="eyebrow">AI 端口教程</div>
+  <h1 class="pt">用聊天的方式操作 Revit</h1>
+  <p class="sub">天河落宿主 1.1.0 起自带「AI 端口」：打开后，你自己的 AI 软件（Claude、WorkBuddy、Cursor 等支持 MCP 的都行）就能查构件、改参数、建墙板管线、出视图图纸。第一次配置要做四步，之后每次只要点一下「启动」。</p>
+
+  <div class="note" style="margin-top:22px">
+    <b>开始前先知道：</b>① 天河落不收费，AI 软件要用你自己的账号，费用按它的规定；
+    ② AI 查到的构件信息会发给你用的那家 AI，<b>保密项目不要用</b>；
+    ③ 第一次请在<b>模型副本</b>上试。
+  </div>
+
+  <h2 style="margin:48px 0 0;font-size:24px">第一次配置</h2>
+  <div class="steps">
+    <div class="step"><div><h3>装 Python（只装一次）</h3><p>到 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="color:var(--blue)">python.org</a> 下载 3.10 或更新的版本。安装时<b>勾上「Add python.exe to PATH」</b>，不勾后面会提示找不到 python。</p></div></div>
+    <div class="step"><div><h3>在 Revit 里打开 AI 端口</h3><p>打开一个模型，点「天河落」选项卡里的<b>「AI 端口」</b>，再点<b>「启动 AI 端口」</b>。没有这个按钮，说明宿主版本旧，先在插件中心更新。</p><p>旁边的「权限级别」默认是全权限。<b>第一次建议改成「只读模式」</b>，确认能连上、答得对，再换成「读写模式」。</p></div></div>
+    <div class="step"><div><h3>装 AI 端口要用的 Python 组件（只装一次）</h3><p>点<b>「一键复制给 AI」</b>，把内容粘到记事本里，找到 <code style="white-space:normal;word-break:break-word">python -m pip install -r "…requirements.txt"</code> 这一句。按 <kbd>Win</kbd>+<kbd>R</kbd> 输入 <code>cmd</code> 回车，把这一句粘进去运行，等它装完。</p></div></div>
+    <div class="step"><div><h3>把天河落加到 AI 软件里</h3><p>回到 AI 端口窗口，点<b>「仅复制 JSON」</b>，按下面你用的软件粘贴进去。</p></div></div>
+  </div>
+
+  <h3 style="margin:36px 0 0;font-size:20px">不同软件粘到哪里</h3>
+  <div class="steps" style="counter-reset:none">
+    <div class="card"><h3>Claude 桌面版</h3><p>打开设置（Settings）→「Developer」→「Edit Config」，会打开 <code style="white-space:normal;word-break:break-all">%APPDATA%\Claude\claude_desktop_config.json</code>。把复制的内容粘进去保存，然后<b>完全退出</b> Claude 再打开。</p></div>
+    <div class="card"><h3>WorkBuddy</h3><p>在「设置」里找到「MCP」，点「配置 MCP」，把内容粘进打开的 <code>mcp.json</code> 保存。列表里显示绿色就是连上了。</p></div>
+    <div class="card"><h3>Cursor 和其他软件</h3><p>在它的设置里找「MCP」或「MCP Servers」，新增一个本地服务，粘贴同样的内容。只能在网页里聊天、不支持 MCP 的 AI 用不了。</p></div>
+  </div>
+  <div class="note">文件里原来就有别的 <code>mcpServers</code> 内容时，不要整个覆盖：只把 <code>"thl-revit-omni": { … }</code> 这一段加进原来的大括号里，前后用英文逗号隔开。</div>
+
+  <h2 style="margin:48px 0 0;font-size:24px">试一下连上没有</h2>
+  <p class="sub" style="margin-top:6px">在 AI 软件里新开一个对话，发这句话：</p>
+  <pre style="white-space:pre-wrap"><code style="white-space:pre-wrap">用天河落 AI 端口看一下我当前打开的 Revit 模型，告诉我项目名称、有几个标高、各类构件各有多少。</code></pre>
+  <p class="sub">能答出你的模型信息，就是通了。这时 AI 端口的窗口会自动关闭，这是正常的，端口还在运行。</p>
+
+  <h2 style="margin:48px 0 0;font-size:24px">可以这样说</h2>
+  <div class="steps" style="counter-reset:none">
+    <div class="card"><h3>查（只读模式就行）</h3><p>「列出 2 层所有宽度小于 900 的门，带上 ID。」<br>「模型里有哪些警告？按数量排一下。」<br>「我选中的这根管接到了哪些设备？」</p></div>
+    <div class="card"><h3>改（要读写模式）</h3><p>「把我选中的墙的注释改成“待核对”。改之前先列出来给我看，我同意了再改。」<br>「在 1 层建一道 6 米长的墙，用 200 厚的那种类型，先告诉我起点终点。」</p></div>
+    <div class="card"><h3>出图（要读写模式）</h3><p>「给每个标高建一张楼层平面，名字按“建筑_标高名”。」<br>「把门明细表读出来，看看有没有漏填防火等级的。」</p></div>
+  </div>
+  <div class="note"><b>说得越具体，越不容易改错。</b>写清楚楼层、类型、尺寸（毫米），并且加一句「先列清单，我同意了再改」。</div>
+
+  <h2 style="margin:48px 0 0;font-size:24px">三种权限怎么选</h2>
+  <div class="steps" style="counter-reset:none">
+    <div class="card"><h3>只读模式</h3><p>只能查询和导出视图图片，不能改模型。查资料、核对时用它最稳妥。</p></div>
+    <div class="card"><h3>读写模式</h3><p>可以建构件、改参数、出图、保存和导出文件。平时让 AI 干活用这个。</p></div>
+    <div class="card"><h3>全权限模式</h3><p>另外还能运行天河落插件和 AI 自己写的 Python 脚本。脚本能做的事没有限制，<b>看不懂就不要开</b>。</p></div>
+  </div>
+  <p class="sub">选过的权限会记住，下次打开还是它。</p>
+
+  <h2 style="margin:48px 0 0;font-size:24px">改错了怎么办</h2>
+  <p class="sub" style="margin-top:6px">在 Revit 里按 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 撤销。AI 一次可能做了好几步，要多按几次。<b>已经保存的文件和已经导出的文件撤销不了</b>，所以让它改之前，自己先存一份。用完在 AI 端口窗口里点「停止 AI 端口」。</p>
+
+  <h2 style="margin-top:56px;font-size:26px">连不上时看这里</h2>
+  <div class="steps" style="counter-reset:none">
+    <div class="card"><h3>提示找不到 python？</h3><p>安装时没勾「Add python.exe to PATH」。重新运行 Python 安装程序，勾上再装一次，然后重启 AI 软件。</p></div>
+    <div class="card"><h3>AI 软件里显示服务启动失败？</h3><p>多半是第三步的组件没装好，再运行一次那句 <code>pip install</code>，看最后有没有报错。也检查一下粘贴的内容有没有少括号或逗号。</p></div>
+    <div class="card"><h3>AI 说连不上 Revit？</h3><p>确认 Revit 开着、模型打开着、AI 端口显示「运行中」。每次重新打开 Revit，都要再点一次「启动 AI 端口」。</p></div>
+    <div class="card"><h3>AI 说执行超时？</h3><p>Revit 里可能有没关的弹窗，或者正在编辑草图。关掉弹窗、退出当前命令，让 AI 先查一下上一步做没做成，再决定要不要重试。</p></div>
+    <div class="card"><h3>AI 说当前是只读模式？</h3><p>打开 AI 端口窗口，把权限换成「读写模式」。</p></div>
+    <div class="card"><h3>别人能连到我的 Revit 吗？</h3><p>端口只在本机开放，每次启动都会换一个新的随机口令，局域网里的其他电脑连不上。</p></div>
+  </div>
+  <p class="sub" style="margin-top:28px">还是不行，把 AI 软件里的报错截图发到 <a href="/contact" style="color:var(--blue)">交流群</a>。</p>
+</main>
+<footer id="foot">
+<div class="wrap">
+  <div><b>天河落 Tianheluo</b>面向 Revit 的插件宿主与应用商店。<br>支持 Revit 2018 ~ 2026。</div>
+  <div><b>产品</b><a href="/store">插件商店</a><a href="/start">快速上手</a><a href="/install">安装指南</a><a href="/more">更多 · AutoCAD 插件</a><a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主源码</a><a href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a></div>
+  <div><b>联系与投稿</b><a href="mailto:jiajiabimer@gmail.com">jiajiabimer@gmail.com</a><a href="/contact">加微信 · 交流群</a><a href="/developers">开发者 · 提交插件</a><a href="/ai">AI 开发规范</a><a href="/privacy">隐私说明</a><a href="/privacy#code-signing">Code signing policy</a></div>
+  <div class="wx"><b>Revit 插件交流群</b><a href="/contact"><img src="/wechat-didi-sm.png" alt="微信二维码 didi" width="104" height="104" loading="lazy"></a><span>加微信 didi，拉你进群：提建议、反馈体验、投稿插件</span></div>
+  <div class="copy">© 2026 天河落 · Revit 是 Autodesk, Inc. 的商标，本站与 Autodesk 无关联。为改进网站，会记录访问 IP 与大致城市（保留 180 天，不出售、不分享），详见<a href="/privacy">隐私说明</a>。</div>
+</div></footer>
+<script src="/search.js?v=959c170e"></script>
+<script src="/app.js?v=0c987f1e"></script>
+<script src="/fx.js?v=98c1005e"></script>
+</body>
+</html>

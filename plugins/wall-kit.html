@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revit 墙倒角、墙齐柱边、墙端禁止连接、梁端缩进插件| 天河落 THL</title>
+<meta name="description" content="墙角切角或倒圆，墙面对齐柱边梁边，批量开关墙端和梁端连接，给贴着的面层墙补洞，梁端留缝，写出柱子到轴线的距离。Revit 2025-2026 免费开源插件，天河落一键安装。">
+<link rel="canonical" href="https://tianheluo.com/plugins/wall-kit">
+<meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
+<meta property="og:title" content="Revit 墙倒角、墙齐柱边、墙端禁止连接、梁端缩进插件| 天河落 THL"><meta property="og:description" content="墙角切角或倒圆，墙面对齐柱边梁边，批量开关墙端和梁端连接，给贴着的面层墙补洞，梁端留缝，写出柱子到轴线的距离。Revit 2025-2026 免费开源插件，天河落一键安装。">
+<meta property="og:url" content="https://tianheluo.com/plugins/wall-kit"><meta property="og:image" content="https://tianheluo.com/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#06080E">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=7bb7edbc">
+<link rel="stylesheet" href="/fx.css?v=70c57853">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "墙柱梁调整", "alternateName": "wall-kit", "description": "墙角切角或倒圆，墙面对齐柱边梁边，批量开关墙端和梁端连接，给贴着的面层墙补洞，梁端留缝，写出柱子到轴线的距离。Revit 2025-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/wall-kit", "applicationCategory": "DesignApplication", "applicationSubCategory": "砌体与装修", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2025-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "license": "https://opensource.org/license/mit", "codeRepository": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/wall-kit", "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "墙柱梁调整", "item": "https://tianheluo.com/plugins/wall-kit"}]}]}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+<div class="wrap">
+  <a class="brand" href="/"><img class="logo" src="/img/logo-nav.svg" width="28" height="28" alt="">天河落</a>
+  <nav>
+    <a href="/store" class="on">插件商店</a>
+    <a href="/developers" class="">开发者</a>
+    <a href="/contact" class="">交流群</a>
+    <a href="/more" class="">更多</a>
+    <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与插件源码（GitHub）"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+  </nav>
+  <span class="sp"></span>
+  <button class="hud-open" type="button" data-hud aria-label="搜索插件与页面（Ctrl+K）" title="搜索插件与页面（Ctrl K）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11.2 11.2 14.5 14.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+  <a class="btn sm pri" href="/api/dl/host-setup" download data-host-dl title="下载 THL-Setup.exe（约 11 MB）：先关闭 Revit，再双击安装">下载宿主</a>
+</div></header>
+<main class="wrap" id="detail" style="padding-bottom:40px">
+  <div class="crumb"><a href="/store">插件商店</a> / 墙柱梁调整</div>
+  <div class="dh"><span class="pic" style="width:72px;height:72px;font-size:36px;background:linear-gradient(135deg,#D97757,#D9775799);border-color:#D9775788;color:#fff;font-weight:800">墙</span>
+    <div><h1>墙柱梁调整</h1><div class="meta" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">砌体与装修</span></div></div></div>
+  <div class="pitch big"><b class="pv">成批调整</b><span class="po">墙、柱、梁的小毛病</span><i aria-hidden="true">→</i><span class="pr">切角、齐边、断连接、补洞一处做完</span></div>
+  <p class="lead" style="margin:10px 0 0;text-align:left;max-width:680px"><em class="ho">墙</em>角切角或倒圆，墙面对齐<em class="ho">柱</em>边梁边，<em class="hv">批量</em>开关墙端和梁端连接，给贴着的面层墙补洞，梁端留缝，写出柱子到轴线的距离。</p>
+  <div class="dcols">
+    <div class="stack">
+
+      <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">墙端自动连接总把面层拉歪，要一个端点一个端点去右键；墙没和柱边对齐也只能逐道对。</p></div>
+      <div class="panel"><h4>怎么用</h4><ol><li>先选中墙、梁或柱，点「墙柱梁调整」。</li><li>选要做的动作，填尺寸。</li><li>切角是连续点墙，按 Esc 结束。</li><li>结果可以 Ctrl+Z 撤销。</li></ol></div>
+      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗截图发回来。</li><li>切角、齐边只处理直墙。</li><li>贴着的墙如果已经和主墙连接过几何形体，Revit 会自己剪洞，本工具会跳过。</li></ul></div>
+      <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
+        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        有新版本时，插件中心会提示「更新」，一键即可。</p></div>
+      <div class="panel"><h4>同类插件</h4><ul><li><a href="/plugins/finish-base" style="color:var(--blue)">饰面墙基层写入</a><span style="color:var(--dim)"> — 找出每道饰面墙（抹灰、面砖、保温等单独建的薄墙）贴着的结构墙…</span></li><li><a href="/plugins/room-finish" style="color:var(--blue)">房间装修面层生成</a><span style="color:var(--dim)"> — 按房间批量生成装修面层：楼地面、墙面、墙裙、踢脚线、天花板一次建好…</span></li><li><a href="/plugins/infill-frame" style="color:var(--blue)">二次结构布置</a><span style="color:var(--dim)"> — 给砌体填充墙批量布置二次结构：构造柱、过梁、圈梁（水平系梁），并统计混凝土量。</span></li><li><a href="/plugins/brick-layout" style="color:var(--blue)">砌体排砖</a><span style="color:var(--dim)"> — 给选中的砌体墙自动排砖：按砌块规格、灰缝、导墙和顶部斜砌高度逐皮排布…</span></li><li><a href="/plugins/tile-layout" style="color:var(--blue)">墙地砖铺贴排版</a><span style="color:var(--dim)"> — 点选墙面、地面或顶面，按砖规格和缝宽自动排版：起铺位置可自动优化（避免窄条）…</span></li></ul>
+        <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
+    </div>
+    <div class="panel"><dl class="kv">
+      <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
+      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2025-2026</dd>
+      <dt>大小</dt><dd>58 KB</dd><dt>更新</dt><dd>2026-12-22</dd>
+      <dt>下载</dt><dd><span data-dl="wall-kit">暂无</span></dd>
+      <dt>原作者</dt><dd>didi</dd>
+      <dt>开源许可</dt><dd>MIT</dd></dl>
+      
+      <a class="btn pri" href="/api/dl/wall-kit" download>下载插件</a>
+      <a class="btn" style="margin-top:10px" href="https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/wall-kit" target="_blank" rel="noopener"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> 查看源码</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">源码公开（GitHub），可阅读、学习、改进。</p>
+    </div>
+  </div>
+</main>
+<footer id="foot">
+<div class="wrap">
+  <div><b>天河落 Tianheluo</b>面向 Revit 的插件宿主与应用商店。<br>支持 Revit 2018 ~ 2026。</div>
+  <div><b>产品</b><a href="/store">插件商店</a><a href="/start">快速上手</a><a href="/install">安装指南</a><a href="/more">更多 · AutoCAD 插件</a><a href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener">GitHub · 宿主源码</a><a href="https://github.com/H8DIDI/tianheluo-web" target="_blank" rel="noopener">GitHub · 网站源码</a></div>
+  <div><b>联系与投稿</b><a href="mailto:jiajiabimer@gmail.com">jiajiabimer@gmail.com</a><a href="/contact">加微信 · 交流群</a><a href="/developers">开发者 · 提交插件</a><a href="/ai">AI 开发规范</a><a href="/privacy">隐私说明</a><a href="/privacy#code-signing">Code signing policy</a></div>
+  <div class="wx"><b>Revit 插件交流群</b><a href="/contact"><img src="/wechat-didi-sm.png" alt="微信二维码 didi" width="104" height="104" loading="lazy"></a><span>加微信 didi，拉你进群：提建议、反馈体验、投稿插件</span></div>
+  <div class="copy">© 2026 天河落 · Revit 是 Autodesk, Inc. 的商标，本站与 Autodesk 无关联。为改进网站，会记录访问 IP 与大致城市（保留 180 天，不出售、不分享），详见<a href="/privacy">隐私说明</a>。</div>
+</div></footer>
+<script src="/search.js?v=959c170e"></script>
+<script src="/app.js?v=0c987f1e"></script>
+<script src="/fx.js?v=98c1005e"></script>
+</body>
+</html>
