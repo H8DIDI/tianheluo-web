@@ -186,7 +186,7 @@ def nav_html(active):
     {item("/developers", "开发者", "developers")}
     {item("/contact", "交流群", "contact")}
     {item("/more", "更多", "more")}
-    <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与插件源码（GitHub）">{GH}GitHub</a>
+    <a class="ghlink" href="https://github.com/H8DIDI/tianheluo-core" target="_blank" rel="noopener" title="宿主与早期插件源码（GitHub）">{GH}GitHub</a>
   </nav>
   <span class="sp"></span>
   <button class="hud-open" type="button" data-hud aria-label="搜索插件与页面（Ctrl+K）" title="搜索插件与页面（Ctrl K）"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11.2 11.2 14.5 14.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
@@ -368,9 +368,9 @@ def plugin_page(p, plugins):
     url = f"{BASE}/plugins/{pid}"
     lead = brief(first_line(p), 110)
     c = CONTENT.get(pid, {})
-    title = c.get("seoTitle") or f'{p["name"]} — Revit {revit} 插件免费下载 | 天河落 THL'
+    title = c.get("seoTitle") or f'{p["name"]} — Revit {revit} {"免费插件" if p.get("closed") else "插件免费下载"} | 天河落 THL'
     head = brief(first_line(p), 70)
-    desc = f'{head}{"" if head[-1] in "。！？…）)" else "。"}Revit {revit} 免费开源插件，天河落一键安装。'
+    desc = f'{head}{"" if head[-1] in "。！？…）)" else "。"}Revit {revit} {"免费插件" if p.get("closed") else "免费开源插件"}，天河落一键安装。'
     ready = p["status"] != "planned" and p.get("download")
     feats = [f for f in p.get("features", []) if f and f != "详见使用指南"]
 
@@ -400,7 +400,10 @@ def plugin_page(p, plugins):
     related_html = "".join(f'<li><a href="/plugins/{q["id"]}" style="color:var(--blue)">{esc(q["name"])}</a>'
                            f'<span style="color:var(--dim)"> — {esc(brief(first_line(q), 40))}</span></li>' for q in related)
 
-    if ready and extra:
+    if ready and p.get("closed"):      # 不公开源码的插件：网站只介绍，只能在宿主里装
+        btn = ('<a class="btn pri" href="/install">在天河落里安装</a>'
+               '<p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">打开 Revit，在「天河落 → 插件中心 → 商店」里搜这个名字，点「安装」。免费使用。</p>')
+    elif ready and extra:
         old_p, old_years = extra
         new_years = years_text(parse_years(p["revit"]))
         btn = (f'<a class="btn pri" href="{esc(p["download"])}" download>下载插件（Revit {new_years}）</a>'
@@ -465,7 +468,7 @@ def plugin_page(p, plugins):
     <div class="stack">
 {intro}{rich_panels}{features}
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
-        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        {"" if p.get("closed") else "也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。"}还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
       <div class="panel"><h4>同类插件</h4><ul>{related_html}</ul>
         <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
