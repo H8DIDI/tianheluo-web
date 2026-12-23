@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "全模型搜索", "alternateName": "find-all", "description": "一个框搜遍整个项目：构件的编号、标记、注释等任意参数，房间、视图、图纸、族类型、图上文字。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/find-all", "applicationCategory": "DesignApplication", "applicationSubCategory": "工位小工具", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "全模型搜索", "item": "https://tianheluo.com/plugins/find-all"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "全模型搜索", "alternateName": "find-all", "description": "一个框搜遍整个项目：构件的编号、标记、注释等任意参数，房间、视图、图纸、族类型、图上文字。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/find-all", "applicationCategory": "DesignApplication", "applicationSubCategory": "工位小工具", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "全模型搜索", "item": "https://tianheluo.com/plugins/find-all"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,7 +49,7 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">知道编号，却不知道构件在哪层哪个角落。</p><p style="color:var(--mute);margin:0 0 10px">Revit 自带的查找只管文字和项目浏览器，搜不到参数。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>运行插件，输入要找的字，多个词用空格隔开。</li><li>在结果里看命中的是哪个参数。</li><li>双击：构件框进三维，视图图纸直接打开。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\find-all.log 发回来。</li><li>不改模型；定位时会新建或更新一个局部三维视图。</li><li>只列前 3000 处结果。</li><li>链接里的视图和图纸不能直接打开。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>构件全部文字参数</li><li>房间、视图、图纸、图上文字</li><li>按 ID 搜</li><li>连链接模型一起搜</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>构件全部文字参数</li><li>房间、视图、图纸、图上文字</li><li>按 ID 搜</li><li>连链接模型一起搜</li><li>一整套参数能存成方案随时调用，也能导出给同事</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>17 KB</dd><dt>更新</dt><dd>2026-12-22</dd>
+      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>19 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
       <dt>下载</dt><dd><span data-dl="find-all">暂无</span></dd>
       
       </dl>

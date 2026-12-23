@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "注释记号表编辑", "alternateName": "keynote-edit", "description": "在 Revit 里直接改注释记号文件：搜索、增删、改编号和文字，保存后自动重新载入。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/keynote-edit", "applicationCategory": "DesignApplication", "applicationSubCategory": "标注与标记", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "注释记号表编辑", "item": "https://tianheluo.com/plugins/keynote-edit"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "注释记号表编辑", "alternateName": "keynote-edit", "description": "在 Revit 里直接改注释记号文件：搜索、增删、改编号和文字，保存后自动重新载入。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/keynote-edit", "applicationCategory": "DesignApplication", "applicationSubCategory": "标注与标记", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "注释记号表编辑", "item": "https://tianheluo.com/plugins/keynote-edit"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,7 +49,7 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">注释记号是个制表符分隔的 txt，用记事本改容易错位，改完还要手动重新载入。</p><p style="color:var(--mute);margin:0 0 10px">改一个编号，下级条目和模型里用到的地方都对不上了。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>运行插件，看到整张记号表，可搜索。</li><li>双击修改，或新增、删除条目。</li><li>点「保存并载入」，原文件会先备份。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\keynote-edit.log 发回来。</li><li>注释记号 txt 文件（先备份）；改过编号的，模型里类型和材质的「注释记号」参数跟着换。</li><li>只支持放在本机或共享盘上的注释记号文件，云端文件不支持。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>上下级缩进显示</li><li>每条被用到几次</li><li>改编号连带下级和模型一起改</li><li>保存前查重号、断开的上级</li><li>自动备份、自动重新载入</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>上下级缩进显示</li><li>每条被用到几次</li><li>改编号连带下级和模型一起改</li><li>保存前查重号、断开的上级</li><li>自动备份、自动重新载入</li><li>一整套参数能存成方案随时调用，也能导出给同事</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>18 KB</dd><dt>更新</dt><dd>2026-12-22</dd>
+      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>20 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
       <dt>下载</dt><dd><span data-dl="keynote-edit">暂无</span></dd>
       
       </dl>
