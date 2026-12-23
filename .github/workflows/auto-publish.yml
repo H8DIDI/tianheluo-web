@@ -91,6 +91,15 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: 等部署完成后清 Cloudflare 缓存（没配 CF_API_TOKEN 等密钥时跳过）
+        if: steps.pub.outputs.published != '' || steps.pubnet.outputs.published != '' || steps.pubacad.outputs.published != ''
+        working-directory: site
+        continue-on-error: true      # 清缓存失败不影响上架本身，网页最多 4 小时后也会自然更新
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: python tools/purge_cache.py "$(git rev-parse HEAD)"
       - name: 清理私钥
         if: always()
         run: rm -f "$RUNNER_TEMP/thl.pem"

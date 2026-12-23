@@ -1,0 +1,32 @@
+name: purge-cache
+
+# 推送到 main 后：等 Cloudflare Pages 部署好这次提交，再清 tianheluo.com 的边缘缓存（网页缓存 4 小时，不清会看到旧页面）。
+# auto-publish 用 GITHUB_TOKEN 推送不会触发这里，所以它自己在推送后也调用一次 tools/purge_cache.py。
+# 需要仓库密钥 CF_API_TOKEN、CF_ACCOUNT_ID、CF_ZONE_ID（说明见 tools/purge_cache.py）；没配时跳过，不会报错。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: purge-cache
+  cancel-in-progress: true   # 连着推了几次，只等最后一次
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 等部署完成后清缓存
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: python tools/purge_cache.py "$GITHUB_SHA"
