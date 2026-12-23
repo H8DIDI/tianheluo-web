@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "视图批量设置与复制", "alternateName": "view-batch", "description": "一次改很多个视图：比例、详细程度、规程、视图样板、范围框、裁剪、视图范围、远剪裁、底图、阶段。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/view-batch", "applicationCategory": "DesignApplication", "applicationSubCategory": "视图与显示", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "视图批量设置与复制", "item": "https://tianheluo.com/plugins/view-batch"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "视图批量设置与复制", "alternateName": "view-batch", "description": "一次改很多个视图：比例、详细程度、规程、视图样板、范围框、裁剪、视图范围、远剪裁、底图、阶段。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/view-batch", "applicationCategory": "DesignApplication", "applicationSubCategory": "视图与显示", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "视图批量设置与复制", "item": "https://tianheluo.com/plugins/view-batch"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,7 +49,7 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">几十个视图要换比例、套范围框、改视图范围，只能一个个点属性栏。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>在项目浏览器选中视图，或运行后勾选。</li><li>填要改的项，不改的留空。</li><li>应用后看报告，由样板控制没改成的会列出。</li><li>修改模型的操作是一个事务，Ctrl+Z 可撤销。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\view-batch.log 发回来。</li><li>所选视图的设置；批量复制会新建视图。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>比例、详细程度、规程、样板</li><li>范围框、裁剪、注释裁剪</li><li>视图范围、底图、远剪裁、阶段</li><li>批量复制：普通、带细节、从属</li><li>一个视图可复制多份</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>比例、详细程度、规程、样板</li><li>范围框、裁剪、注释裁剪</li><li>视图范围、底图、远剪裁、阶段</li><li>批量复制：普通、带细节、从属</li><li>一个视图可复制多份</li><li>一整套参数能存成方案随时调用，也能导出给同事</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>19 KB</dd><dt>更新</dt><dd>2026-12-22</dd>
+      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>20 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
       <dt>下载</dt><dd><span data-dl="view-batch">暂无</span></dd>
       
       </dl>

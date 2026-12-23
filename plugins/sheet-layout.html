@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "图纸布局对齐与复制", "alternateName": "sheet-layout", "description": "多张图纸的视图、图例、明细表对齐到同一位置，图纸连视图一起复制。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/sheet-layout", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.0", "dateModified": "2026-12-22", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "图纸布局对齐与复制", "item": "https://tianheluo.com/plugins/sheet-layout"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "图纸布局对齐与复制", "alternateName": "sheet-layout", "description": "多张图纸的视图、图例、明细表对齐到同一位置，图纸连视图一起复制。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/sheet-layout", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "图纸布局对齐与复制", "item": "https://tianheluo.com/plugins/sheet-layout"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,7 +49,7 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">一套平面图翻页时视图位置跳来跳去，要一张张对着样板挪。</p><p style="color:var(--mute);margin:0 0 10px">同一个图例、说明要一张张拖到几十张图纸上，改位置又要再来一遍。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>运行插件，选要做的事：对齐视口、放图例、撤图例、复制图纸、重排详图编号。</li><li>对齐：先选一张样板图纸，再勾选要跟着它摆的图纸。</li><li>选按图形位置对齐还是按视口中心对齐，确认后执行。</li><li>修改模型的操作是一个事务，Ctrl+Z 可撤销。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\sheet-layout.log 发回来。</li><li>移动视口；放置或删除图例、明细表；复制图纸和视图；改视口的详图编号。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>视口按同类型就近配对</li><li>按图形位置或视口中心对齐</li><li>图例、明细表一次放到多张图</li><li>图纸连视图一起复制，图号自动递增</li><li>按位置重排详图编号</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>视口按同类型就近配对</li><li>按图形位置或视口中心对齐</li><li>图例、明细表一次放到多张图</li><li>图纸连视图一起复制，图号自动递增</li><li>按位置重排详图编号</li><li>一整套参数能存成方案随时调用，也能导出给同事</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>21 KB</dd><dt>更新</dt><dd>2026-12-22</dd>
+      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>22 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
       <dt>下载</dt><dd><span data-dl="sheet-layout">暂无</span></dd>
       
       </dl>
