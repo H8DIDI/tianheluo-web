@@ -12475,6 +12475,37 @@
         "how": "对话框",
         "safe": "先预览"
       }
+    },
+    {
+      "id": "pdf-place",
+      "name": "PDF 图片批量放置",
+      "en": "pdf-place",
+      "category": "图纸与导出",
+      "summary": "一次选很多 PDF 或图片，每页放成一张图纸、一张绘图视图，或在当前视图里排开。",
+      "description": "一次选很多 PDF 或图片，每页放成一张图纸、一张绘图视图，或在当前视图里排开。\n换了新图可以按文件夹一次更新。",
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "贴",
+      "color": "#06B6D4",
+      "tier": "official",
+      "author": "didi",
+      "license": "MIT",
+      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/pdf-place",
+      "version": "0.1.0",
+      "revit": "2018-2024",
+      "size": "91 KB",
+      "sha256": "05cf59df63a0c8753a7e35dfe000cb0c58ea87bff1622dcf0bf89e944cf59b7c",
+      "date": "2026-12-23",
+      "download": "/api/dl/r2020-pdf-place",
+      "file": "/dl/r2020/pdf-place_0.1.0.thlp",
+      "pitch": {
+        "verb": "放置",
+        "obj": "PDF 和图片",
+        "result": "每页一张图纸或视图",
+        "how": "对话框",
+        "safe": "可撤销"
+      }
     }
   ],
   "lexicon": {
