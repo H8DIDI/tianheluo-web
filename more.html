@@ -43,7 +43,7 @@
   <h1 class="pt">AutoCAD 里也有天河落</h1>
   <p class="sub">和 Revit 版一样：先装一个宿主，AutoCAD 顶部多出「天河落」选项卡，插件在里面安装、运行，不用重启。
   这几个插件都是为「Revit 出完图，在 AutoCAD 里收尾、出报审图」做的：图太大先瘦身，底图套回去，规范一下线型颜色字体，再按图框批量出图，最后合成一份报审 PDF。</p>
-  <p style="margin-top:22px"><a class="btn pri" href="#download">下载 AutoCAD 宿主</a> <a class="btn" href="#install">安装方法</a></p>
+  <p style="margin-top:22px"><a class="btn pri" href="#install">怎么安装</a> <a class="btn" href="#plugins">看插件列表</a></p>
 
   <h3 style="margin:48px 0 0;font-size:22px">四个插件</h3>
   <div class="grid3" style="margin-top:18px">
@@ -85,30 +85,26 @@
     <figure style="margin:0"><img src="/img/acad/import-preview.png" alt="Excel 改图签：导入预览" width="796" height="579" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.1)"><figcaption style="color:var(--mute);font-size:13px;margin-top:6px">Excel 改图签 / 升版：先看「旧 → 新」，确认后备份原文件再写</figcaption></figure>
   </div>
 
-  <h3 id="download" style="margin:48px 0 0;font-size:22px">下载宿主和插件列表</h3>
+  <h3 id="plugins" style="margin:48px 0 0;font-size:22px">插件列表</h3>
   <div class="panel" style="margin-top:16px;overflow-x:auto">
     <table style="width:100%;border-collapse:collapse;font-size:14px">
-      <thead><tr><th style="text-align:left;padding:8px">内容</th><th style="text-align:left;padding:8px">说明</th><th style="text-align:left;padding:8px">大小 / 怎么装</th></tr></thead>
+      <thead><tr><th style="text-align:left;padding:8px">插件</th><th style="text-align:left;padding:8px">做什么</th></tr></thead>
       <tbody>
-        <!-- acad-dl:start -->
-        <tr><td style="padding:8px"><a href="/dl/acad/THL-AutoCAD-Setup_0.2.0.zip" style="color:var(--blue)"><b>THL-AutoCAD-Setup_0.2.0.zip</b></a></td><td style="padding:8px"><b>第一次安装用</b>（宿主 0.2.0），解压后双击「双击安装.bat」，插件在插件中心里下载</td><td style="padding:8px">688 KB</td></tr>
-        <tr><td style="padding:8px"><a href="/dl/acad/THL-Acad-Host_0.2.0.zip" style="color:var(--blue)">THL-Acad-Host_0.2.0.zip</a></td><td style="padding:8px">宿主更新包 0.2.0（插件中心自动下载，一般不用手动下）</td><td style="padding:8px">684 KB</td></tr>
-        <tr><td style="padding:8px">插件</td><td style="padding:8px">图集管理（学图框 · 批量填图签 · 建视口 · 目录 · 系统报审 · 批量报审）</td><td style="padding:8px">在插件中心里安装</td></tr>
-        <tr><td style="padding:8px">插件</td><td style="padding:8px">套图</td><td style="padding:8px">在插件中心里安装</td></tr>
-        <tr><td style="padding:8px">插件</td><td style="padding:8px">出图美化</td><td style="padding:8px">在插件中心里安装</td></tr>
-        <tr><td style="padding:8px">插件</td><td style="padding:8px">DWG 瘦身</td><td style="padding:8px">在插件中心里安装</td></tr>
-        <tr><td style="padding:8px">插件</td><td style="padding:8px">规范审图（按条文查 · 结果画云线 · 手动批注和常用意见 · 批注汇总，试用）</td><td style="padding:8px">在插件中心里安装</td></tr>
-        <tr><td style="padding:8px">插件</td><td style="padding:8px">井信息提取（井号 · 坐标 · 标高 · 井深 · 管径 → Excel，只读）</td><td style="padding:8px">在插件中心里安装</td></tr>
-        <!-- acad-dl:end -->
+        <tr><td style="padding:8px"><b>图集管理</b></td><td style="padding:8px">学图框 · 批量填图签 · 建视口 · 目录 · 系统报审 · 批量报审</td></tr>
+        <tr><td style="padding:8px"><b>套图</b></td><td style="padding:8px">底图、管综按坐标套进当前图</td></tr>
+        <tr><td style="padding:8px"><b>出图美化</b></td><td style="padding:8px">缺字体、线型、重复线、看不清的颜色一次处理</td></tr>
+        <tr><td style="padding:8px"><b>DWG 瘦身</b></td><td style="padding:8px">Revit 导出的大文件变小，图面不变</td></tr>
+        <tr><td style="padding:8px"><b>规范审图</b></td><td style="padding:8px">按条文查 · 结果画云线 · 手动批注和常用意见 · 批注汇总，试用</td></tr>
+        <tr><td style="padding:8px"><b>井信息提取</b></td><td style="padding:8px">井号 · 坐标 · 标高 · 井深 · 管径 → Excel，只读</td></tr>
       </tbody>
     </table>
   </div>
 
   <h3 id="install" style="margin:48px 0 0;font-size:22px">安装</h3>
   <div class="steps">
-    <div class="step"><div><h3>1. 下载安装包，双击安装</h3><p>先关掉 AutoCAD。下载上面表格里的第一个文件，解压，双击里面的 <b>「双击安装.bat」</b>。看到「宿主已装到…」就好了，插件在插件中心的「商店」里点安装（装到当前用户，不用管理员权限，不改 AutoCAD 设置）。</p></div></div>
+    <div class="step"><div><h3>1. 找作者拿安装包，双击安装</h3><p>AutoCAD 版不在网站上公开下载，到 <a href="/contact" style="color:var(--blue)">交流群</a> 找 didi 拿安装包。先关掉 AutoCAD，解压安装包，双击里面的 <b>「双击安装.bat」</b>。看到「宿主已装到…」就好了，插件在插件中心的「商店」里点安装（装到当前用户，不用管理员权限，不改 AutoCAD 设置）。</p></div></div>
     <div class="step"><div><h3>2. 打开 AutoCAD，第一次点「始终加载」</h3><p>宿主还没有数字签名，第一次会弹「安全性 - 未签名的可执行文件（THL.Acad.dll）」，点<b>「始终加载」</b>（点「加载」的话下次还会问）。之后功能区最右边出现「天河落」选项卡。不用 NETLOAD，也不用改 SECURELOAD。</p></div></div>
-    <div class="step"><div><h3>3. 以后更新：插件中心点一下</h3><p>「天河落 → 插件中心」会列出网站上的新版本，点「更新」就装好，不用重启 AutoCAD、不用再下安装包。命令行：<code>THL</code> 打开插件中心，<code>THLRUN 插件id</code> 运行插件。</p></div></div>
+    <div class="step"><div><h3>3. 以后更新：插件中心点一下</h3><p>「天河落 → 插件中心」会列出新版本，点「更新」就装好，不用重启 AutoCAD、不用再下安装包。命令行：<code>THL</code> 打开插件中心，<code>THLRUN 插件id</code> 运行插件。</p></div></div>
   </div>
   <p class="note" style="margin-top:18px">AutoCAD 版的已装插件、设置和 Revit 版互不影响（数据在 <code>%AppData%\Tianheluo\AutoCAD</code>）。遇到问题到 <a href="/contact" style="color:var(--blue)">交流群</a> 找 didi。</p>
 
