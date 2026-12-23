@@ -1,20 +1,40 @@
 # 欢迎搜索引擎和 AI 助手读取本站。开发规范在 /ai.md、/tianheluo-ai-spec.txt 与 /llms.txt。
+# 网页、插件介绍和清单都可以读；插件安装包（/dl/、/api/dl/）请勿批量下载，下载入口会拦截爬虫。
 User-agent: *
 Allow: /
 Allow: /api/stats
 Disallow: /api/
+Disallow: /dl/
 
 User-agent: GPTBot
 Allow: /
+Allow: /api/stats
+Disallow: /api/
+Disallow: /dl/
 User-agent: ClaudeBot
 Allow: /
+Allow: /api/stats
+Disallow: /api/
+Disallow: /dl/
 User-agent: Claude-Web
 Allow: /
+Allow: /api/stats
+Disallow: /api/
+Disallow: /dl/
 User-agent: PerplexityBot
 Allow: /
+Allow: /api/stats
+Disallow: /api/
+Disallow: /dl/
 User-agent: Google-Extended
 Allow: /
+Allow: /api/stats
+Disallow: /api/
+Disallow: /dl/
 User-agent: CCBot
 Allow: /
+Allow: /api/stats
+Disallow: /api/
+Disallow: /dl/
 
 Sitemap: https://tianheluo.com/sitemap.xml

@@ -102,6 +102,9 @@ async function count(env, request, countId) {
 
 export async function onRequest({ request, env, params, waitUntil }) {
   const id = String(params.id || "");
+  // pages.dev 地址不经过 Cloudflare 防火墙和限流，跳回 tianheluo.com 由那里把关（见 functions/dl/_middleware.js）
+  const u = new URL(request.url);
+  if (u.hostname.endsWith(".pages.dev")) return Response.redirect(`https://tianheluo.com${u.pathname}${u.search}`, 301);
   if (!/^[a-z0-9][a-z0-9-]{1,60}$/.test(id) || !["GET", "HEAD"].includes(request.method))
     return new Response(JSON.stringify({ error: "not found" }), { status: 404, headers: { "Content-Type": "application/json" } });
 
