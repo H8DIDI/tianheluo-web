@@ -424,6 +424,20 @@
     <p>输入地名或在地图上点选，<em class="hv">导入</em>周边卫星影像当三维底图，按实时天气自动下雨下雪；需要时可一键放成项目里的真构件（常规模型，改边长就能改大小）。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">场地与道路</span></div>
   </a>
+  <a class="pc" href="/plugins/param-combine">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">组</span>
+      <h3>参数组合填写<small>param-combine</small></h3></div>
+    <div class="pitch"><b class="pv">拼接</b><span class="po">多个参数</span><i aria-hidden="true">→</i><span class="pr">按模板写进编号或注释</span></div>
+    <p>用一个模板把几个参数拼起来，写进目标参数，例如「{标高}-{类型名称}-{标记}」→ <em class="hv">编号</em>/注释。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
+  </a>
+  <a class="pc" href="/plugins/select-by-value">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">筛</span>
+      <h3>按参数值筛选选择<small>select-by-value</small></h3></div>
+    <div class="pitch"><b class="pv">选中</b><span class="po">符合条件的构件</span><i aria-hidden="true">→</i><span class="pr">按包含、等于、大于等条件一键选择</span></div>
+    <p>按条件<em class="hv">选中</em>构件：选类别和参数，再写条件，例如「包含 消防」「= 1F」「&gt; 2400」「为空」。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
+  </a>
   <a class="pc" href="/plugins/room-tag-place">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">房</span>
       <h3>房间标记归位<small>room-tag-place</small></h3></div>
@@ -557,6 +571,13 @@
     <p>把测量员给的高程点文件（南方 CASS 的 .dat、CSV、TXT）或 ESRI 格网高程（.asc）直接<em class="hv">生成</em> Revit <em class="ho">地形</em>；按项目共享坐标落位或平移到原点附近，可抽稀、剔除重复点和录错的高程。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-pv" title="先预览：看过结果再决定写不写入">先预览</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">场地与道路</span></div>
   </a>
+  <a class="pc" href="/plugins/text-replace">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">替</span>
+      <h3>文字批量查找替换<small>text-replace</small></h3></div>
+    <div class="pitch"><b class="pv">替换</b><span class="po">文字注释</span><i aria-hidden="true">→</i><span class="pr">项目名、规范号、错别字一次改完</span></div>
+    <p>在<em class="ho">文字注释</em>里<em class="hv">批量</em>查找<em class="hv">替换</em>：当前视图、选中的文字，或整个项目（含图纸上的）。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
   <a class="pc" href="/plugins/pipe-slope">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#14B8A6,#14B8A699);border-color:#14B8A688;color:#fff;font-weight:800">坡</span>
       <h3>管道坡度检查<small>pipe-slope</small></h3></div>
@@ -570,6 +591,62 @@
     <div class="pitch"><b class="pv">生成</b><span class="po">局部三维</span><i aria-hidden="true">→</i><span class="pr">框一下就只看这一块</span></div>
     <p>快速看<em class="ho">局部三维</em>：框住选中的构件、平面里框一块、当前剖面范围、连续几个楼层，都能一键出三维。</p>
     <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
+  </a>
+  <a class="pc" href="/plugins/lpd-calc">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#14B8A6,#14B8A699);border-color:#14B8A688;color:#fff;font-weight:800">照</span>
+      <h3>照明功率密度计算<small>lpd-calc</small></h3></div>
+    <div class="pitch"><b class="pv">计算</b><span class="po">照明功率密度</span><i aria-hidden="true">→</i><span class="pr">超标房间一键找出</span></div>
+    <p>按房间（或空间）汇总灯具功率，算出<em class="ho">照明功率密度</em> LPD（W/m²），和限值比较，超标的标出来。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
+  </a>
+  <a class="pc" href="/plugins/space-from-rooms">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#14B8A6,#14B8A699);border-color:#14B8A688;color:#fff;font-weight:800">间</span>
+      <h3>按链接房间建空间<small>space-from-rooms</small></h3></div>
+    <div class="pitch"><b class="pv">创建</b><span class="po">机电空间</span><i aria-hidden="true">→</i><span class="pr">按建筑房间自动建好并带上名称编号</span></div>
+    <p>机电模型里按链接的建筑模型房间自动<em class="hv">创建</em>「空间」，并把房间的名称、<em class="hv">编号</em>（以及你选的其他参数）写到空间上。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
+  </a>
+  <a class="pc" href="/plugins/door-swing">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">门</span>
+      <h3>门开启方向填写<small>door-swing</small></h3></div>
+    <div class="pitch"><b class="pv">填写</b><span class="po">门开启方向</span><i aria-hidden="true">→</i><span class="pr">门窗表直接有左开右开</span></div>
+    <p>按门在模型里的实际朝向和翻转状态，判断左开还是右开，写进门的一个文字参数（如「开启方向」），门窗表直接可用。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
+  </a>
+  <a class="pc" href="/plugins/filter-by-value">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">建</span>
+      <h3>按参数值批量建过滤器<small>filter-by-value</small></h3></div>
+    <div class="pitch"><b class="pv">生成</b><span class="po">视图过滤器</span><i aria-hidden="true">→</i><span class="pr">每个参数值一个过滤器并配色</span></div>
+    <p>选类别和参数，为当前视图里出现的每个参数值各建一个<em class="ho">视图过滤器</em>（名称自动<em class="hv">生成</em>，如「系统类型=给水」），加到当前视图并自动配色（投影线 + 实体填充）。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
+  </a>
+  <a class="pc" href="/plugins/views-by-workset">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">视</span>
+      <h3>按工作集建三维视图<small>views-by-workset</small></h3></div>
+    <div class="pitch"><b class="pv">生成</b><span class="po">工作集三维视图</span><i aria-hidden="true">→</i><span class="pr">每个工作集一个视图，只显示自己</span></div>
+    <p>为每个用户工作集建一个三维视图，视图名就是工作集名，视图里只显示这个工作集的构件（其他工作集设为隐藏）。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
+  </a>
+  <a class="pc" href="/plugins/finish-base">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#D97757,#D9775799);border-color:#D9775788;color:#fff;font-weight:800">饰</span>
+      <h3>饰面墙基层写入<small>finish-base</small></h3></div>
+    <div class="pitch"><b class="pv">写入</b><span class="po">饰面墙基层</span><i aria-hidden="true">→</i><span class="pr">装修做法表能按基层分类</span></div>
+    <p>找出每道饰面墙（抹灰、面砖、保温等单独建的薄墙）贴着的结构墙，把结构墙的某个参数（如「类型名称」「材质说明」）写进饰面墙的参数，装修做法表就能按基层分类。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">砌体与装修</span></div>
+  </a>
+  <a class="pc" href="/plugins/fill-blank">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">空</span>
+      <h3>空参数批量补横杠<small>fill-blank</small></h3></div>
+    <div class="pitch"><b class="pv">补齐</b><span class="po">空白参数</span><i aria-hidden="true">→</i><span class="pr">明细表不再一格格空白</span></div>
+    <p>给明细表要用到的文字参数里的空值统一补上「—」（或你指定的文字），出表时不再出现一格格空白；也可以反过来把「—」清回空值。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
+  </a>
+  <a class="pc" href="/plugins/door-rooms">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">门</span>
+      <h3>门两侧房间写入<small>door-rooms</small></h3></div>
+    <div class="pitch"><b class="pv">写入</b><span class="po">门两侧房间</span><i aria-hidden="true">→</i><span class="pr">门表直接显示门通向哪两个房间</span></div>
+    <p>把每樘门通向的两个房间（从哪个房间、到哪个房间）写进门的文字参数，门表里直接能看到「101 办公室 → 102 走廊」，不用一张张对平面图。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
   </a>
   <a class="pc" href="/plugins/pipe-connect">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#14B8A6,#14B8A699);border-color:#14B8A688;color:#fff;font-weight:800">接</span>
@@ -585,12 +662,33 @@
     <p>把本单位的模型<em class="hv">检查</em>细则写成一张 Excel 表<em class="hv">导入</em>，一键查族/视图/图纸/工作集<em class="ho">命名</em>、构件<em class="ho">参数填写</em>和<em class="ho">模图一致</em>（尺寸被改写、标记问号、手写数值、视图没上图、空图纸），结果可<em class="hv">导出</em> Excel、BCF、HTML 报告。</p>
     <div class="meta"><span class="tag how" title="点一下按钮就执行，不用先选">一键</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">模型检查与清理</span></div>
   </a>
+  <a class="pc" href="/plugins/assembly-auto">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">部</span>
+      <h3>部件自动生成标注<small>assembly-auto</small></h3></div>
+    <div class="pitch"><b class="pv">生成</b><span class="po">部件、部件视图和图纸</span><i aria-hidden="true">→</i><span class="pr">自动放好标记和尺寸</span></div>
+    <p>选中构件，按相连管线、按参数值或整体自动合成<em class="ho">部件</em>，并一次<em class="hv">生成</em>部件三维图、正/顶/侧立面详图、零件明细表和部件图纸，详图里自动放标记、拉总尺寸和逐段尺寸。</p>
+    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸与导出</span></div>
+  </a>
   <a class="pc" href="/plugins/mep-arrange">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#14B8A6,#14B8A699);border-color:#14B8A688;color:#fff;font-weight:800">综</span>
       <h3>管综断面排布出图<small>mep-arrange</small></h3></div>
     <div class="pitch"><b class="pv">排布</b><span class="po">断面上的风管、水管、桥架</span><i aria-hidden="true">→</i><span class="pr">出排布方案和对比断面图</span></div>
     <p>在平面上点两点画断面线，自动找出穿过的风管、<em class="ho">水管</em>、<em class="ho">桥架</em>、线管，按桥架在上、风管居中、有压水管在下、重力管不动和梁底/吊顶限高排出竖向方案，<em class="hv">生成</em>现状/方案对比断面图、剖面视图和方案表，确认后可写回模型。</p>
     <div class="meta"><span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-pv" title="先预览：看过结果再决定写不写入">先预览</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
+  </a>
+  <a class="pc" href="/plugins/circuit-name">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">路</span>
+      <h3>回路负荷名称生成<small>circuit-name</small></h3></div>
+    <div class="pitch"><b class="pv">生成</b><span class="po">回路负荷名称</span><i aria-hidden="true">→</i><span class="pr">配电盘明细表一眼看出回路接哪儿</span></div>
+    <p>按模板把回路所接设备的参数拼成「负荷名称」，例如「{房间<em class="hv">编号</em>}_{标记}」→「101_插座3」，配电盘明细表里一眼看出每条回路接的是哪儿。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
+  </a>
+  <a class="pc" href="/plugins/schedule-headers">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">表</span>
+      <h3>明细表表头批量改<small>schedule-headers</small></h3></div>
+    <div class="pitch"><b class="pv">批量改</b><span class="po">明细表列标题</span><i aria-hidden="true">→</i><span class="pr">几十张表的表头一次统一</span></div>
+    <p>一次改多张明细表的列标题：查找<em class="hv">替换</em>（如「Length」→「长度」）、按对照表文件<em class="hv">批量改</em>，或者把列标题恢复成参数原名。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸与导出</span></div>
   </a>
   <a class="pc" href="/plugins/room-batch">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">房</span>
@@ -612,6 +710,20 @@
     <div class="pitch"><b class="pv">生成</b><span class="po">房间室内立面</span><i aria-hidden="true">→</i><span class="pr">每间房四个立面一次建好</span></div>
     <p>在平面里给选中的房间（不选就从列表勾选）每间放一个立面符号、一次建好朝四个方向的室内立面，裁剪框按房间大小收好，视图名自动起成「101 办公室-北」这样。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
+  </a>
+  <a class="pc" href="/plugins/text-increment">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">增</span>
+      <h3>文字编号递增<small>text-increment</small></h3></div>
+    <div class="pitch"><b class="pv">递增</b><span class="po">文字里的编号</span><i aria-hidden="true">→</i><span class="pr">复制出来的编号文字一次改好</span></div>
+    <p>选中一批文字注释，把每个文字里最后一个数字加上（或减去）指定步长，补零位数保持不变：「A-09」→「A-10」、「3F」→「4F」。复制出来的<em class="hv">编号</em>文字一次改好。</p>
+    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
+  </a>
+  <a class="pc" href="/plugins/halftone-sel">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">淡</span>
+      <h3>所选构件半色调透明<small>halftone-sel</small></h3></div>
+    <div class="pitch"><b class="pv">压淡</b><span class="po">所选构件</span><i aria-hidden="true">→</i><span class="pr">参考构件一键变淡</span></div>
+    <p>把选中的构件在当前视图里设成半色调、调透明度，或者把这两项恢复，常用来把底图、链接、参考构件<em class="hv">压淡</em>。其它图形<em class="hv">替换</em>（颜色、线型）保留不动。</p>
+    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
   </a>
   <a class="pc" href="/plugins/room-callouts">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">索</span>
@@ -1719,13 +1831,6 @@
     <p>在当前视图里按图层名<em class="hv">批量</em>隐藏或显示链接/<em class="hv">导入</em> DWG 的图层，也可以「只显示勾选的图层」，不用进可见性对话框一层层找。同名图层在多个 DWG 里一起处理。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
   </a>
-  <a class="pc" href="/plugins/halftone-sel">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">淡</span>
-      <h3>所选构件半色调透明<small>halftone-sel</small></h3></div>
-    <div class="pitch"><b class="pv">压淡</b><span class="po">所选构件</span><i aria-hidden="true">→</i><span class="pr">参考构件一键变淡</span></div>
-    <p>把选中的构件在当前视图里设成半色调、调透明度，或者把这两项恢复，常用来把底图、链接、参考构件<em class="hv">压淡</em>。其它图形<em class="hv">替换</em>（颜色、线型）保留不动。</p>
-    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
-  </a>
   <a class="pc" href="/plugins/cmd-search">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#F472B6,#F472B699);border-color:#F472B688;color:#fff;font-weight:800">搜</span>
       <h3>命令搜索<small>cmd-search</small></h3></div>
@@ -1802,27 +1907,6 @@
     <div class="pitch"><b class="pv">清理</b><span class="po">没用的线样式</span><i aria-hidden="true">→</i><span class="pr">线样式列表只剩在用的</span></div>
     <p>找出项目里自己建的、没有任何模型线或详图线在用的线样式（「线」类别下的子类别），列出来勾选后一次删掉，线样式列表不再一长串。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">模型检查与清理</span></div>
-  </a>
-  <a class="pc" href="/plugins/text-increment">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">增</span>
-      <h3>文字编号递增<small>text-increment</small></h3></div>
-    <div class="pitch"><b class="pv">递增</b><span class="po">文字里的编号</span><i aria-hidden="true">→</i><span class="pr">复制出来的编号文字一次改好</span></div>
-    <p>选中一批文字注释，把每个文字里最后一个数字加上（或减去）指定步长，补零位数保持不变：「A-09」→「A-10」、「3F」→「4F」。复制出来的<em class="hv">编号</em>文字一次改好。</p>
-    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
-  </a>
-  <a class="pc" href="/plugins/circuit-name">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">路</span>
-      <h3>回路负荷名称生成<small>circuit-name</small></h3></div>
-    <div class="pitch"><b class="pv">生成</b><span class="po">回路负荷名称</span><i aria-hidden="true">→</i><span class="pr">配电盘明细表一眼看出回路接哪儿</span></div>
-    <p>按模板把回路所接设备的参数拼成「负荷名称」，例如「{房间<em class="hv">编号</em>}_{标记}」→「101_插座3」，配电盘明细表里一眼看出每条回路接的是哪儿。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
-  </a>
-  <a class="pc" href="/plugins/schedule-headers">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">表</span>
-      <h3>明细表表头批量改<small>schedule-headers</small></h3></div>
-    <div class="pitch"><b class="pv">批量改</b><span class="po">明细表列标题</span><i aria-hidden="true">→</i><span class="pr">几十张表的表头一次统一</span></div>
-    <p>一次改多张明细表的列标题：查找<em class="hv">替换</em>（如「Length」→「长度」）、按对照表文件<em class="hv">批量改</em>，或者把列标题恢复成参数原名。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸与导出</span></div>
   </a>
   <a class="pc" href="/plugins/cad-audit">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#A78BFA,#A78BFA99);border-color:#A78BFA88;color:#fff;font-weight:800">清</span>
@@ -1908,26 +1992,12 @@
     <p><em class="hv">批量管理</em><em class="ho">视图</em>：筛选、重命名、套用视图样板、<em class="hv">批量</em>设比例与详细程度、找出没上图纸的视图。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
   </a>
-  <a class="pc" href="/plugins/finish-base">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#D97757,#D9775799);border-color:#D9775788;color:#fff;font-weight:800">饰</span>
-      <h3>饰面墙基层写入<small>finish-base</small></h3></div>
-    <div class="pitch"><b class="pv">写入</b><span class="po">饰面墙基层</span><i aria-hidden="true">→</i><span class="pr">装修做法表能按基层分类</span></div>
-    <p>找出每道饰面墙（抹灰、面砖、保温等单独建的薄墙）贴着的结构墙，把结构墙的某个参数（如「类型名称」「材质说明」）写进饰面墙的参数，装修做法表就能按基层分类。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">砌体与装修</span></div>
-  </a>
   <a class="pc" href="/plugins/qty-fill">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#EAB308,#EAB30899);border-color:#EAB30888;color:#fff;font-weight:800">量</span>
       <h3>数量参数统一填写<small>qty-fill</small></h3></div>
     <div class="pitch"><b class="pv">填写</b><span class="po">数量参数</span><i aria-hidden="true">→</i><span class="pr">设备个数和管线米数一张表汇总</span></div>
     <p>给机电和其他构件的一个数字参数（如「数量」「工程量」）统一写入计量数：个体构件写 1，管道/风管/桥架/线管写长度（m），保温层/内衬写面积（m²），墙楼板可选写面积或体积。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">工程量统计</span></div>
-  </a>
-  <a class="pc" href="/plugins/fill-blank">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">空</span>
-      <h3>空参数批量补横杠<small>fill-blank</small></h3></div>
-    <div class="pitch"><b class="pv">补齐</b><span class="po">空白参数</span><i aria-hidden="true">→</i><span class="pr">明细表不再一格格空白</span></div>
-    <p>给明细表要用到的文字参数里的空值统一补上「—」（或你指定的文字），出表时不再出现一格格空白；也可以反过来把「—」清回空值。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
   </a>
   <a class="pc" href="/plugins/sheet-print">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">印</span>
@@ -1943,13 +2013,6 @@
     <p>把风口（风道末端）的标高<em class="hv">批量</em><em class="hv">对齐</em>到它正上方吊顶的底面，吊顶在本模型或链接的建筑模型里都行；吊顶改了高度后再跑一次就跟上。</p>
     <div class="meta"><span class="tag how" title="点一下按钮就执行，不用先选">一键</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
   </a>
-  <a class="pc" href="/plugins/door-rooms">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">门</span>
-      <h3>门两侧房间写入<small>door-rooms</small></h3></div>
-    <div class="pitch"><b class="pv">写入</b><span class="po">门两侧房间</span><i aria-hidden="true">→</i><span class="pr">门表直接显示门通向哪两个房间</span></div>
-    <p>把每樘门通向的两个房间（从哪个房间、到哪个房间）写进门的文字参数，门表里直接能看到「101 办公室 → 102 走廊」，不用一张张对平面图。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
-  </a>
   <a class="pc" href="/plugins/scope-box-audit">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#A78BFA,#A78BFA99);border-color:#A78BFA88;color:#fff;font-weight:800">框</span>
       <h3>范围框使用情况<small>scope-box-audit</small></h3></div>
@@ -1963,13 +2026,6 @@
     <div class="pitch"><b class="pv">设置</b><span class="po">风管、水管类型的管件族</span><i aria-hidden="true">→</i><span class="pr">画管自动用对的弯头三通</span></div>
     <p><em class="hv">批量</em><em class="hv">设置</em><em class="ho">风管</em>/水管类型的布管系统配置：弯头、三通/接头、四通、变径、天圆地方、直通、管帽用哪个管件族，可按族名自动配、逐项挑或从一个类型复制。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
-  </a>
-  <a class="pc" href="/plugins/assembly-auto">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">部</span>
-      <h3>部件自动生成标注<small>assembly-auto</small></h3></div>
-    <div class="pitch"><b class="pv">生成</b><span class="po">部件、部件视图和图纸</span><i aria-hidden="true">→</i><span class="pr">自动放好标记和尺寸</span></div>
-    <p>选中构件，按相连管线、按参数值或整体自动合成<em class="ho">部件</em>，并一次<em class="hv">生成</em>部件三维图、正/顶/侧立面详图、零件明细表和部件图纸，详图里自动放标记、拉总尺寸和逐段尺寸。</p>
-    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸与导出</span></div>
   </a>
   <a class="pc" href="/plugins/well-round">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#818CF8,#818CF899);border-color:#818CF888;color:#fff;font-weight:800">圆</span>
@@ -2048,26 +2104,12 @@
     <p>收到合作方的新版模型，不知道改了哪里？先给旧模型拍一个「快照」（保存为 .json 文件），打开新模型后再「<em class="hv">对比</em>」。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">模型检查与清理</span></div>
   </a>
-  <a class="pc" href="/plugins/param-combine">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">组</span>
-      <h3>参数组合填写<small>param-combine</small></h3></div>
-    <div class="pitch"><b class="pv">拼接</b><span class="po">多个参数</span><i aria-hidden="true">→</i><span class="pr">按模板写进编号或注释</span></div>
-    <p>用一个模板把几个参数拼起来，写进目标参数，例如「{标高}-{类型名称}-{标记}」→ <em class="hv">编号</em>/注释。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
-  </a>
   <a class="pc" href="/plugins/param-lookup">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">对</span>
       <h3>对照表填参数<small>param-lookup</small></h3></div>
     <div class="pitch"><b class="pv">按表填写</b><span class="po">构件参数</span><i aria-hidden="true">→</i><span class="pr">A 参数是什么值，B 参数就填什么</span></div>
     <p>按对照表<em class="hv">批量</em>填参数：A 参数是什么值，B 参数就填什么。比如「类型名称 → 材料编码」「系统类型 → 管道颜色」。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
-  </a>
-  <a class="pc" href="/plugins/select-by-value">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">筛</span>
-      <h3>按参数值筛选选择<small>select-by-value</small></h3></div>
-    <div class="pitch"><b class="pv">选中</b><span class="po">符合条件的构件</span><i aria-hidden="true">→</i><span class="pr">按包含、等于、大于等条件一键选择</span></div>
-    <p>按条件<em class="hv">选中</em>构件：选类别和参数，再写条件，例如「包含 消防」「= 1F」「&gt; 2400」「为空」。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
   </a>
   <a class="pc" href="/plugins/dup-instances">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#A78BFA,#A78BFA99);border-color:#A78BFA88;color:#fff;font-weight:800">叠</span>
@@ -2153,13 +2195,6 @@
     <p>读 Navisworks Clash Detective <em class="hv">导出</em>的 XML 报告，在 Revit 里按构件 ID 定位碰撞双方：每个碰撞自动建剖面框三维视图并标色，一键跳转选中，导出带族类型、楼层、系统的碰撞清单。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">协同与对接</span></div>
   </a>
-  <a class="pc" href="/plugins/text-replace">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#E879F9,#E879F999);border-color:#E879F988;color:#fff;font-weight:800">替</span>
-      <h3>文字批量查找替换<small>text-replace</small></h3></div>
-    <div class="pitch"><b class="pv">替换</b><span class="po">文字注释</span><i aria-hidden="true">→</i><span class="pr">项目名、规范号、错别字一次改完</span></div>
-    <p>在<em class="ho">文字注释</em>里<em class="hv">批量</em>查找<em class="hv">替换</em>：当前视图、选中的文字，或整个项目（含图纸上的）。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">标注与标记</span></div>
-  </a>
   <a class="pc" href="/plugins/filter-copy">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">滤</span>
       <h3>视图过滤器复制<small>filter-copy</small></h3></div>
@@ -2216,33 +2251,12 @@
     <p>把房间按边界和高度拉伸成三维体块（DirectShape，类别为「常规模型」），可按房间名称或部门自动上色。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
   </a>
-  <a class="pc" href="/plugins/lpd-calc">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#14B8A6,#14B8A699);border-color:#14B8A688;color:#fff;font-weight:800">照</span>
-      <h3>照明功率密度计算<small>lpd-calc</small></h3></div>
-    <div class="pitch"><b class="pv">计算</b><span class="po">照明功率密度</span><i aria-hidden="true">→</i><span class="pr">超标房间一键找出</span></div>
-    <p>按房间（或空间）汇总灯具功率，算出<em class="ho">照明功率密度</em> LPD（W/m²），和限值比较，超标的标出来。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
-  </a>
   <a class="pc" href="/plugins/workset-check">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#A78BFA,#A78BFA99);border-color:#A78BFA88;color:#fff;font-weight:800">集</span>
       <h3>工作集归属检查<small>workset-check</small></h3></div>
     <div class="pitch"><b class="pv">检查</b><span class="po">工作集归属</span><i aria-hidden="true">→</i><span class="pr">链接、轴网标高放错工作集一键归位</span></div>
     <p><em class="hv">检查</em>协同模型里构件是否放在了正确的工作集：CAD 链接/<em class="hv">导入</em>、轴网标高、Revit 链接、范围框和参照平面各归一个指定工作集，并找出误放在这些专用工作集里的普通模型构件。</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">模型检查与清理</span></div>
-  </a>
-  <a class="pc" href="/plugins/space-from-rooms">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#14B8A6,#14B8A699);border-color:#14B8A688;color:#fff;font-weight:800">间</span>
-      <h3>按链接房间建空间<small>space-from-rooms</small></h3></div>
-    <div class="pitch"><b class="pv">创建</b><span class="po">机电空间</span><i aria-hidden="true">→</i><span class="pr">按建筑房间自动建好并带上名称编号</span></div>
-    <p>机电模型里按链接的建筑模型房间自动<em class="hv">创建</em>「空间」，并把房间的名称、<em class="hv">编号</em>（以及你选的其他参数）写到空间上。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
-  </a>
-  <a class="pc" href="/plugins/door-swing">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB923C,#FB923C99);border-color:#FB923C88;color:#fff;font-weight:800">门</span>
-      <h3>门开启方向填写<small>door-swing</small></h3></div>
-    <div class="pitch"><b class="pv">填写</b><span class="po">门开启方向</span><i aria-hidden="true">→</i><span class="pr">门窗表直接有左开右开</span></div>
-    <p>按门在模型里的实际朝向和翻转状态，判断左开还是右开，写进门的一个文字参数（如「开启方向」），门窗表直接可用。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">参数与族</span></div>
   </a>
   <a class="pc" href="/plugins/datum-tidy">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">轴</span>
@@ -2258,26 +2272,12 @@
     <p>清掉视图里「<em class="hv">替换</em>视图中的图形」留下的颜色、线型、填充、半色调等：</p>
     <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
   </a>
-  <a class="pc" href="/plugins/filter-by-value">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">建</span>
-      <h3>按参数值批量建过滤器<small>filter-by-value</small></h3></div>
-    <div class="pitch"><b class="pv">生成</b><span class="po">视图过滤器</span><i aria-hidden="true">→</i><span class="pr">每个参数值一个过滤器并配色</span></div>
-    <p>选类别和参数，为当前视图里出现的每个参数值各建一个<em class="ho">视图过滤器</em>（名称自动<em class="hv">生成</em>，如「系统类型=给水」），加到当前视图并自动配色（投影线 + 实体填充）。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
-  </a>
   <a class="pc" href="/plugins/match-elevation">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#14B8A6,#14B8A699);border-color:#14B8A688;color:#fff;font-weight:800">平</span>
       <h3>管线标高对齐<small>match-elevation</small></h3></div>
     <div class="pitch"><b class="pv">对齐</b><span class="po">管线标高</span><i aria-hidden="true">→</i><span class="pr">一排管线中心、顶或底对齐</span></div>
     <p>先点一根「基准」管道 / 风管 / 桥架 / 线管，再选要<em class="hv">对齐</em>的管线，把它们的中心、顶或底对齐到基准的同一高度（水平管段）。</p>
     <div class="meta"><span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
-  </a>
-  <a class="pc" href="/plugins/views-by-workset">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">视</span>
-      <h3>按工作集建三维视图<small>views-by-workset</small></h3></div>
-    <div class="pitch"><b class="pv">生成</b><span class="po">工作集三维视图</span><i aria-hidden="true">→</i><span class="pr">每个工作集一个视图，只显示自己</span></div>
-    <p>为每个用户工作集建一个三维视图，视图名就是工作集名，视图里只显示这个工作集的构件（其他工作集设为隐藏）。</p>
-    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">视图与显示</span></div>
   </a>
   <a class="pc" href="/plugins/highlight-sel">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">亮</span>

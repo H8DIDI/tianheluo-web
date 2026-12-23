@@ -1680,11 +1680,11 @@
         "可按类别筛选",
         "写入前检查非法字符和重名"
       ],
-      "version": "0.1.2",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "8 KB",
+      "size": "22 KB",
       "status": "beta",
-      "sha256": "6677f931c259ffed0816532e8f952f25a55c585c1757f86d5db916a825adda64",
+      "sha256": "08e4feb38852f7bd607c289ad1e756f0c5cd7fa786709b899ed2f4f3f4107f7b",
       "hostApi": 1,
       "date": "2026-12-23",
       "maturity": "beta",
@@ -1695,7 +1695,7 @@
       "license": "",
       "homepage": "",
       "download": "/api/dl/r2020-family-rename",
-      "file": "/dl/r2020/family-rename_0.1.2.thlp",
+      "file": "/dl/r2020/family-rename_0.2.0.thlp",
       "pitch": {
         "verb": "批量",
         "obj": "族名与类型名",
@@ -2049,15 +2049,18 @@
         "{参数名} 模板，支持类型名称、族名称、ID",
         "{名:03} 数字补零",
         "空字段可跳过",
-        "写入前预览"
+        "写入前预览",
+        "{序号} 自动编号，起始号可设",
+        "目标参数已有内容时可覆盖、跳过、接在前面或后面",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
+      "size": "20 KB",
       "status": "beta",
-      "sha256": "bcd3d9cabb071d084181cfd3ed794911acd7f4af1efeec5a6dae394faa69deed",
+      "sha256": "57499a0aee9c8332a2b38bad540f63c954849827d5a87480c162bd58f26f98b7",
       "hostApi": 1,
-      "date": "2026-12-18",
+      "date": "2026-12-23",
       "maturity": "beta",
       "glyph": "组",
       "color": "",
@@ -2066,7 +2069,7 @@
       "license": "",
       "homepage": "",
       "download": "/api/dl/r2020-param-combine",
-      "file": "/dl/r2020/param-combine_0.1.1.thlp",
+      "file": "/dl/r2020/param-combine_0.2.0.thlp",
       "pitch": {
         "verb": "拼接",
         "obj": "多个参数",
@@ -2123,15 +2126,18 @@
         "12 种条件：包含、等于、大于、为空等",
         "数字按显示值比较（如 2400 mm）",
         "可多选类别",
-        "当前视图或整个模型"
+        "当前视图或整个模型",
+        "最多三条条件一起用，可选都满足或任意一条",
+        "结果可加进或移出现在的选择，也能临时隔离",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
+      "size": "19 KB",
       "status": "beta",
-      "sha256": "00e8b6c58327e83fd9001b9031deceaca5bd3c15fc59dd42b1f2530b5eb22b62",
+      "sha256": "0a3027236bd0e0aa8b1fab6b9dd5188a21ad0e04b140c02d7ecd47bb08208e6f",
       "hostApi": 1,
-      "date": "2026-12-18",
+      "date": "2026-12-23",
       "maturity": "beta",
       "glyph": "筛",
       "color": "",
@@ -2140,7 +2146,7 @@
       "license": "",
       "homepage": "",
       "download": "/api/dl/r2020-select-by-value",
-      "file": "/dl/r2020/select-by-value_0.1.1.thlp",
+      "file": "/dl/r2020/select-by-value_0.2.0.thlp",
       "pitch": {
         "verb": "选中",
         "obj": "符合条件的构件",
@@ -4042,7 +4048,9 @@
         "当前视图、选中或整个项目",
         "区分 / 不区分大小写、整段匹配",
         "替换前预览",
-        "留空可删除指定文字"
+        "留空可删除指定文字",
+        "一次替换多组：一行一组写「旧=新」",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -4060,13 +4068,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "76e1d23baff42a11b2aa869f9bac3fc212497ff7a67a3306c3a56d60252b5ec5",
-      "date": "2026-12-18",
+      "size": "19 KB",
+      "sha256": "fbe30269c543e9911e11d2dcfa7f6019c6671bc5bf1aafd2c09a5f2c1dbb173d",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-text-replace",
-      "file": "/dl/r2020/text-replace_0.1.0.thlp"
+      "file": "/dl/r2020/text-replace_0.2.0.thlp"
     },
     {
       "id": "filter-copy",
@@ -4489,7 +4497,9 @@
         "按房间或空间汇总灯具功率",
         "限值可按房间名关键字设置",
         "导出 CSV",
-        "超标房间一键选中"
+        "超标房间一键选中",
+        "功率可乘系数，接近限值的也能提醒，阶段可选",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -4507,13 +4517,13 @@
         "how": "对话框",
         "safe": "只读"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "6 KB",
-      "sha256": "fcf97952a5e82fa6fe5f0bca7e97d5b330ceedc4714b9bda887ded9f80e15789",
-      "date": "2026-12-18",
+      "size": "20 KB",
+      "sha256": "b9cfdec635824cadb1de3318150af66c70ee2a55a833bb4b20aca274abc6665e",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-lpd-calc",
-      "file": "/dl/r2020/lpd-calc_0.1.0.thlp"
+      "file": "/dl/r2020/lpd-calc_0.2.0.thlp"
     },
     {
       "id": "workset-check",
@@ -4563,7 +4573,9 @@
         "按链接房间位置创建空间",
         "名称、编号自动带过去",
         "自定义参数映射",
-        "已有空间只更新不重复建"
+        "已有空间只更新不重复建",
+        "空间编号加前缀，小房间和指定名称可跳过，阶段可选",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -4581,13 +4593,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "bdd60fcbcaabccfcf03893d49715eb80727b1647b483bf5f4f7d2019e0aea8f1",
-      "date": "2026-12-18",
+      "size": "19 KB",
+      "sha256": "1603567e9ec7bc1a65d117c7d080cbf940323072899ef02ececafc4ce2532ced",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-space-from-rooms",
-      "file": "/dl/r2020/space-from-rooms_0.1.0.thlp"
+      "file": "/dl/r2020/space-from-rooms_0.2.0.thlp"
     },
     {
       "id": "door-swing",
@@ -4600,7 +4612,10 @@
         "按翻转状态判断左开右开",
         "左右文字可自定义",
         "只改值不同的门",
-        "选中或当前视图"
+        "选中或当前视图",
+        "默认开启方向相反的族可以单独列出来",
+        "选中的门、当前视图、整个模型三种范围",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -4618,13 +4633,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "4aac1a0704fe4f1beb1d194cc6807b513d1d9d7d7ae757c0a881a7ab331b6bc5",
-      "date": "2026-12-18",
+      "size": "19 KB",
+      "sha256": "6e62bc7ca9a9fa4d3fc1edf27a9d3a97738163453ef8a4362f4300e4a09f6cab",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-door-swing",
-      "file": "/dl/r2020/door-swing_0.1.0.thlp"
+      "file": "/dl/r2020/door-swing_0.2.0.thlp"
     },
     {
       "id": "datum-tidy",
@@ -4711,7 +4726,9 @@
         "一值一个过滤器，名称自动生成",
         "自动配色（线 + 实体填充）",
         "同名过滤器直接复用",
-        "新画的构件也会自动着色"
+        "新画的构件也会自动着色",
+        "上色方式、透明度、线宽、剖切面可设，视图里已有的过滤器可以不改色",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -4729,13 +4746,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "6 KB",
-      "sha256": "1bf415ace48ad7af3d3308e274351d444de053ea1009dd4a19bc8e5e19851dcd",
-      "date": "2026-12-18",
+      "size": "20 KB",
+      "sha256": "8815440095b7285a1cdd93cfe2fe9c58a7fd3b736feba0fb9bdd06a0ec7daaaa",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-filter-by-value",
-      "file": "/dl/r2020/filter-by-value_0.1.0.thlp"
+      "file": "/dl/r2020/filter-by-value_0.2.0.thlp"
     },
     {
       "id": "match-elevation",
@@ -4785,7 +4802,10 @@
         "一个工作集一个三维视图",
         "只显示本工作集",
         "同名视图更新不重复建",
-        "视图名前缀可自定义"
+        "视图名前缀可自定义",
+        "详细程度、视觉样式可设，轴网这类工作集可以在每个视图里都显示",
+        "剖切框可收到工作集的范围",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -4803,13 +4823,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "b960f3f5d66a35557cba856f84e12e4eba5648328d93a8ea298b54e180b8898a",
-      "date": "2026-12-18",
+      "size": "19 KB",
+      "sha256": "6cc17cdf28bca29b4994bcb1eaafc082f4f2b945445898a2ea77892b5b464c7f",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-views-by-workset",
-      "file": "/dl/r2020/views-by-workset_0.1.0.thlp"
+      "file": "/dl/r2020/views-by-workset_0.2.0.thlp"
     },
     {
       "id": "highlight-sel",
@@ -4933,7 +4953,9 @@
         "关键字识别饰面墙",
         "自动找贴合的结构墙",
         "任意参数可带过去",
-        "只写有变化的"
+        "只写有变化的",
+        "贴合误差、饰面墙最大厚度可设，写入内容可加前缀",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -4951,13 +4973,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "6 KB",
-      "sha256": "eac2b874dd2f8b83f55fd913d40e8fd233365a2da7712676f2f8bab2e6c7d632",
-      "date": "2026-12-19",
+      "size": "20 KB",
+      "sha256": "e4ad5e05f13da81e98d013f8b8c559993e57334dac6dc6a897daef5ba2b60b72",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-finish-base",
-      "file": "/dl/r2020/finish-base_0.1.0.thlp"
+      "file": "/dl/r2020/finish-base_0.2.0.thlp"
     },
     {
       "id": "qty-fill",
@@ -5007,7 +5029,9 @@
         "只改空值",
         "占位符可自定义",
         "可反向清回空值",
-        "多类别多参数一次处理"
+        "多类别多参数一次处理",
+        "范围可选整个模型、当前视图或选中的构件，类型参数也能处理",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -5025,13 +5049,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "fee674c800da87863bad044490e47f4cec54934acbf7e6d264e319da26c608cb",
-      "date": "2026-12-19",
+      "size": "19 KB",
+      "sha256": "1aed709b63030f691aa4e2935b4f2b1b26054e0598380a3435fe47ce1bca26bc",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-fill-blank",
-      "file": "/dl/r2020/fill-blank_0.1.1.thlp"
+      "file": "/dl/r2020/fill-blank_0.2.0.thlp"
     },
     {
       "id": "sheet-print",
@@ -5118,7 +5142,9 @@
         "从/到房间分开写或合写成 A → B",
         "编号、名称、编号+名称三种写法",
         "没有房间的一侧写「室外」",
-        "只写有变化的"
+        "只写有变化的",
+        "可只处理选中的门，已有内容的可以不动，合写的分隔符可改",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -5136,13 +5162,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "6eefc90b3b7208efb0ffba897ea7afdfcce971055a6c4c7e83ba5771a04856d3",
-      "date": "2026-12-19",
+      "size": "19 KB",
+      "sha256": "8cabf31e1a1199436bf8ed345f62ba373a3a490f2257f40021919e814b7fbee1",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-door-rooms",
-      "file": "/dl/r2020/door-rooms_0.1.0.thlp"
+      "file": "/dl/r2020/door-rooms_0.2.0.thlp"
     },
     {
       "id": "scope-box-audit",
@@ -5306,7 +5332,9 @@
         "按标记等参数值分组，自动命名",
         "一次出三维图、三向详图、零件表、图纸",
         "详图自动标记 + 总尺寸 + 逐段尺寸",
-        "已有部件也能补出图"
+        "已有部件也能补出图",
+        "分组参数、比例、最少构件数、生成哪些内容都在一个窗口里设",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -5324,13 +5352,13 @@
         "how": "先选中",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "10 KB",
-      "sha256": "1801a5fd5a604abaa5aabfd50eea1c772899da00b14f190d59dea4cd8ba0f81e",
-      "date": "2026-12-19",
+      "size": "24 KB",
+      "sha256": "b2983b75020cad9c3c3c2ba69d72874da019a75f8fc2a050024b5a32a4586871",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-assembly-auto",
-      "file": "/dl/r2020/assembly-auto_0.1.0.thlp"
+      "file": "/dl/r2020/assembly-auto_0.2.0.thlp"
     },
     {
       "id": "mep-arrange",
@@ -5457,7 +5485,9 @@
         "花括号模板，任意实例/类型参数",
         "{房间编号} {房间名称} 自动取设备所在房间",
         "多台设备取值用「/」并列",
-        "空值不留多余分隔符"
+        "空值不留多余分隔符",
+        "并列符号、名称长度可设，可以只填还没有名称的回路",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -5475,13 +5505,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "9bbf05a20e055d555525a3b4c066807ce547b613d0be82a871b7e8146b57ac29",
-      "date": "2026-12-20",
+      "size": "19 KB",
+      "sha256": "e560022dac22dec4eebe5950fc56a9f09becb86cdb4e04c9f344567ed001f69e",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-circuit-name",
-      "file": "/dl/r2020/circuit-name_0.1.0.thlp"
+      "file": "/dl/r2020/circuit-name_0.2.0.thlp"
     },
     {
       "id": "schedule-headers",
@@ -5494,7 +5524,9 @@
         "查找替换",
         "对照表 txt 批量改（= , 制表符都认）",
         "一键恢复成参数原名",
-        "多张表一起改"
+        "多张表一起改",
+        "一次写多组「旧=新」，也能加前缀后缀，隐藏的列可以跳过",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -5512,13 +5544,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "a33da03827a328ee563fd2e76c3152dacbddf614d93cbeb67cee49f12224f4ce",
-      "date": "2026-12-20",
+      "size": "19 KB",
+      "sha256": "c9aaa8311f658b8a5f1ea9a537cace7e7a853bbc0e7b81375c463c25d5e3a05b",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-schedule-headers",
-      "file": "/dl/r2020/schedule-headers_0.1.0.thlp"
+      "file": "/dl/r2020/schedule-headers_0.2.0.thlp"
     },
     {
       "id": "cad-audit",
@@ -6172,7 +6204,10 @@
         "只改最后一个数字",
         "保留补零位数（09→10）",
         "按从上到下、从左到右顺序递增",
-        "步长可为负数"
+        "步长可为负数",
+        "从起始号开始按位置重新编号",
+        "先上下还是先左右、同一行的偏差、改第几个数字都能设",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -6190,13 +6225,13 @@
         "how": "先选中",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "5 KB",
-      "sha256": "63e4682770bc59fd42e1d32986590e70cfbb969d86795604d00d0794b1f040b0",
-      "date": "2026-12-21",
+      "size": "19 KB",
+      "sha256": "9a476d89313b74dce9bb29172d5d8e8e2a819799e6654b78e9df36c8e97a7605",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-text-increment",
-      "file": "/dl/r2020/text-increment_0.1.0.thlp"
+      "file": "/dl/r2020/text-increment_0.2.0.thlp"
     },
     {
       "id": "dwg-layers",
@@ -6246,7 +6281,9 @@
         "半色调开 / 关",
         "表面透明度 0–100",
         "一键恢复",
-        "保留已有颜色线型替换"
+        "保留已有颜色线型替换",
+        "投影线宽一起改，也能连同类型的其他构件一起处理",
+        "参数集中在一个窗口里填，记住上次的设置，还能存成方案发给同事"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -6264,13 +6301,13 @@
         "how": "先选中",
         "safe": "可撤销"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "4 KB",
-      "sha256": "91e45d121c10e304d4d6716d0f8d8705c9c0ca03bca50ef316c290a97f13b37e",
-      "date": "2026-12-22",
+      "size": "19 KB",
+      "sha256": "408167315aa557ba9accd8451190ca2672ff748d2ed3cf075b3a97c2cd7945ee",
+      "date": "2026-12-23",
       "download": "/api/dl/r2020-halftone-sel",
-      "file": "/dl/r2020/halftone-sel_0.1.0.thlp"
+      "file": "/dl/r2020/halftone-sel_0.2.0.thlp"
     },
     {
       "id": "room-callouts",
@@ -6748,7 +6785,8 @@
         "间距、离墙不超过你填的数，偏远和太近的地方会提醒",
         "自动生成支管、主管、短管、弯头、三通、四通、变径",
         "也能给选中的已有喷头只连管",
-        "链接建筑模型里的房间直接用"
+        "链接建筑模型里的房间直接用",
+        "没有合适的族不用先退出：在窗口里点「载入族…」选自己的 .rfa，载入后直接能用"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -6766,13 +6804,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2026",
-      "size": "22 KB",
-      "sha256": "aeb806828b03a3e5a31096f14a470c27f1afafe972226fd9da916281f8bbadd1",
+      "size": "23 KB",
+      "sha256": "22e2dbfffc3392f6442b0f2ef95f0a30639630472c481d9974b7581e05c8e7bc",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-sprinkler-layout",
-      "file": "/dl/r2020/sprinkler-layout_0.1.1.thlp"
+      "file": "/dl/r2020/sprinkler-layout_0.2.0.thlp"
     },
     {
       "id": "room-finish",
@@ -6823,7 +6861,8 @@
         "过梁按洞宽查表定高，相邻洞口自动连成一根",
         "高墙圈梁优先落在洞顶，兼作过梁",
         "识别已有结构柱和剪力墙，链接模型也算",
-        "生成前先看三维效果，构造柱、圈梁、过梁分颜色显示"
+        "生成前先看三维效果，构造柱、圈梁、过梁分颜色显示",
+        "没有合适的族不用先退出：在窗口里点「载入族…」选自己的 .rfa，载入后直接能用"
       ],
       "status": "beta",
       "hostApi": 1,
@@ -6841,13 +6880,13 @@
         "how": "对话框",
         "safe": "先预览"
       },
-      "version": "0.2.0",
+      "version": "0.3.0",
       "revit": "2018-2026",
-      "size": "30 KB",
-      "sha256": "d1f45e14ac6ee8d85b02bc2538f82ac542bb6152d242218e10b34202d87fbcc7",
+      "size": "31 KB",
+      "sha256": "49fce798f3bdb62ac74e206654c61b8a67977bb08e66f511b89782f6af27eb72",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-infill-frame",
-      "file": "/dl/r2020/infill-frame_0.2.0.thlp"
+      "file": "/dl/r2020/infill-frame_0.3.0.thlp"
     },
     {
       "id": "brick-layout",
@@ -9151,13 +9190,13 @@
       "author": "didi",
       "license": "MIT",
       "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/line-build",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2024",
-      "size": "87 KB",
-      "sha256": "6e06ef276bcab327602b606fa698f79ec94b07a4c60026ae4046e6d5995748b1",
+      "size": "97 KB",
+      "sha256": "9720f44c60afaab426765d19e873ba844aeabf94e3c18f15d8d86426d7aeda8b",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-line-build",
-      "file": "/dl/r2020/line-build_0.1.1.thlp",
+      "file": "/dl/r2020/line-build_0.2.0.thlp",
       "pitch": {
         "verb": "沿线生成",
         "obj": "墙、梁、板、管线",
@@ -9275,13 +9314,13 @@
       "author": "didi",
       "license": "MIT",
       "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/place-batch",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2024",
-      "size": "79 KB",
-      "sha256": "e22828fb90ca1c33bf1bf668915110612022d4d00d979ad7e44f1b19b1dd9e9f",
+      "size": "90 KB",
+      "sha256": "ce38b4f84b9b3b99f0e8d818d68bb7744cb55c9d177950c760fcffcc85d61272",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-place-batch",
-      "file": "/dl/r2020/place-batch_0.1.1.thlp",
+      "file": "/dl/r2020/place-batch_0.2.0.thlp",
       "pitch": {
         "verb": "成批放置",
         "obj": "灯具、风口、家具、设备",
@@ -9771,13 +9810,13 @@
       "author": "didi",
       "license": "MIT",
       "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/fitting-insert",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "revit": "2018-2024",
-      "size": "74 KB",
-      "sha256": "49b000cfaeda0b1ae2ccbde2fff5dbcfe352f08101eb24e9ded08eb97318bae4",
+      "size": "85 KB",
+      "sha256": "60b9b2d36a7b572ec0d32665de405a2deeb9f4cb48c1bcd5378edc218a664097",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-fitting-insert",
-      "file": "/dl/r2020/fitting-insert_0.1.1.thlp",
+      "file": "/dl/r2020/fitting-insert_0.2.0.thlp",
       "pitch": {
         "verb": "批量插入",
         "obj": "阀门、防火阀、伸缩节",
@@ -10112,13 +10151,13 @@
       "author": "didi",
       "license": "MIT",
       "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/truss-build",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "revit": "2018-2024",
-      "size": "74 KB",
-      "sha256": "d14a0653df7ccc8793549a5d78f5bb27f8c920a6b53ea85509525c506d74f27f",
+      "size": "85 KB",
+      "sha256": "6daf1610b4b888c2c5627d210a687d58362f7fb5f3f1ebdca82278c7db0db9ce",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-truss-build",
-      "file": "/dl/r2020/truss-build_0.2.0.thlp",
+      "file": "/dl/r2020/truss-build_0.3.0.thlp",
       "pitch": {
         "verb": "沿线生成",
         "obj": "钢桁架和屋架",
@@ -10524,13 +10563,13 @@
       "author": "didi",
       "license": "MIT",
       "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/lux-calc",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2024",
-      "size": "81 KB",
-      "sha256": "847a07a5bb364467520f7afc2ac260468460a36e1ec9010cac836d104c6ebfe2",
+      "size": "86 KB",
+      "sha256": "07b5da30a7cedeb13ad7202cfd1254c84adb55028bfde3d022763af13f328515",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-lux-calc",
-      "file": "/dl/r2020/lux-calc_0.1.0.thlp",
+      "file": "/dl/r2020/lux-calc_0.2.0.thlp",
       "pitch": {
         "verb": "核算",
         "obj": "房间照度",
@@ -11361,13 +11400,13 @@
       "author": "didi",
       "license": "MIT",
       "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/plan-gen",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2024",
-      "size": "83 KB",
-      "sha256": "a4ea6a46a1882123cd3763e5379da328eedc2f4880656c70c5363d04c2d66261",
+      "size": "86 KB",
+      "sha256": "67fe398a50f8ddb216abed4e03daea979fab5a804398fe5f49764abb6101cef6",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-plan-gen",
-      "file": "/dl/r2020/plan-gen_0.1.0.thlp",
+      "file": "/dl/r2020/plan-gen_0.2.0.thlp",
       "pitch": {
         "verb": "生成",
         "obj": "方案平面",
@@ -11392,13 +11431,13 @@
       "author": "didi",
       "license": "MIT",
       "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/parking-gen",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "revit": "2018-2024",
-      "size": "86 KB",
-      "sha256": "36d620db06d744d9b28639010dd10f83861a71c46083dcd741135dc44f514671",
+      "size": "88 KB",
+      "sha256": "4cb5a29b4cd4c8dca95851465802901366bdb2851a48de458a00bfcb76aafe85",
       "date": "2026-12-23",
       "download": "/api/dl/r2020-parking-gen",
-      "file": "/dl/r2020/parking-gen_0.1.0.thlp",
+      "file": "/dl/r2020/parking-gen_0.2.0.thlp",
       "pitch": {
         "verb": "排布",
         "obj": "停车位",

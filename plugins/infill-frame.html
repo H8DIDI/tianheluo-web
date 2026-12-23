@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "二次结构布置", "alternateName": "infill-frame", "description": "给砌体填充墙批量布置二次结构：构造柱、过梁、圈梁（水平系梁），并统计混凝土量。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/infill-frame", "applicationCategory": "DesignApplication", "applicationSubCategory": "砌体与装修", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.2.0", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "二次结构布置", "item": "https://tianheluo.com/plugins/infill-frame"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "二次结构布置", "alternateName": "infill-frame", "description": "给砌体填充墙批量布置二次结构：构造柱、过梁、圈梁（水平系梁），并统计混凝土量。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/infill-frame", "applicationCategory": "DesignApplication", "applicationSubCategory": "砌体与装修", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.3.0", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "二次结构布置", "item": "https://tianheluo.com/plugins/infill-frame"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -48,8 +48,8 @@
 
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">填充墙的构造柱、过梁、圈梁要一道墙一道墙看长度、高度和洞口，手工建容易漏，也容易和已有结构柱重复。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>打开楼层平面，或先选中要处理的填充墙，运行插件。</li><li>勾选墙类型，选柱、梁用的族，核对间距、尺寸和过梁表。</li><li>点「计算并预览」，看每道墙的构件数、混凝土量和需要人工处理的备注。</li><li>确认后生成；规则改了重新运行，会替换上次生成的二次结构。</li></ol></div>
-      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\infill-frame.log 发回来。</li><li>新建结构柱和结构梁（注释写有「THL二次结构」），并让它们扣减填充墙。</li><li>默认规则是常见做法，不代替设计：出图前请对照本项目的结构说明和图集。不配钢筋。</li><li>项目里要先有能用 b、h（或宽度、高度）改截面的混凝土矩形柱和矩形梁族；弧形墙不处理。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>墙端、转角、丁字交接、大洞口边、超长墙中间自动加构造柱</li><li>过梁按洞宽查表定高，相邻洞口自动连成一根</li><li>高墙圈梁优先落在洞顶，兼作过梁</li><li>识别已有结构柱和剪力墙，链接模型也算</li><li>生成前先看三维效果，构造柱、圈梁、过梁分颜色显示</li></ul></div>
+      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\infill-frame.log 发回来。</li><li>新建结构柱和结构梁（注释写有「THL二次结构」），并让它们扣减填充墙。</li><li>默认规则是常见做法，不代替设计：出图前请对照本项目的结构说明和图集。不配钢筋。</li><li>柱、梁要用能靠 b、h（或宽度、高度）改截面的矩形族；弧形墙不处理。</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>墙端、转角、丁字交接、大洞口边、超长墙中间自动加构造柱</li><li>过梁按洞宽查表定高，相邻洞口自动连成一根</li><li>高墙圈梁优先落在洞顶，兼作过梁</li><li>识别已有结构柱和剪力墙，链接模型也算</li><li>生成前先看三维效果，构造柱、圈梁、过梁分颜色显示</li><li>没有合适的族不用先退出：在窗口里点「载入族…」选自己的 .rfa，载入后直接能用</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.2.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>30 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
+      <dt>版本</dt><dd>0.3.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>31 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
       <dt>下载</dt><dd><span data-dl="infill-frame">暂无</span></dd>
       
       </dl>
