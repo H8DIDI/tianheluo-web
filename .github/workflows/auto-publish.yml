@@ -27,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main            # 排队等上一轮时，默认会取排队那一刻的旧版本，推送就冲突
           path: site
       - uses: actions/checkout@v4
         with:
