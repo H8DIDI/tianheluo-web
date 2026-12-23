@@ -1,16 +1,6 @@
 {
-  "version": "0.2.0",
-  "released": "2026-12-22",
-  "notes": "宿主 0.2.0：插件中心支持拼音、首字母和错字搜索，可按分类筛选，商店秒开；功能区按分类分面板，插件多了收进「更多」；更新出问题可以退回上一版（命令 THLROLLBACK）；单个插件出错不影响 AutoCAD 和其它插件。已装插件和设置保留。",
-  "assets": {
-    "acad": {
-      "url": "/dl/acad/THL-Acad-Host_0.2.0.zip",
-      "file": "/dl/acad/THL-Acad-Host_0.2.0.zip",
-      "sha256": "3a9b0ee6e11a9344473f3f7c95f55d04d03301c1b60b902ca8e9973cf9081ace",
-      "size": 700441
-    }
-  },
-  "installer": {
-    "file": "/dl/acad/THL-AutoCAD-Setup_0.2.0.zip"
-  }
+  "version": "0.1.0",
+  "released": "2026-12-19",
+  "notes": "AutoCAD 宿主暂不开放下载。",
+  "assets": {}
 }
