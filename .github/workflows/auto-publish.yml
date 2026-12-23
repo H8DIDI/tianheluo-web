@@ -7,6 +7,9 @@ name: auto-publish
 #   - AutoCAD 插件（"acad"）：NuGet 上的 AutoCAD.NET 编 net48（2018~2024）和 net8（2025+），写进 pluginsacad.json（tools/ci_publish_acad.py）。
 #   - C# 插件（"dotnet"）：用 NuGet 上的 RevitAPI 编两份——net472 给 2018~2024、net8 给 2025/2026，
 #     上架前逐条核对 DLL 引用的 Revit 接口在各年份都在（tools/ci_publish_dotnet.py）。
+# 插件有两个来源：公开仓库 tianheluo-core（老插件、共用代码和上架脚本），私有仓库 tianheluo-plugins（2026-12-23 起的新插件，不公开源码）。
+# 读私有仓库要仓库密钥 PLUGINS_REPO_TOKEN（只读 tianheluo-plugins 的细粒度令牌）。没配、过期或拼不上时只跳过新插件，老插件照常上架。
+# 本仓库的运行日志是公开的：不要在这里打印私有仓库的代码。
 # 需要仓库密钥 THL_SIGN_KEY：内容是本机 %USERPROFILE%\.tianheluo\plugin-signing-key.pem 的全文。
 # 私钥和宿主内置公钥对不上时脚本会直接停止，不会上架装不上的包。
 on:
@@ -24,6 +27,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      HAS_PLUGINS_TOKEN: ${{ secrets.PLUGINS_REPO_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +39,17 @@ jobs:
           repository: H8DIDI/tianheluo-core
           ref: main
           path: core
+      - name: 取私有仓库的新插件
+        id: closed
+        if: env.HAS_PLUGINS_TOKEN == 'true'
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: H8DIDI/tianheluo-plugins
+          ref: main
+          path: closed
+          token: ${{ secrets.PLUGINS_REPO_TOKEN }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -53,6 +69,15 @@ jobs:
         run: |
           python -W ignore tests/test_python_plugins.py
           python -W ignore tests/test_ref_ports.py
+      - name: 把新插件拼进来
+        run: |
+          if [ "$HAS_PLUGINS_TOKEN" != "true" ]; then
+            echo "::notice::没有 PLUGINS_REPO_TOKEN 密钥，这次只上架公开仓库的插件"
+          elif [ "${{ steps.closed.outcome }}" != "success" ]; then
+            echo "::error::读不了 tianheluo-plugins，令牌可能过期了。这次只上架公开仓库的插件"
+          else
+            python closed/tools/join.py core || echo "::error::新插件没拼上，这次只上架公开仓库的插件"
+          fi
       - name: 打包、签名、写商店清单
         id: pub
         env:
