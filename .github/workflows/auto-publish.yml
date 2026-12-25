@@ -32,6 +32,7 @@ jobs:
       HAS_PLUGINS_TOKEN: ${{ secrets.PLUGINS_REPO_TOKEN != '' }}
       HOLD_ACAD: "1"               # 1 = 暂不上架任何 AutoCAD 插件（用户 2026-12-23：先只装本地）；改成 "0" 后只上架 tianheluo-acad-plugins 里 acad_tested 列出的
       HOLD_REVIT: "1"              # 1 = 暂不上架 Revit 插件（用户 2026-12-23 暂停）；改成 "0" 恢复
+      REVIT_ONLY: "link-bar,id-walk,spot-level"   # 暂停期间单独放行的 C# 插件（用户 2026-12-25：做完直接上传）；HOLD_REVIT 改回 "0" 后不起作用
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +45,7 @@ jobs:
           path: core
       - name: 取私有仓库的新插件
         id: closed
-        if: env.HAS_PLUGINS_TOKEN == 'true' && env.HOLD_REVIT != '1'
+        if: env.HAS_PLUGINS_TOKEN == 'true' && (env.HOLD_REVIT != '1' || env.REVIT_ONLY != '')
         continue-on-error: true
         uses: actions/checkout@v4
         with:
@@ -85,7 +86,7 @@ jobs:
           python -W ignore tests/test_python_plugins.py
           python -W ignore tests/test_ref_ports.py
       - name: 把新插件拼进来
-        if: env.HOLD_REVIT != '1'
+        if: env.HOLD_REVIT != '1' || env.REVIT_ONLY != ''
         run: |
           if [ "$HAS_PLUGINS_TOKEN" != "true" ]; then
             echo "::notice::没有 PLUGINS_REPO_TOKEN 密钥，这次只上架公开仓库的插件"
@@ -94,6 +95,17 @@ jobs:
           else
             python closed/tools/join.py core || echo "::error::新插件没拼上，这次只上架公开仓库的插件"
           fi
+      - name: 暂停期间只留放行的 C# 插件
+        if: env.HOLD_REVIT == '1' && env.REVIT_ONLY != ''
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path("core/tools/auto_publish.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          only = os.environ["REVIT_ONLY"].split(",")
+          d["dotnet"] = [i for i in d["dotnet"] if i in only]
+          p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+          PY
       - name: 打包、签名、写商店清单
         if: env.HOLD_REVIT != '1'
         id: pub
@@ -102,7 +114,7 @@ jobs:
           THL_SIGN_KEY: ${{ runner.temp }}/thl.pem
         run: python -W ignore core/tools/ci_publish_python.py
       - name: C# 插件：编译、核对各年份接口、签名、写商店清单
-        if: env.HOLD_REVIT != '1'
+        if: env.HOLD_REVIT != '1' || env.REVIT_ONLY != ''
         id: pubnet
         env:
           THL_SITE_DIR: ${{ github.workspace }}/site
