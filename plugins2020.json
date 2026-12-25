@@ -12506,6 +12506,37 @@
         "how": "对话框",
         "safe": "可撤销"
       }
+    },
+    {
+      "id": "cad-place",
+      "name": "识图布点与开洞",
+      "en": "cad-place",
+      "category": "机电管线",
+      "summary": "读链接进来的 DWG，按图把吊点、支座、预埋件布置到梁底。",
+      "description": "读链接进来的 DWG，按图把吊点、支座、预埋件布置到梁底。\n也能按图在楼板上开洞，旧洞位置或大小变了的直接改过来。\n先出平面预览和清单，确认后才写入。",
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "识",
+      "color": "#0F766E",
+      "tier": "official",
+      "author": "didi",
+      "license": "",
+      "closed": true,
+      "version": "0.1.0",
+      "revit": "2018-2024",
+      "size": "59 KB",
+      "sha256": "fa1abde569b78f13644e0e52a26d8d1fa5e93cda11529ef9f3ee2e991cfc3ceb",
+      "date": "2026-12-24",
+      "download": "/api/dl/r2020-cad-place",
+      "file": "/dl/r2020/cad-place_0.1.0.thlp",
+      "pitch": {
+        "verb": "布置",
+        "obj": "图纸上的吊点和洞口",
+        "result": "梁底的族和楼板洞",
+        "how": "对话框",
+        "safe": "先预览"
+      }
     }
   ],
   "lexicon": {
