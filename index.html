@@ -100,33 +100,12 @@
   <div class="eyebrow reveal">插件商店</div>
   <h2 class="reveal">从这些开始</h2>
   <div class="plist reveal" id="featured" style="margin-top:36px"><!--seo:featured-->
-  <a class="pc" href="/plugins/bank-break">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#FB7185,#FB718599);border-color:#FB718588;color:#fff;font-weight:800">断</span>
-      <h3>排管打断<small>bank-break</small></h3></div>
-    <div class="pitch"><b class="pv">打断</b><span class="po">排管</span><i aria-hidden="true">→</i><span class="pr">两段标高连续、接头对齐</span></div>
-    <p>在一根结构框架<em class="ho">排管</em>上点一个位置把它断成两段，两段标高连续、接头对齐。</p>
-    <div class="meta"><span class="tag how" title="在构件上点要处理的位置">点选</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">井与排管</span></div>
-  </a>
   <a class="pc" href="/plugins/bank-clash">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#F97316,#F9731699);border-color:#F9731688;color:#fff;font-weight:800">撞</span>
       <h3>排管碰撞检查<small>bank-clash</small></h3></div>
     <div class="pitch"><b class="pv">查碰撞</b><span class="po">排管</span><i aria-hidden="true">→</i><span class="pr">碰撞清单，有碰撞的自动选中</span></div>
     <p><em class="hs">只读</em>：选结构框架<em class="ho">排管</em>，用 Revit 自带的实体相交<em class="hv">检查</em>它们碰到了什么，<em class="hv">导出</em>清单，并把有碰撞的选中。</p>
     <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">井与排管</span></div>
-  </a>
-  <a class="pc" href="/plugins/bank-detour">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#34D399,#34D39999);border-color:#34D39988;color:#fff;font-weight:800">绕</span>
-      <h3>排管平面绕行<small>bank-detour</small></h3></div>
-    <div class="pitch"><b class="pv">平面绕行</b><span class="po">排管</span><i aria-hidden="true">→</i><span class="pr">从左/右绕开障碍，两端仍接原井</span></div>
-    <p>选结构框架做的<em class="ho">排管</em>，从障碍左边或右边<em class="hv">绕过去</em>，用斜线接回；两端仍接原来的井。一束平行的排管用同一个平移量一起绕，保持互相平行。</p>
-    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-rs" title="可还原：配套的「还原」插件能接回原样">可还原</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">井与排管</span></div>
-  </a>
-  <a class="pc" href="/plugins/bank-hop">
-    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#38BDF8,#38BDF899);border-color:#38BDF888;color:#fff;font-weight:800">翻</span>
-      <h3>排管过障翻弯<small>bank-hop</small></h3></div>
-    <div class="pitch"><b class="pv">翻弯</b><span class="po">排管</span><i aria-hidden="true">→</i><span class="pr">从障碍上/下翻过，平面不动</span></div>
-    <p>选结构框架做的<em class="ho">排管</em>，碰到障碍时从上面或下面<em class="hv">翻过去</em>：先坡下去或坡上来，中间一段平着过，再坡回来。两端仍接原来的井，<em class="hs">不改平面</em>，标高取 0.1 m 一档。</p>
-    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-rs" title="可还原：配套的「还原」插件能接回原样">可还原</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">井与排管</span></div>
   </a>
   <a class="pc" href="/plugins/bank-restore">
     <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#94A3B8,#94A3B899);border-color:#94A3B888;color:#fff;font-weight:800">还</span>
@@ -183,6 +162,27 @@
     <div class="pitch"><b class="pv">参数化</b><span class="po">族尺寸</span><i aria-hidden="true">→</i><span class="pr">写死的尺寸一次变成参数尺寸</span></div>
     <p>在族编辑器里把写死的尺寸一次变成带参数的尺寸，逐个类型核对生效，避免载入项目后绑定错乱。</p>
     <div class="meta"><span class="tag how" title="点一下按钮就执行，不用先选">一键</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-proven" title="已在市政项目的实际出图中使用（2026 年 10 月）。">项目实战</span><span class="tag">参数与族</span></div>
+  </a>
+  <a class="pc" href="/plugins/issue-manager">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#06B6D4,#06B6D499);border-color:#06B6D488;color:#fff;font-weight:800">发</span>
+      <h3>图纸签发管理<small>issue-manager</small></h3></div>
+    <div class="pitch"><b class="pv">签发</b><span class="po">图纸</span><i aria-hidden="true">→</i><span class="pr">按日期归档 + 签发记录明细表</span></div>
+    <p>把<em class="hv">签发</em>的<em class="ho">图纸</em><em class="hv">导出</em>到带日期的文件夹，维护签发记录，并在 Revit 里<em class="hv">生成</em>签发记录明细表。</p>
+    <div class="meta"><span class="tag how" title="打开一个窗口设置后执行">对话框</span><span class="tag safe s-ud" title="可撤销：改了模型，Ctrl+Z 能撤回">可撤销</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸与导出</span></div>
+  </a>
+  <a class="pc" href="/plugins/mep-bundle">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#A78BFA,#A78BFA99);border-color:#A78BFA88;color:#fff;font-weight:800">并</span>
+      <h3>管线并线绕行<small>mep-bundle</small></h3></div>
+    <div class="pitch"><b class="pv">并线绕行</b><span class="po">平行管线</span><i aria-hidden="true">→</i><span class="pr">保持间距一起绕开障碍</span></div>
+    <p>选一束互相平行的管线，保持间距一起平移绕开障碍，一次完成，不会各绕各的互相打架。</p>
+    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-rs" title="可还原：配套的「还原」插件能接回原样">可还原</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
+  </a>
+  <a class="pc" href="/plugins/mep-clash">
+    <div class="top"><span class="pic" style="width:44px;height:44px;font-size:22px;background:linear-gradient(135deg,#F97316,#F9731699);border-color:#F9731688;color:#fff;font-weight:800">撞</span>
+      <h3>管线碰撞检查<small>mep-clash</small></h3></div>
+    <div class="pitch"><b class="pv">查碰撞</b><span class="po">管线</span><i aria-hidden="true">→</i><span class="pr">碰撞清单，有碰撞的自动选中</span></div>
+    <p><em class="hs">只读</em>：选水管、风管、桥架、线管或排管，用 Revit 自带的实体相交<em class="hv">检查</em>它们碰到了什么，<em class="hv">导出</em>清单，并把有碰撞的选中。</p>
+    <div class="meta"><span class="tag how" title="先选中构件，再点按钮">先选中</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">机电管线</span></div>
   </a><!--/seo:featured--></div>
   <div class="cta" style="justify-content:flex-start"><a class="btn" href="/store" data-store-all>查看全部插件 →</a></div>
 </div></section>

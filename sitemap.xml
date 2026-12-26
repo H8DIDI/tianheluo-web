@@ -11,10 +11,7 @@
   <url><loc>https://tianheluo.com/start</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://tianheluo.com/store</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://tianheluo.com/verify</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/bank-break</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/bank-clash</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/bank-detour</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/bank-hop</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/bank-restore</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/control-points</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/duct-elev</loc><lastmod>2026-12-23</lastmod></url>
@@ -24,14 +21,9 @@
   <url><loc>https://tianheluo.com/plugins/export-nwc</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/family-param-dim</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/issue-manager</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/mep-break</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/mep-bundle</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/mep-clash</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/mep-continuity</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/mep-corridor</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/mep-detour</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/mep-hop</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/mep-outline</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/mep-restore</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/model-cleanup</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/pile-cushion</loc><lastmod>2026-12-23</lastmod></url>
@@ -139,7 +131,6 @@
   <url><loc>https://tianheluo.com/plugins/datum-tidy</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/graphics-reset</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/filter-by-value</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/match-elevation</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/views-by-workset</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/highlight-sel</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/sel-sum</loc><lastmod>2026-12-18</lastmod></url>
@@ -148,7 +139,6 @@
   <url><loc>https://tianheluo.com/plugins/qty-fill</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/fill-blank</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/sheet-print</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/diffuser-ceiling</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/door-rooms</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/scope-box-audit</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/pipe-connect</loc><lastmod>2026-12-23</lastmod></url>
@@ -274,7 +264,6 @@
   <url><loc>https://tianheluo.com/plugins/slab-slope</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/size-types</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/weight-cg</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tianheluo.com/plugins/mep-align</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/mep-end</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/fitting-insert</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://tianheluo.com/plugins/mep-net</loc><lastmod>2026-12-23</lastmod></url>
