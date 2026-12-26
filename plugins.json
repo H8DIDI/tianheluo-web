@@ -157,41 +157,6 @@
   ],
   "plugins": [
     {
-      "id": "bank-break",
-      "name": "排管打断",
-      "en": "bank-break",
-      "category": "井与排管",
-      "summary": "在一根结构框架排管上点一个位置把它断成两段，两段标高连续、接头对齐。",
-      "description": "和 Revit 的 SL（拆分图元）一样用：点排管上要断开的位置就断，连续点、Esc 结束，不弹窗、不用先选。每次断开两段标高连续、接头对齐，可 Ctrl+Z，也可用「排管还原」接回最近一次。",
-      "features": [
-        "详见使用指南"
-      ],
-      "version": "0.1.3",
-      "revit": "2025-2026",
-      "size": "90 KB",
-      "status": "beta",
-      "download": "/api/dl/bank-break",
-      "file": "/dl/bank-break_0.1.3.thlp",
-      "sha256": "6c03e5fae158f3c2d03c345432f9ebf1de965d72d0bd72be98e0fe8880ec2f6c",
-      "hostApi": 1,
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/bank-break",
-      "date": "2026-12-23",
-      "maturity": "beta",
-      "glyph": "断",
-      "color": "#FB7185",
-      "tier": "official",
-      "author": "didi",
-      "license": "MIT",
-      "homepage": "",
-      "pitch": {
-        "verb": "打断",
-        "obj": "排管",
-        "result": "两段标高连续、接头对齐",
-        "how": "点选",
-        "safe": "可撤销"
-      }
-    },
-    {
       "id": "bank-clash",
       "name": "排管碰撞检查",
       "en": "bank-clash",
@@ -224,76 +189,6 @@
         "result": "碰撞清单，有碰撞的自动选中",
         "how": "先选中",
         "safe": "只读"
-      }
-    },
-    {
-      "id": "bank-detour",
-      "name": "排管平面绕行",
-      "en": "bank-detour",
-      "category": "井与排管",
-      "summary": "选结构框架做的排管，从障碍左边或右边绕过去，用斜线接回；两端仍接原来的井。一束平行的排管用同一个平移量一起绕，保持互相平行。",
-      "description": "选结构框架做的排管，从障碍左边或右边绕过去，用斜线接回；两端仍接原来的井。一束平行的排管用同一个平移量一起绕，保持互相平行。",
-      "features": [
-        "详见使用指南"
-      ],
-      "version": "0.1.3",
-      "revit": "2025-2026",
-      "size": "90 KB",
-      "status": "beta",
-      "download": "/api/dl/bank-detour",
-      "file": "/dl/bank-detour_0.1.3.thlp",
-      "sha256": "f21b5a45740dbcefacd9e8e023a132b21f4b766ca9d7e8668e045e4a945a9bcf",
-      "hostApi": 1,
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/bank-detour",
-      "date": "2026-12-23",
-      "maturity": "beta",
-      "glyph": "绕",
-      "color": "#34D399",
-      "tier": "official",
-      "author": "didi",
-      "license": "MIT",
-      "homepage": "",
-      "pitch": {
-        "verb": "平面绕行",
-        "obj": "排管",
-        "result": "从左/右绕开障碍，两端仍接原井",
-        "how": "先选中",
-        "safe": "可还原"
-      }
-    },
-    {
-      "id": "bank-hop",
-      "name": "排管过障翻弯",
-      "en": "bank-hop",
-      "category": "井与排管",
-      "summary": "选结构框架做的排管，碰到障碍时从上面或下面翻过去：先坡下去或坡上来，中间一段平着过，再坡回来。两端仍接原来的井，不改平面，标高取 0.1 m 一档。",
-      "description": "选结构框架做的排管，碰到障碍时从上面或下面翻过去：先坡下去或坡上来，中间一段平着过，再坡回来。两端仍接原来的井，不改平面，标高取 0.1 m 一档。",
-      "features": [
-        "详见使用指南"
-      ],
-      "version": "0.1.3",
-      "revit": "2025-2026",
-      "size": "90 KB",
-      "status": "beta",
-      "download": "/api/dl/bank-hop",
-      "file": "/dl/bank-hop_0.1.3.thlp",
-      "sha256": "8edd3958ef5c56545fc16740e1884a9efc5e526e464d89936eb30f594d6ca911",
-      "hostApi": 1,
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/bank-hop",
-      "date": "2026-12-23",
-      "maturity": "beta",
-      "glyph": "翻",
-      "color": "#38BDF8",
-      "tier": "official",
-      "author": "didi",
-      "license": "MIT",
-      "homepage": "",
-      "pitch": {
-        "verb": "翻弯",
-        "obj": "排管",
-        "result": "从障碍上/下翻过，平面不动",
-        "how": "先选中",
-        "safe": "可还原"
       }
     },
     {
@@ -629,41 +524,6 @@
       }
     },
     {
-      "id": "mep-break",
-      "name": "管线打断",
-      "en": "mep-break",
-      "category": "机电管线",
-      "summary": "和 Revit 的 SL（拆分图元）一样用：直接在水管、风管、桥架或线管上点要断开的位置，连续点、Esc 结束，平面、剖面、三维视图都能点（立管也行）。两段之间自动接接头件（风管类型没配活接头、桥架和线管没有接头件时直接对接），系统、保温层和风管内衬都保持。",
-      "description": "和 Revit 的 SL（拆分图元）一样用：直接在水管、风管、桥架或线管上点要断开的位置，连续点、Esc 结束，平面、剖面、三维视图都能点（立管也行）。两段之间自动接接头件（风管类型没配活接头、桥架和线管没有接头件时直接对接），系统、保温层和风管内衬都保持。",
-      "features": [
-        "详见使用指南"
-      ],
-      "version": "0.1.4",
-      "revit": "2025-2026",
-      "size": "75 KB",
-      "status": "beta",
-      "download": "/api/dl/mep-break",
-      "file": "/dl/mep-break_0.1.4.thlp",
-      "sha256": "bd49e3e3500f5515d0c9f4757641035fd7c0f25d318d9c345e4e7479d84d2bf8",
-      "hostApi": 1,
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/mep-break",
-      "date": "2026-12-23",
-      "maturity": "beta",
-      "glyph": "断",
-      "color": "#FB7185",
-      "tier": "official",
-      "author": "didi",
-      "license": "MIT",
-      "homepage": "",
-      "pitch": {
-        "verb": "打断",
-        "obj": "管线",
-        "result": "两段自动接上接头件",
-        "how": "点选",
-        "safe": "可还原"
-      }
-    },
-    {
       "id": "mep-bundle",
       "name": "管线并线绕行",
       "en": "mep-bundle",
@@ -766,146 +626,6 @@
         "result": "开口、错接、串系统清单",
         "how": "先选中",
         "safe": "只读"
-      }
-    },
-    {
-      "id": "mep-corridor",
-      "name": "管线多根协调绕行",
-      "en": "mep-corridor",
-      "category": "机电管线",
-      "summary": "一次选很多根、互相交叉也行：自动选上/下/左/右，保证改完之后互相不冲突，再统一执行。",
-      "description": "一次选很多根、互相交叉也行：自动选上/下/左/右，保证改完之后互相不冲突，再统一执行。",
-      "features": [
-        "详见使用指南"
-      ],
-      "version": "0.1.4",
-      "revit": "2025-2026",
-      "size": "75 KB",
-      "status": "beta",
-      "download": "/api/dl/mep-corridor",
-      "file": "/dl/mep-corridor_0.1.4.thlp",
-      "sha256": "e66715b5980aded34af06410cee5ba69166b078a3b6637bd2291b3af91bcef28",
-      "hostApi": 1,
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/mep-corridor",
-      "date": "2026-12-23",
-      "maturity": "beta",
-      "glyph": "协",
-      "color": "#F472B6",
-      "tier": "official",
-      "author": "didi",
-      "license": "MIT",
-      "homepage": "",
-      "pitch": {
-        "verb": "协调绕行",
-        "obj": "多根管线",
-        "result": "自动选上下左右，改完互不冲突",
-        "how": "框选",
-        "safe": "可还原"
-      }
-    },
-    {
-      "id": "mep-detour",
-      "name": "管线平面绕行",
-      "en": "mep-detour",
-      "category": "机电管线",
-      "summary": "选管线，从障碍左边或右边绕过去；平行的管线自动并成一束一起平移，接头自动生成 45° 弯头。",
-      "description": "选管线，从障碍左边或右边绕过去；平行的管线自动并成一束一起平移，接头自动生成 45° 弯头。",
-      "features": [
-        "详见使用指南"
-      ],
-      "version": "0.1.4",
-      "revit": "2025-2026",
-      "size": "75 KB",
-      "status": "beta",
-      "download": "/api/dl/mep-detour",
-      "file": "/dl/mep-detour_0.1.4.thlp",
-      "sha256": "7d9b480447758bbb18971af4b8b6c37c321a1b7af2a458e40ce89030425d7b98",
-      "hostApi": 1,
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/mep-detour",
-      "date": "2026-12-23",
-      "maturity": "beta",
-      "glyph": "绕",
-      "color": "#34D399",
-      "tier": "official",
-      "author": "didi",
-      "license": "MIT",
-      "homepage": "",
-      "pitch": {
-        "verb": "平面绕行",
-        "obj": "管线",
-        "result": "从左/右绕开障碍，45° 弯头",
-        "how": "先选中",
-        "safe": "可还原"
-      }
-    },
-    {
-      "id": "mep-hop",
-      "name": "管线过障翻弯",
-      "en": "mep-hop",
-      "category": "机电管线",
-      "summary": "选水管、风管、桥架或线管，从碰到的障碍上面或下面翻过去，不改平面位置，接头自动生成 45° 弯头，系统和保温跟着走。",
-      "description": "选水管、风管、桥架或线管，从碰到的障碍上面或下面翻过去，不改平面位置，接头自动生成 45° 弯头，系统和保温跟着走。",
-      "features": [
-        "详见使用指南"
-      ],
-      "version": "0.1.4",
-      "revit": "2025-2026",
-      "size": "75 KB",
-      "status": "beta",
-      "download": "/api/dl/mep-hop",
-      "file": "/dl/mep-hop_0.1.4.thlp",
-      "sha256": "babae67d0adcfc1f453a53bfcb9352a5117740c38556bab0527933f12d75cdaf",
-      "hostApi": 1,
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/mep-hop",
-      "date": "2026-12-23",
-      "maturity": "beta",
-      "glyph": "翻",
-      "color": "#38BDF8",
-      "tier": "official",
-      "author": "didi",
-      "license": "MIT",
-      "homepage": "",
-      "pitch": {
-        "verb": "翻弯",
-        "obj": "管线",
-        "result": "从障碍上/下翻过，45° 弯头",
-        "how": "先选中",
-        "safe": "可还原"
-      }
-    },
-    {
-      "id": "mep-outline",
-      "name": "管线沿障碍外沿绕行",
-      "en": "mep-outline",
-      "category": "机电管线",
-      "summary": "障碍是什么形状就沿什么形状绕（L 形楼板、斜管线也行），走最短路，每个转折点自动生成弯头，会改平面位置。",
-      "description": "障碍是什么形状就沿什么形状绕（L 形楼板、斜管线也行），走最短路，每个转折点自动生成弯头，会改平面位置。",
-      "features": [
-        "详见使用指南"
-      ],
-      "version": "0.1.4",
-      "revit": "2025-2026",
-      "size": "75 KB",
-      "status": "beta",
-      "download": "/api/dl/mep-outline",
-      "file": "/dl/mep-outline_0.1.4.thlp",
-      "sha256": "ba8327fccbacfdcb1ba0b13ba9b00c74dbec8006294e6a32e77cc8bdf875be92",
-      "hostApi": 1,
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/mep-outline",
-      "date": "2026-12-23",
-      "maturity": "beta",
-      "glyph": "沿",
-      "color": "#FBBF24",
-      "tier": "official",
-      "author": "didi",
-      "license": "MIT",
-      "homepage": "",
-      "pitch": {
-        "verb": "贴边绕行",
-        "obj": "管线",
-        "result": "沿障碍外轮廓走最短路",
-        "how": "先选中",
-        "safe": "可还原"
       }
     },
     {
@@ -4919,43 +4639,6 @@
       }
     },
     {
-      "id": "match-elevation",
-      "name": "管线标高对齐",
-      "en": "match-elevation",
-      "category": "机电管线",
-      "summary": "先点一根「基准」管道 / 风管 / 桥架 / 线管，再选要对齐的管线，把它们的中心、顶或底对齐到基准的同一高度（水平管段）。",
-      "description": "先点一根「基准」管道 / 风管 / 桥架 / 线管，再选要对齐的管线，把它们的中心、顶或底对齐到基准的同一高度（水平管段）。\n例如让一排风管底平、让桥架顶平。只移动水平管段（有坡度或立管会跳过并列出）。\n一个事务，Ctrl+Z 可撤销。",
-      "features": [
-        "管道、风管、桥架、线管",
-        "中心、顶、底三种对齐",
-        "自动按管径/截面高度计算",
-        "有坡度的管段自动跳过"
-      ],
-      "version": "0.1.0",
-      "revit": "2018-2026",
-      "size": "5 KB",
-      "status": "beta",
-      "sha256": "6ed53eb5a4c5b2d4b1ab03a6f28527b9806acb3b74b982d4cb0fe8aa1619ffb8",
-      "hostApi": 1,
-      "date": "2026-12-18",
-      "maturity": "beta",
-      "glyph": "平",
-      "color": "",
-      "tier": "official",
-      "author": "",
-      "license": "",
-      "homepage": "",
-      "download": "/api/dl/match-elevation",
-      "file": "/dl/match-elevation_0.1.0.thlp",
-      "pitch": {
-        "verb": "对齐",
-        "obj": "管线标高",
-        "result": "一排管线中心、顶或底对齐",
-        "how": "点选",
-        "safe": "可撤销"
-      }
-    },
-    {
       "id": "views-by-workset",
       "name": "按工作集建三维视图",
       "en": "views-by-workset",
@@ -5256,43 +4939,6 @@
         "result": "直接出纸或出 PDF，纸张自动配",
         "how": "对话框",
         "safe": "只读"
-      }
-    },
-    {
-      "id": "diffuser-ceiling",
-      "name": "风口贴吊顶",
-      "en": "diffuser-ceiling",
-      "category": "机电管线",
-      "summary": "把风口（风道末端）的标高批量对齐到它正上方吊顶的底面，吊顶在本模型或链接的建筑模型里都行；吊顶改了高度后再跑一次就跟上。",
-      "description": "把风口（风道末端）的标高批量对齐到它正上方吊顶的底面，吊顶在本模型或链接的建筑模型里都行；吊顶改了高度后再跑一次就跟上。\n先选中风口则只处理所选，否则处理当前视图里的全部风口；按吊顶外包框判断位置，先预览找不到吊顶或对不上的，一个事务，Ctrl+Z 可撤销。",
-      "features": [
-        "本模型和链接模型的吊顶都认",
-        "上下 3 米内自动找吊顶",
-        "找不到或重叠的单独列出",
-        "已贴合的自动跳过"
-      ],
-      "version": "0.1.0",
-      "revit": "2018-2026",
-      "size": "6 KB",
-      "status": "beta",
-      "sha256": "19b18509505750c7b03272f5c45db6aeb139d348b15581ed645d7081ab54257f",
-      "hostApi": 1,
-      "date": "2026-12-19",
-      "maturity": "beta",
-      "glyph": "顶",
-      "color": "",
-      "tier": "official",
-      "author": "",
-      "license": "",
-      "homepage": "",
-      "download": "/api/dl/diffuser-ceiling",
-      "file": "/dl/diffuser-ceiling_0.1.0.thlp",
-      "pitch": {
-        "verb": "对齐",
-        "obj": "风口标高",
-        "result": "风口全部贴到吊顶底面",
-        "how": "一键",
-        "safe": "可撤销"
       }
     },
     {
@@ -9893,37 +9539,6 @@
         "obj": "构件的重量和重心",
         "result": "吊装、运输前心里有数",
         "how": "先选中",
-        "safe": "可撤销"
-      }
-    },
-    {
-      "id": "mep-align",
-      "name": "管线对齐与升降",
-      "en": "mep-align",
-      "category": "机电管线",
-      "summary": "以一根管为基准，让其他横管平行、垂直或对到同一条线上，立管上下对齐；相连的一整串管线可以一起升降。",
-      "description": "以一根管为基准，让其他横管平行、垂直或对到同一条线上，立管上下对齐；相连的一整串管线可以一起升降。\n水管、风管、桥架、线管都能用。每次动完会数一遍断开的接口，断了会提醒。",
-      "version": "0.1.1",
-      "revit": "2025-2026",
-      "size": "80 KB",
-      "status": "beta",
-      "sha256": "7376ca80221744c63dd15e68c855e5d0ec2e6056eb66b564f540f665f70b00ab",
-      "hostApi": 1,
-      "date": "2026-12-23",
-      "maturity": "beta",
-      "glyph": "齐",
-      "color": "#14B8A6",
-      "tier": "official",
-      "author": "didi",
-      "license": "MIT",
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/mep-align",
-      "download": "/api/dl/mep-align",
-      "file": "/dl/mep-align_0.1.1.thlp",
-      "pitch": {
-        "verb": "对齐升降",
-        "obj": "横管、立管、整串管线",
-        "result": "点一根做基准，其余跟着齐",
-        "how": "点选",
         "safe": "可撤销"
       }
     },
