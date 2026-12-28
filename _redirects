@@ -126,3 +126,16 @@
 /plugins/:slug%29 /plugins/:slug 301
 /plugins/:slug%E3%80%82 /plugins/:slug 301
 /plugins/:slug%29%E3%80%82 /plugins/:slug 301
+
+# 2026-12-26 插件合并删除的 11 个旧页 → 合并页（2026-12-27 补 301 保权重）
+/plugins/bank-break /plugins/break-tool 301
+/plugins/mep-break /plugins/break-tool 301
+/plugins/bank-detour /plugins/mep-bridge 301
+/plugins/bank-hop /plugins/mep-bridge 301
+/plugins/mep-detour /plugins/mep-bridge 301
+/plugins/mep-hop /plugins/mep-bridge 301
+/plugins/mep-corridor /plugins/mep-bridge 301
+/plugins/mep-outline /plugins/mep-bridge 301
+/plugins/match-elevation /plugins/mep-tidy 301
+/plugins/mep-align /plugins/mep-tidy 301
+/plugins/diffuser-ceiling /plugins/mep-tidy 301
