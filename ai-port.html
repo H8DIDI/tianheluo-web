@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 端口教程：让 Claude、WorkBuddy 等 AI 操作 Revit — 天河落 THL</title>
-<meta name="description" content="天河落 AI 端口步骤：安装 Python、启动端口、把 MCP 配置粘到 Claude 桌面版或 WorkBuddy，用聊天查构件、改参数、出图；含权限选择、撤销方法和连不上时的排查。">
+<meta name="description" content="天河落 AI 端口步骤：启动端口、把 MCP 配置粘到 Claude 桌面版或 WorkBuddy，用聊天查构件、改参数、出图；含权限选择、撤销方法和连不上时的排查。">
 <meta name="keywords" content="Revit MCP,Revit AI,AI操作Revit,Claude Revit,WorkBuddy Revit,天河落">
 <link rel="canonical" href="https://tianheluo.com/ai-port">
 <meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
-<meta property="og:title" content="AI 端口教程：让 Claude、WorkBuddy 等 AI 操作 Revit — 天河落 THL"><meta property="og:description" content="天河落 AI 端口步骤：安装 Python、启动端口、把 MCP 配置粘到 Claude 桌面版或 WorkBuddy，用聊天查构件、改参数、出图；含权限选择、撤销方法和连不上时的排查。">
+<meta property="og:title" content="AI 端口教程：让 Claude、WorkBuddy 等 AI 操作 Revit — 天河落 THL"><meta property="og:description" content="天河落 AI 端口步骤：启动端口、把 MCP 配置粘到 Claude 桌面版或 WorkBuddy，用聊天查构件、改参数、出图；含权限选择、撤销方法和连不上时的排查。">
 <meta property="og:url" content="https://tianheluo.com/ai-port"><meta property="og:image" content="https://tianheluo.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#06080E">
@@ -39,7 +39,7 @@
 <main class="wrap" style="padding-top:56px;padding-bottom:40px">
   <div class="eyebrow">AI 端口教程</div>
   <h1 class="pt">用聊天的方式操作 Revit</h1>
-  <p class="sub">天河落宿主 1.1.0 起自带「AI 端口」：打开后，你自己的 AI 软件（Claude、WorkBuddy、Cursor 等支持 MCP 的都行）就能查构件、改参数、建墙板管线、出视图图纸。第一次配置要做四步，之后每次只要点一下「启动」。</p>
+  <p class="sub">天河落宿主 1.1.0 起自带「AI 端口」：打开后，你自己的 AI 软件（Claude、WorkBuddy、Cursor 等支持 MCP 的都行）就能查构件、改参数、建墙板管线、出视图图纸。第一次配置只要两步（宿主 1.3.0 起不用装 Python），之后每次只要点一下「启动」。</p>
 
   <div class="note" style="margin-top:22px">
     <b>开始前先知道：</b>① 天河落不收费，AI 软件要用你自己的账号，费用按它的规定；
@@ -49,9 +49,7 @@
 
   <h2 style="margin:48px 0 0;font-size:24px">第一次配置</h2>
   <div class="steps">
-    <div class="step"><div><h3>装 Python（只装一次）</h3><p>到 <a href="https://www.python.org/downloads/" target="_blank" rel="noopener" style="color:var(--blue)">python.org</a> 下载 3.10 或更新的版本。安装时<b>勾上「Add python.exe to PATH」</b>，不勾后面会提示找不到 python。</p></div></div>
     <div class="step"><div><h3>在 Revit 里打开 AI 端口</h3><p>打开一个模型，点「天河落」选项卡里的<b>「AI 端口」</b>，再点<b>「启动 AI 端口」</b>。没有这个按钮，说明宿主版本旧，先在插件中心更新。</p><p>旁边的「权限级别」默认是全权限。<b>第一次建议改成「只读模式」</b>，确认能连上、答得对，再换成「读写模式」。</p></div></div>
-    <div class="step"><div><h3>装 AI 端口要用的 Python 组件（只装一次）</h3><p>点<b>「一键复制给 AI」</b>，把内容粘到记事本里，找到 <code style="white-space:normal;word-break:break-word">python -m pip install -r "…requirements.txt"</code> 这一句。按 <kbd>Win</kbd>+<kbd>R</kbd> 输入 <code>cmd</code> 回车，把这一句粘进去运行，等它装完。</p></div></div>
     <div class="step"><div><h3>把天河落加到 AI 软件里</h3><p>回到 AI 端口窗口，点<b>「仅复制 JSON」</b>，按下面你用的软件粘贴进去。</p></div></div>
   </div>
 
@@ -89,8 +87,7 @@
 
   <h2 style="margin-top:56px;font-size:26px">连不上时看这里</h2>
   <div class="steps" style="counter-reset:none">
-    <div class="card"><h3>提示找不到 python？</h3><p>安装时没勾「Add python.exe to PATH」。重新运行 Python 安装程序，勾上再装一次，然后重启 AI 软件。</p></div>
-    <div class="card"><h3>AI 软件里显示服务启动失败？</h3><p>多半是第三步的组件没装好，再运行一次那句 <code>pip install</code>，看最后有没有报错。也检查一下粘贴的内容有没有少括号或逗号。</p></div>
+    <div class="card"><h3>AI 软件里显示服务启动失败？</h3><p>重新点「仅复制 JSON」再粘贴一次（升级前复制的旧配置要换掉），检查内容有没有少括号或逗号。</p></div>
     <div class="card"><h3>AI 说连不上 Revit？</h3><p>确认 Revit 开着、模型打开着、AI 端口显示「运行中」。每次重新打开 Revit，都要再点一次「启动 AI 端口」。</p></div>
     <div class="card"><h3>AI 说执行超时？</h3><p>Revit 里可能有没关的弹窗，或者正在编辑草图。关掉弹窗、退出当前命令，让 AI 先查一下上一步做没做成，再决定要不要重试。</p></div>
     <div class="card"><h3>AI 说当前是只读模式？</h3><p>打开 AI 端口窗口，把权限换成「读写模式」。</p></div>
