@@ -60,3 +60,6 @@
 /host.json
   Cache-Control: public, max-age=0, must-revalidate
   Cloudflare-CDN-Cache-Control: max-age=60
+/host2020.json
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: max-age=60
