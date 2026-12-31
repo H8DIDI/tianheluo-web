@@ -311,22 +311,21 @@
       "features": [
         "详见使用指南"
       ],
-      "version": "0.1.9",
+      "version": "0.2.0",
       "revit": "2025-2026",
-      "size": "21359 KB",
+      "size": "21416 KB",
       "status": "beta",
       "download": "/api/dl/duct-route",
-      "file": "/dl/duct-route_0.1.9.thlp",
-      "sha256": "de3c3adebda7b4ec7e6297f22d60f4d620888d5e025eb0dbd3fe4a0de41d4a76",
+      "file": "/dl/duct-route_0.2.0.thlp",
+      "sha256": "435a0f984c04151459a8b97b50d7351257e524410ee5368a31206587968a6fa5",
       "hostApi": 1,
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/duct-route",
-      "date": "2026-12-23",
+      "date": "2026-12-31",
       "maturity": "beta",
       "glyph": "避",
       "color": "#F97316",
       "tier": "official",
       "author": "didi",
-      "license": "MIT",
+      "license": "",
       "homepage": "",
       "pitch": {
         "verb": "竖向避让",
@@ -334,7 +333,8 @@
         "result": "自动算两端标高，避开井、沟和别的排管",
         "how": "框选",
         "safe": "先预览"
-      }
+      },
+      "closed": true
     },
     {
       "id": "duct-snap",

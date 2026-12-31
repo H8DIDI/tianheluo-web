@@ -256,15 +256,15 @@
       "summary": "框选排管或选一个范围框，一键算出每根排管两端的标高（不动平面）：避开井、雨水沟和别的排管，路面下顶标高距路面不小于 1.2 m（可改），首尾相连的排管接头对齐，…",
       "description": "框选排管或选一个范围框，一键算出每根排管两端的标高（不动平面）：避开井、雨水沟和别的排管，路面下顶标高距路面不小于 1.2 m（可改），首尾相连的排管接头对齐，能平就平、坡放长。先在窗口里看结果，再一次写入，可 Ctrl+Z 撤销，也可按备份一键还原。规则在 Documents\\KaifaTools\\管综排管路由规则.json。",
       "features": [],
-      "version": "0.1.9",
+      "version": "0.2.0",
       "revit": "2018-2024",
-      "size": "21353 KB",
+      "size": "21414 KB",
       "status": "beta",
       "download": "/api/dl/r2020-duct-route",
-      "file": "/dl/r2020/duct-route_0.1.9.thlp",
-      "sha256": "cfd212fd542fdb397c0f88ca308c7869636ac80cb23430f309b720835e038d5b",
+      "file": "/dl/r2020/duct-route_0.2.0.thlp",
+      "sha256": "e3b0b71598f553052e1ce5fe06a54612ac8baf87bc2b45def3c641d6b8398560",
       "hostApi": 1,
-      "date": "2026-12-23",
+      "date": "2026-12-31",
       "maturity": "beta",
       "glyph": "避",
       "color": "#F97316",
@@ -277,8 +277,8 @@
         "how": "框选",
         "safe": "先预览"
       },
-      "license": "MIT",
-      "source": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/duct-route"
+      "license": "",
+      "closed": true
     },
     {
       "id": "duct-snap",
