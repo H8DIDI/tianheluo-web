@@ -32,7 +32,7 @@ jobs:
       HAS_PLUGINS_TOKEN: ${{ secrets.PLUGINS_REPO_TOKEN != '' }}
       HOLD_ACAD: "1"               # 1 = 暂不上架任何 AutoCAD 插件（用户 2026-12-23：先只装本地）；改成 "0" 后只上架 tianheluo-acad-plugins 里 acad_tested 列出的
       HOLD_REVIT: "1"              # 1 = 暂不上架 Revit 插件（用户 2026-12-23 暂停）；改成 "0" 恢复
-      REVIT_ONLY: "mep-focus,mep-bridge,break-tool,mep-tidy,anno-avoid"   # 暂停期间单独放行的 C# 插件（用户 2026-12-26：做完直接上架）；HOLD_REVIT 改回 "0" 后不起作用
+      REVIT_ONLY: "anno-avoid,break-tool,brick-layout,cable-3d,circuit-kit,clash-any,cmd-search,conc-face,desk-cat,desk-pulse,duct-elev,duct-route,duct-snap,elec-calc,elem-split,export-dwg,family-rename,hanger-auto,id-walk,infill-frame,int-elevs,issue-manager,join-batch,lan-view,link-bar,mep-bridge,mep-focus,mep-opening,mep-tidy,model-cleanup,model-export,news-nook,opening-detail,panel-sld,pit-earth,plan-batch,quantity-export,rebar-3d-view,rebar-bsw,room-finish,room-unfold,schedule-excel,section-box-fit,sheet-manager,sheet-organize,site-layout,spot-level,stud-frame,tag-tidy,task-hud,tile-layout,topo-fit,view-manager,wall-kit,web-preview,well-annotate,well-depth,well-sheets,why-hidden,word-float"   # 暂停期间放行的插件（用户 2026-12-31：这 60 个整体发布）；HOLD_REVIT 改回 "0" 后不起作用
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,12 +79,6 @@ jobs:
           if [ -z "$KEY" ]; then echo "::error::仓库还没有 THL_SIGN_KEY 密钥"; exit 1; fi
           umask 077
           printf '%s\n' "$KEY" > "$RUNNER_TEMP/thl.pem"
-      - name: 离线测试
-        if: env.HOLD_REVIT != '1'
-        working-directory: core
-        run: |
-          python -W ignore tests/test_python_plugins.py
-          python -W ignore tests/test_ref_ports.py
       - name: 把新插件拼进来
         if: env.HOLD_REVIT != '1' || env.REVIT_ONLY != ''
         run: |
@@ -95,7 +89,13 @@ jobs:
           else
             python closed/tools/join.py core || echo "::error::新插件没拼上，这次只上架公开仓库的插件"
           fi
-      - name: 暂停期间只留放行的 C# 插件
+      - name: 离线测试
+        if: env.HOLD_REVIT != '1' || env.REVIT_ONLY != ''
+        working-directory: core
+        run: |       # 要在拼好之后跑：预装插件的源码在私有仓库
+          python -W ignore tests/test_python_plugins.py
+          if [ -f tests/test_ref_ports.py ]; then python -W ignore tests/test_ref_ports.py; fi
+      - name: 暂停期间只留放行的插件
         if: env.HOLD_REVIT == '1' && env.REVIT_ONLY != ''
         run: |
           python - <<'PY'
@@ -103,11 +103,12 @@ jobs:
           p = pathlib.Path("core/tools/auto_publish.json")
           d = json.loads(p.read_text(encoding="utf-8"))
           only = os.environ["REVIT_ONLY"].split(",")
-          d["dotnet"] = [i for i in d["dotnet"] if i in only]
+          for k in ("plugins", "dotnet"):
+              d[k] = [i for i in d[k] if i in only]
           p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
           PY
       - name: 打包、签名、写商店清单
-        if: env.HOLD_REVIT != '1'
+        if: env.HOLD_REVIT != '1' || env.REVIT_ONLY != ''
         id: pub
         env:
           THL_SITE_DIR: ${{ github.workspace }}/site
