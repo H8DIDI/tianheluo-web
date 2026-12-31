@@ -3054,7 +3054,7 @@
     },
     {
       "id": "news-nook",
-      "name": "摸鱼资讯",
+      "name": "今日瞅瞅",
       "en": "news-nook",
       "category": "工位小工具",
       "summary": "在 Revit 旁边开一个小窗看资讯：科技、建筑设计、BIM、新闻等 RSS 频道，可自己添加订阅源。",
@@ -3202,7 +3202,7 @@
     },
     {
       "id": "word-float",
-      "name": "摸鱼背单词",
+      "name": "单词扭蛋",
       "en": "word-float",
       "category": "工位小工具",
       "summary": "Revit 角落里的低打扰背单词小窗：内置 BIM / 建筑结构 / 机电 / 施工合同四本行业英语词书，也能导入自己的词表（CSV）。",
