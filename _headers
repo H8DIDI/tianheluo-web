@@ -44,7 +44,7 @@
 /img/*
   Cache-Control: public, max-age=86400
 
-# 商店清单：上新后插件中心要马上看到，不让 Cloudflare 边缘长时间缓存旧清单（2026-12-21 摸鱼资讯 0.1.1 被旧缓存挡住）
+# 商店清单：上新后插件中心要马上看到，不让 Cloudflare 边缘长时间缓存旧清单（2026-12-21 今日瞅瞅 0.1.1 被旧缓存挡住）
 /plugins.json
   Cache-Control: public, max-age=0, must-revalidate
   Cloudflare-CDN-Cache-Control: max-age=60
