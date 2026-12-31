@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Revit 批量导出 IFC、GLB、OBJ、STL、FBX 插件 | 天河落 THL</title>
-<meta name="description" content="把多个三维视图、或一批 .rvt 文件，一次导出成 IFC、GLB、OBJ、STL、FBX、SAT。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta name="description" content="把多个三维视图、或一批 .rvt 文件，一次导出成 IFC、GLB、OBJ、STL、FBX、SAT。Revit 2018-2026 免费插件，天河落一键安装。">
 <link rel="canonical" href="https://tianheluo.com/plugins/model-export">
 <meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
-<meta property="og:title" content="Revit 批量导出 IFC、GLB、OBJ、STL、FBX 插件 | 天河落 THL"><meta property="og:description" content="把多个三维视图、或一批 .rvt 文件，一次导出成 IFC、GLB、OBJ、STL、FBX、SAT。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta property="og:title" content="Revit 批量导出 IFC、GLB、OBJ、STL、FBX 插件 | 天河落 THL"><meta property="og:description" content="把多个三维视图、或一批 .rvt 文件，一次导出成 IFC、GLB、OBJ、STL、FBX、SAT。Revit 2018-2026 免费插件，天河落一键安装。">
 <meta property="og:url" content="https://tianheluo.com/plugins/model-export"><meta property="og:image" content="https://tianheluo.com/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "IFC 与三维格式批量导出", "alternateName": "model-export", "description": "把多个三维视图、或一批 .rvt 文件，一次导出成 IFC、GLB、OBJ、STL、FBX、SAT。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/model-export", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "IFC 与三维格式批量导出", "item": "https://tianheluo.com/plugins/model-export"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "IFC 与三维格式批量导出", "alternateName": "model-export", "description": "把多个三维视图、或一批 .rvt 文件，一次导出成 IFC、GLB、OBJ、STL、FBX、SAT。Revit 2018-2026 免费插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/model-export", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.4.1", "dateModified": "2026-12-31", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "IFC 与三维格式批量导出", "item": "https://tianheluo.com/plugins/model-export"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -51,20 +51,20 @@
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\model-export.log 发回来。</li><li>只读：不改模型，只在你选的文件夹里写导出文件，同名文件会被覆盖。</li><li>GLB、OBJ、STL 只带材质颜色，不带贴图；三角面超过上限时只导一部分并提醒。</li></ul></div>
       <div class="panel"><h4>功能</h4><ul><li>IFC 可选 2x3、4 等版本，可带工程量和属性集</li><li>GLB 带颜色和透明度，每个构件可带 ID、族类型、楼层</li><li>OBJ、STL 可选米、厘米、毫米</li><li>FBX、SAT 用 Revit 自带导出；Revit 2025 及以上还能导 STEP</li><li>整批文件在后台打开、导完关闭，不保存原文件</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
-        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
       <div class="panel"><h4>同类插件</h4><ul><li><a href="/plugins/export-dwg" style="color:var(--blue)">图纸批量导出</a><span style="color:var(--dim)"> — 按类别一键批量导出「井大样_」开头的图纸为 DWG，自动合并外部参照…</span></li><li><a href="/plugins/export-nwc" style="color:var(--blue)">模型导出 NWC</a><span style="color:var(--dim)"> — 一个窗口选好导出范围、坐标、是否带属性和保存位置…</span></li><li><a href="/plugins/issue-manager" style="color:var(--blue)">图纸签发管理</a><span style="color:var(--dim)"> — 把签发的图纸导出到带日期的文件夹，维护签发记录…</span></li><li><a href="/plugins/sheet-manager" style="color:var(--blue)">图纸管理</a><span style="color:var(--dim)"> — 可编辑的图纸表格：批量改图号/图名、查找替换、从 CSV 批量创建、复制删除…</span></li><li><a href="/plugins/sheet-preview" style="color:var(--blue)">图纸快速预览</a><span style="color:var(--dim)"> — 把图纸批量渲染成图片，在一个窗口里快速翻页核查、打标记写备注…</span></li></ul>
         <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>26 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
+      <dt>版本</dt><dd>0.4.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>35 KB</dd><dt>更新</dt><dd>2026-12-31</dd>
       <dt>下载</dt><dd><span data-dl="model-export">暂无</span></dd>
       
       </dl>
       
-      <a class="btn pri" href="/api/dl/model-export" download>下载插件</a>
+      <a class="btn pri" href="/install">在天河落里安装</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">打开 Revit，在「天河落 → 插件中心 → 商店」里搜这个名字，点「安装」。免费使用。</p>
       
     </div>
   </div>

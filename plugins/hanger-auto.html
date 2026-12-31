@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Revit 支吊架自动布置插件（按荷载选型、可载入自己的族）| 天河落 THL</title>
-<meta name="description" content="框选水管、风管、桥架，按规范间距布置支吊架，按荷载选型号；可以载入自己的支架族、调全部参数，生成前看三维效果。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta name="description" content="框选水管、风管、桥架，按规范间距布置支吊架，按荷载选型号；可以载入自己的支架族、调全部参数，生成前看三维效果。Revit 2018-2026 免费插件，天河落一键安装。">
 <link rel="canonical" href="https://tianheluo.com/plugins/hanger-auto">
 <meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
-<meta property="og:title" content="Revit 支吊架自动布置插件（按荷载选型、可载入自己的族）| 天河落 THL"><meta property="og:description" content="框选水管、风管、桥架，按规范间距布置支吊架，按荷载选型号；可以载入自己的支架族、调全部参数，生成前看三维效果。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta property="og:title" content="Revit 支吊架自动布置插件（按荷载选型、可载入自己的族）| 天河落 THL"><meta property="og:description" content="框选水管、风管、桥架，按规范间距布置支吊架，按荷载选型号；可以载入自己的支架族、调全部参数，生成前看三维效果。Revit 2018-2026 免费插件，天河落一键安装。">
 <meta property="og:url" content="https://tianheluo.com/plugins/hanger-auto"><meta property="og:image" content="https://tianheluo.com/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "支吊架布置", "alternateName": "hanger-auto", "description": "框选水管、风管、桥架，按规范间距布置支吊架，按荷载选型号；可以载入自己的支架族、调全部参数，生成前看三维效果。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/hanger-auto", "applicationCategory": "DesignApplication", "applicationSubCategory": "机电管线", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.2.0", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "支吊架布置", "item": "https://tianheluo.com/plugins/hanger-auto"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "支吊架布置", "alternateName": "hanger-auto", "description": "框选水管、风管、桥架，按规范间距布置支吊架，按荷载选型号；可以载入自己的支架族、调全部参数，生成前看三维效果。Revit 2018-2026 免费插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/hanger-auto", "applicationCategory": "DesignApplication", "applicationSubCategory": "机电管线", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.3.0", "dateModified": "2026-12-31", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "支吊架布置", "item": "https://tianheluo.com/plugins/hanger-auto"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -49,22 +49,22 @@
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">机电支吊架数量大，逐个按间距和荷载选型摆放既费时又容易漏。</p></div>
       <div class="panel"><h4>怎么用</h4><ol><li>加载土建链接模型（有建筑模型时按楼板完成面定位）。</li><li>框选要布置的管线，运行插件；要用自己的族就点「支架族与参数」，载入族文件并对好参数。</li><li>在「规则设置」里调间距、荷载和构造，右边的示例支架会跟着变。</li><li>点「预览并布置」看三维效果和数量，确认后生成；整次可 Ctrl+Z 撤销。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>上方有楼板或梁用 U 型吊架，下方有地面用落地龙门架，贴墙用水平或斜撑支架。</li><li>自己的族要是「基于标高」的族，X 轴横跨管线、Y 轴沿管线；依附墙、楼板的族不能用。</li><li>荷载只做简化估算，不含抗震支吊架，重要部位请复核。</li><li>项目里有 HW- 系列族时仍然优先用它。适用 Revit 2018–2026。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>并排或叠放的管线自动合成一组共用一个支架，按总重量和宽度选角钢规格</li><li>每种支架都能换成自己的族：载入 .rfa，把宽度、高度、型钢规格对应到族参数，旁边实时三维预览</li><li>项目里没有支架族时，用内置的角钢支架直接生成</li><li>间距、荷载、选型、构造、编号等参数全部可调，能存成方案、导出给同事</li><li>生成前显示整片布置的三维效果，不满意可以返回改参数</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>并排或叠放的管线自动合成一组共用一个支架，按总重量和宽度选角钢规格</li><li>每种支架都能换成自己的族：载入 .rfa，把宽度、高度、型钢规格对应到族参数，旁边实时三维预览</li><li>项目里没有支架族时，用内置的角钢支架直接生成</li><li>间距、荷载、选型、构造、编号等参数全部可调，能存成方案、导出给同事</li><li>生成前显示整片布置的三维效果，不满意可以返回改参数</li><li>布置完窗口还在，接着框下一片；每个功能都有动画演示</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
-        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
       <div class="panel"><h4>同类插件</h4><ul><li><a href="/plugins/mep-bundle" style="color:var(--blue)">管线并线绕行</a><span style="color:var(--dim)"> — 选一束互相平行的管线，保持间距一起平移绕开障碍，一次完成，不会各绕各的互相打架。</span></li><li><a href="/plugins/mep-clash" style="color:var(--blue)">管线碰撞检查</a><span style="color:var(--dim)"> — 只读：选水管、风管、桥架、线管或排管…</span></li><li><a href="/plugins/mep-continuity" style="color:var(--blue)">管线连续性检查</a><span style="color:var(--dim)"> — 只读：选管线，查有没有开口、接口没对上、邻接构件属于别的系统，导出清单…</span></li><li><a href="/plugins/mep-restore" style="color:var(--blue)">管线还原</a><span style="color:var(--dim)"> — 把最近一次绕行或打断接回原样：删掉新生成的管线和接头…</span></li><li><a href="/plugins/snap-to-face" style="color:var(--blue)">构件贴面落位</a><span style="color:var(--dim)"> — 选中的灯具、设备、吊架、井盖等族构件竖向打射线，自动贴到上方板底…</span></li></ul>
         <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="在测试项目里自动跑通并核对了结果，还没在真实项目里用过，欢迎反馈。">已实测</dd>
-      <dt>版本</dt><dd>0.2.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>54 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
+      <dt>版本</dt><dd>0.3.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>62 KB</dd><dt>更新</dt><dd>2026-12-31</dd>
       <dt>下载</dt><dd><span data-dl="hanger-auto">暂无</span></dd>
       <dt>原作者</dt><dd>didi</dd>
       </dl>
       
-      <a class="btn pri" href="/api/dl/hanger-auto" download>下载插件</a>
+      <a class="btn pri" href="/install">在天河落里安装</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">打开 Revit，在「天河落 → 插件中心 → 商店」里搜这个名字，点「安装」。免费使用。</p>
       
     </div>
   </div>

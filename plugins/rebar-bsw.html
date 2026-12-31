@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Revit 梁板墙批量配筋插件（平法参数生成实体钢筋）| 天河落 THL</title>
-<meta name="description" content="一次选多根梁、多块楼板、多面墙，按平法写法填参数，批量生成实体钢筋。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta name="description" content="一次选多根梁、多块楼板、多面墙，按平法写法填参数，批量生成实体钢筋。Revit 2018-2026 免费插件，天河落一键安装。">
 <link rel="canonical" href="https://tianheluo.com/plugins/rebar-bsw">
 <meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
-<meta property="og:title" content="Revit 梁板墙批量配筋插件（平法参数生成实体钢筋）| 天河落 THL"><meta property="og:description" content="一次选多根梁、多块楼板、多面墙，按平法写法填参数，批量生成实体钢筋。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta property="og:title" content="Revit 梁板墙批量配筋插件（平法参数生成实体钢筋）| 天河落 THL"><meta property="og:description" content="一次选多根梁、多块楼板、多面墙，按平法写法填参数，批量生成实体钢筋。Revit 2018-2026 免费插件，天河落一键安装。">
 <meta property="og:url" content="https://tianheluo.com/plugins/rebar-bsw"><meta property="og:image" content="https://tianheluo.com/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "梁板墙批量配筋", "alternateName": "rebar-bsw", "description": "一次选多根梁、多块楼板、多面墙，按平法写法填参数，批量生成实体钢筋。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/rebar-bsw", "applicationCategory": "DesignApplication", "applicationSubCategory": "结构与钢筋", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.2.0", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "梁板墙批量配筋", "item": "https://tianheluo.com/plugins/rebar-bsw"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "梁板墙批量配筋", "alternateName": "rebar-bsw", "description": "一次选多根梁、多块楼板、多面墙，按平法写法填参数，批量生成实体钢筋。Revit 2018-2026 免费插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/rebar-bsw", "applicationCategory": "DesignApplication", "applicationSubCategory": "结构与钢筋", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.3.0", "dateModified": "2026-12-31", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "梁板墙批量配筋", "item": "https://tianheluo.com/plugins/rebar-bsw"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -51,20 +51,20 @@
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗或 %APPDATA%\Tianheluo\logs\rebar-bsw.log 发回来。</li><li>在选中的构件里新建钢筋，不改构件本身。</li><li>只按你填的参数布置，不做受力计算，也不判断是否满足规范，请由设计人员核对。</li><li>支持矩形直梁、水平楼板和直墙；斜板、折板、斜墙、幕墙会跳过。柱和基础请用「柱基础快速配筋」。</li><li>项目里要先载入对应直径的钢筋类型，缺的会提示，不会用别的直径代替。</li></ul></div>
       <div class="panel"><h4>功能</h4><ul><li>梁：上下通长筋可分排、腰筋、拉筋、加密和非加密箍筋</li><li>板：底筋、面筋双向布置，自动避开洞口</li><li>墙：水平筋、竖向筋双排加拉筋，自动避开门窗洞口</li><li>生成前预览每个构件的根数和重量</li><li>里面已有钢筋的构件自动跳过</li><li>填参数时右边直接看钢筋的三维效果，用的是选中的第一个构件的真实尺寸</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
-        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
       <div class="panel"><h4>同类插件</h4><ul><li><a href="/plugins/rebar-3d-view" style="color:var(--blue)">钢筋实体显示</a><span style="color:var(--dim)"> — 在三维视图里一键把钢筋显示成真实粗细的实体，混凝土设为半透明，可一键恢复。</span></li><li><a href="/plugins/rebar-cage" style="color:var(--blue)">柱基础快速配筋</a><span style="color:var(--dim)"> — 框选一根柱或一个混凝土基础，在窗口里调主筋和箍筋并实时预览…</span></li><li><a href="/plugins/slab-chairs" style="color:var(--blue)">楼板马凳筋布置</a><span style="color:var(--dim)"> — 选中楼板，按间距算出马凳筋的位置、根数、高度、下料长度和重量，可导出明细…</span></li><li><a href="/plugins/join-batch" style="color:var(--blue)">批量连接 / 取消连接</a><span style="color:var(--dim)"> — 对选中的墙、楼板、梁、柱、基础批量连接或取消连接，按「柱、梁、板…</span></li><li><a href="/plugins/beam-end-disallow-join" style="color:var(--blue)">梁端点连接设置</a><span style="color:var(--dim)"> — 框选一批结构梁，选「允许连接」或「不允许连接」…</span></li></ul>
         <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.2.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>33 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
+      <dt>版本</dt><dd>0.3.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>39 KB</dd><dt>更新</dt><dd>2026-12-31</dd>
       <dt>下载</dt><dd><span data-dl="rebar-bsw">暂无</span></dd>
       
       </dl>
       
-      <a class="btn pri" href="/api/dl/rebar-bsw" download>下载插件</a>
+      <a class="btn pri" href="/install">在天河落里安装</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">打开 Revit，在「天河落 → 插件中心 → 商店」里搜这个名字，点「安装」。免费使用。</p>
       
     </div>
   </div>

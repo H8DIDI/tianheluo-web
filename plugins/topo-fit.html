@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Revit 构件贴地形、楼板贴合地形、场地平整挖填方插件| 天河落 THL</title>
-<meta name="description" content="让树、灯、井落到地面上，让道路面跟着地形起伏，把线投影到地形上，也能按场地轮廓平整地形并算挖填方。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta name="description" content="让树、灯、井落到地面上，让道路面跟着地形起伏，把线投影到地形上，也能按场地轮廓平整地形并算挖填方。Revit 2018-2026 免费插件，天河落一键安装。">
 <link rel="canonical" href="https://tianheluo.com/plugins/topo-fit">
 <meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
-<meta property="og:title" content="Revit 构件贴地形、楼板贴合地形、场地平整挖填方插件| 天河落 THL"><meta property="og:description" content="让树、灯、井落到地面上，让道路面跟着地形起伏，把线投影到地形上，也能按场地轮廓平整地形并算挖填方。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta property="og:title" content="Revit 构件贴地形、楼板贴合地形、场地平整挖填方插件| 天河落 THL"><meta property="og:description" content="让树、灯、井落到地面上，让道路面跟着地形起伏，把线投影到地形上，也能按场地轮廓平整地形并算挖填方。Revit 2018-2026 免费插件，天河落一键安装。">
 <meta property="og:url" content="https://tianheluo.com/plugins/topo-fit"><meta property="og:image" content="https://tianheluo.com/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "地形贴合", "alternateName": "topo-fit", "description": "让树、灯、井落到地面上，让道路面跟着地形起伏，把线投影到地形上，也能按场地轮廓平整地形并算挖填方。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/topo-fit", "applicationCategory": "DesignApplication", "applicationSubCategory": "场地与道路", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.1.1", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "license": "https://opensource.org/license/mit", "codeRepository": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/topo-fit", "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "地形贴合", "item": "https://tianheluo.com/plugins/topo-fit"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "地形贴合", "alternateName": "topo-fit", "description": "让树、灯、井落到地面上，让道路面跟着地形起伏，把线投影到地形上，也能按场地轮廓平整地形并算挖填方。Revit 2018-2026 免费插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/topo-fit", "applicationCategory": "DesignApplication", "applicationSubCategory": "场地与道路", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.2.0", "dateModified": "2026-12-31", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "地形贴合", "item": "https://tianheluo.com/plugins/topo-fit"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -50,21 +50,21 @@
       <div class="panel"><h4>怎么用</h4><ol><li>先选中构件、楼板或线，点「地形贴合」。</li><li>选一个动作，填高度和取点间距。</li><li>平整场地时，再点地形和场地轮廓。</li><li>看结果，不对就撤销。</li></ol></div>
       <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实项目里用过，请先在模型副本上试，有问题把弹窗截图发回来。</li><li>坡度要按地勘报告定，插件只按填的数值建模。</li><li>挖填方按网格估算，没有计松散系数。</li><li>原地形边界有凹角时，平整后的新地形边会拉直。</li><li>构件按插入点找地面，柱子和门窗不处理。</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
-        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
       <div class="panel"><h4>同类插件</h4><ul><li><a href="/plugins/control-points" style="color:var(--blue)">控制点坐标表</a><span style="color:var(--dim)"> — 导出控制点的测量坐标表给测量员，或把测量员的坐标导入模型放出控制点…</span></li><li><a href="/plugins/season-fx" style="color:var(--blue)">项目场景</a><span style="color:var(--dim)"> — 输入地名或在地图上点选，导入周边卫星影像当三维底图，按实时天气自动下雨下雪…</span></li><li><a href="/plugins/survey-topo" style="color:var(--blue)">测量点生成地形</a><span style="color:var(--dim)"> — 把测量员给的高程点文件（南方 CASS 的 .dat、CSV…</span></li><li><a href="/plugins/road-builder" style="color:var(--blue)">道路生成</a><span style="color:var(--dim)"> — 画几条模型线当道路中心线，一键生成带路口转角的车行道、路缘石、人行道…</span></li><li><a href="/plugins/car-ramp" style="color:var(--blue)">汽车坡道生成</a><span style="color:var(--dim)"> — 选中一条坡道中心线（直线、圆弧首尾相接），填起止标高和宽度…</span></li></ul>
         <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.1.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>83 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
+      <dt>版本</dt><dd>0.2.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>107 KB</dd><dt>更新</dt><dd>2026-12-31</dd>
       <dt>下载</dt><dd><span data-dl="topo-fit">暂无</span></dd>
       <dt>原作者</dt><dd>didi</dd>
-      <dt>开源许可</dt><dd>MIT</dd></dl>
+      </dl>
       
-      <a class="btn pri" href="/api/dl/topo-fit" download>下载插件（Revit 2025、2026）</a><a class="btn" style="margin-top:10px" href="/api/dl/r2020-topo-fit" download>下载插件（Revit 2018-2024）</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">两个年份段是分开编译的包，按你的 Revit 版本选一个；在插件中心里安装会自动选对。</p>
-      <a class="btn" style="margin-top:10px" href="https://github.com/H8DIDI/tianheluo-core/tree/main/plugins/topo-fit" target="_blank" rel="noopener"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> 查看源码</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">源码公开（GitHub），可阅读、学习、改进。</p>
+      <a class="btn pri" href="/install">在天河落里安装</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">打开 Revit，在「天河落 → 插件中心 → 商店」里搜这个名字，点「安装」。免费使用。</p>
+      
     </div>
   </div>
 </main>

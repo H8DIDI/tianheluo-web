@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "整理工具", "alternateName": "mep-tidy", "description": "一个常开的小窗：框选后直接点标高对齐、水平均布或分层净高，点一次就改。Revit 2018-2026 免费插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/mep-tidy", "applicationCategory": "DesignApplication", "applicationSubCategory": "机电管线", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.4.0", "dateModified": "2026-12-26", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "整理工具", "item": "https://tianheluo.com/plugins/mep-tidy"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "整理工具", "alternateName": "mep-tidy", "description": "一个常开的小窗：框选后直接点标高对齐、水平均布或分层净高，点一次就改。Revit 2018-2026 免费插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/mep-tidy", "applicationCategory": "DesignApplication", "applicationSubCategory": "机电管线", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.6.0", "dateModified": "2026-12-31", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "author": {"@type": "Person", "name": "didi"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "整理工具", "item": "https://tianheluo.com/plugins/mep-tidy"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -47,8 +47,9 @@
     <div class="stack">
 
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">标高、间距、分层要开好几个插件，每个还要走一串窗口。</p></div>
-      <div class="panel"><h4>怎么用</h4><ol><li>点「整理工具」，小窗一直开着。</li><li>在 Revit 里框选构件。</li><li>点小窗上的按钮。</li></ol></div>
-      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：请先在模型副本上试。</li><li>分层净高默认方案可以在「分层设置」里改。</li></ul></div>
+      <div class="panel"><h4>怎么用</h4><ol><li>点「整理工具」，小窗一直开着。</li><li>在 Revit 里框选构件。</li><li>点小窗上的按钮；要基准的，再点一下基准。</li></ol></div>
+      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：请先在模型副本上试。</li><li>重力管（排水、冷凝等）只画在剖面里，不会挪。</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>每个按钮都有动画演示：先点哪里、再点哪里、做完什么样</li><li>窗口里写着现在该做哪一步：框选、点按钮、点基准</li><li>对齐标高：框选后点顶部、中间或底部；勾「连着做」能一批接一批框</li><li>也能对到选中里最低最高、点选或链接里的基准构件</li><li>三维预览：框选即显示，鼠标停在按钮上看调整后的样子</li><li>窗口窄，能拖到不挡图的地方，记住位置，也能把画面收起来</li><li>净高检测的问题直接列在小窗里，点一行跳过去</li><li>水平均布：固定净距、模数取整、两端均分、中心距统一</li><li>分层设置：按真实尺寸画剖面，改底标高、层高、间距马上看到，拖管子换层</li><li>自动分层：按规则先排好，排不下、撞上、净高不够会直接说</li><li>风口、喷头、灯具一键贴吊顶</li><li>管线摆正：平行、垂直、共线、立管对齐、整串升降、贴板走、管件旋转</li><li>每次操作撤一步，小窗里有「撤回」按钮</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -57,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.4.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>117 KB</dd><dt>更新</dt><dd>2026-12-26</dd>
+      <dt>版本</dt><dd>0.6.0</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>183 KB</dd><dt>更新</dt><dd>2026-12-31</dd>
       <dt>下载</dt><dd><span data-dl="mep-tidy">暂无</span></dd>
       <dt>原作者</dt><dd>didi</dd>
       </dl>

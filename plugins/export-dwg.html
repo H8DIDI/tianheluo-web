@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Revit 批量导出 DWG 插件（井大样图纸一键导出）免费下载 | 天河落 THL</title>
-<meta name="description" content="按类别一键批量导出「井大样_」开头的图纸为 DWG，自动合并外部参照，统一保存到桌面文件夹并打开。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta name="description" content="按类别一键批量导出「井大样_」开头的图纸为 DWG，自动合并外部参照，统一保存到桌面文件夹并打开。Revit 2018-2026 免费插件，天河落一键安装。">
 <link rel="canonical" href="https://tianheluo.com/plugins/export-dwg">
 <meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
-<meta property="og:title" content="Revit 批量导出 DWG 插件（井大样图纸一键导出）免费下载 | 天河落 THL"><meta property="og:description" content="按类别一键批量导出「井大样_」开头的图纸为 DWG，自动合并外部参照，统一保存到桌面文件夹并打开。Revit 2018-2026 免费开源插件，天河落一键安装。">
+<meta property="og:title" content="Revit 批量导出 DWG 插件（井大样图纸一键导出）免费下载 | 天河落 THL"><meta property="og:description" content="按类别一键批量导出「井大样_」开头的图纸为 DWG，自动合并外部参照，统一保存到桌面文件夹并打开。Revit 2018-2026 免费插件，天河落一键安装。">
 <meta property="og:url" content="https://tianheluo.com/plugins/export-dwg"><meta property="og:image" content="https://tianheluo.com/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "图纸批量导出", "alternateName": "export-dwg", "description": "按类别一键批量导出「井大样_」开头的图纸为 DWG，自动合并外部参照，统一保存到桌面文件夹并打开。Revit 2018-2026 免费开源插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/export-dwg", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.8.3", "dateModified": "2026-12-23", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}, "codeRepository": "https://github.com/H8DIDI/tianheluo-core/tree/main/plugin-sources/export-dwg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "图纸批量导出", "item": "https://tianheluo.com/plugins/export-dwg"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "图纸批量导出", "alternateName": "export-dwg", "description": "按类别一键批量导出「井大样_」开头的图纸为 DWG，自动合并外部参照，统一保存到桌面文件夹并打开。Revit 2018-2026 免费插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/export-dwg", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.8.5", "dateModified": "2026-12-31", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "图纸批量导出", "item": "https://tianheluo.com/plugins/export-dwg"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -52,21 +52,21 @@
       <div class="panel"><h4>注意事项</h4><ul><li>坐标：Revit 导出「图纸」时，DWG 一律按图纸尺寸摆放，没有测量坐标（与导出设置无关）；导出「视图」才带坐标，默认用共享坐标（测量坐标），可在窗口的「坐标」里改。要同时拿到出图文件和带坐标的文件，勾选「图纸里的平面视图另导一份带坐标的 DWG」，会多出文件名带「_坐标」的平面 DWG。</li><li>只导出名称以「井大样_」开头的图纸；名称不符合的图纸不会出现在列表里。</li><li>第一次用建议先选「先行测试」导出 5 张，确认效果后再全量导出。</li><li>导出位置固定为桌面的「所有井大样图纸导出」文件夹，文件名就是图纸名称加 .dwg。</li><li>导出设置：项目里有名为「机电导图设置」的 DWG 导出设置时，按它导出；没有就用默认设置。无论哪种，都会把外部参照合并进图纸，不会生成独立的 XREF 文件。</li><li>已有同名 DWG 会被覆盖。需要保留旧版的话，导出前先把文件夹改名。</li><li>A- 与 AA-、B- 与 BB- 是分开统计的：选「A-」不会带上「AA-」的图纸。</li><li>这个插件只导出文件，不会修改模型。</li><li>报审包：勾选「PDF：按井号系列各合并一个文件」，每个系列（11KV、275KV、ELV、TELCO、LV…）一个 PDF，用该系列第一张图名命名；再勾选「导完打成 zip」，DWG、PDF、导出清单一起打包放在导出文件夹旁边。</li><li>如果同时勾了「补 logo / 瘦身」，AutoCAD 还在后台处理 DWG，此时 zip 里只放 PDF 和清单，DWG 做完后请自己再打包。</li></ul></div>
       <div class="panel"><h4>功能</h4><ul><li>DWG 每 20 张一批导出（比逐张快），导出前检查没有图框的图纸，文件名按图号去重不再互相覆盖，可只补导缺的；</li><li>可选 AutoCAD 后台补 logo、DWG 瘦身（合并重复的族块、碎线连成多段线、去掉出图看不见的碎图形、可不带 CAD 底图；管综底图实测 195MB → 12MB）；PDF 可合并成一个或每张一个。每次在文件夹里留一份导出清单。</li><li>坐标：导出图纸时 DWG 按图纸尺寸摆放（没有测量坐标，Revit 本身如此）；导出视图按所选坐标（默认共享坐标）。可勾选「图纸里的平面视图另导一份带坐标的 DWG」，同时拿到出图用和对坐标用的两份文件。</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
-        也可以先点右边「下载插件」得到 <code>.thlp</code> 文件，再在插件中心点「安装插件包…」选择它。还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
+        还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
       <div class="panel"><h4>同类插件</h4><ul><li><a href="/plugins/export-nwc" style="color:var(--blue)">模型导出 NWC</a><span style="color:var(--dim)"> — 一个窗口选好导出范围、坐标、是否带属性和保存位置…</span></li><li><a href="/plugins/issue-manager" style="color:var(--blue)">图纸签发管理</a><span style="color:var(--dim)"> — 把签发的图纸导出到带日期的文件夹，维护签发记录…</span></li><li><a href="/plugins/sheet-manager" style="color:var(--blue)">图纸管理</a><span style="color:var(--dim)"> — 可编辑的图纸表格：批量改图号/图名、查找替换、从 CSV 批量创建、复制删除…</span></li><li><a href="/plugins/sheet-preview" style="color:var(--blue)">图纸快速预览</a><span style="color:var(--dim)"> — 把图纸批量渲染成图片，在一个窗口里快速翻页核查、打标记写备注…</span></li><li><a href="/plugins/sheet-pack" style="color:var(--blue)">视图自动排版上图</a><span style="color:var(--dim)"> — 勾选一批视图（平面、立面、剖面、详图、三维、图例、明细表）…</span></li></ul>
         <p style="margin-top:12px"><a href="/store" style="color:var(--blue)">查看全部 Revit 插件 →</a></p></div>
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="已在市政项目的实际出图中使用（2026 年 10 月）。">项目实战</dd>
-      <dt>版本</dt><dd>0.8.3</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>107 KB</dd><dt>更新</dt><dd>2026-12-23</dd>
+      <dt>版本</dt><dd>0.8.5</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>115 KB</dd><dt>更新</dt><dd>2026-12-31</dd>
       <dt>下载</dt><dd><span data-dl="export-dwg">暂无</span></dd>
       
       </dl>
       
-      <a class="btn pri" href="/api/dl/export-dwg" download>下载插件</a>
-      <a class="btn" style="margin-top:10px" href="https://github.com/H8DIDI/tianheluo-core/tree/main/plugin-sources/export-dwg" target="_blank" rel="noopener"><svg class="ghi" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> 查看源码</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">源码公开（GitHub），可阅读、学习、改进。</p>
+      <a class="btn pri" href="/install">在天河落里安装</a><p style="font-size:12.5px;color:var(--dim);margin:8px 0 0">打开 Revit，在「天河落 → 插件中心 → 商店」里搜这个名字，点「安装」。免费使用。</p>
+      
     </div>
   </div>
 </main>
