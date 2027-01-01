@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Revit 模型导出网页插件（单文件 HTML 三维预览、WASD 漫游、手机可看）| 天河落 THL</title>
-<meta name="description" content="把当前三维视图里看得见的模型导出成一个网页文件：浏览器里环绕查看、WASD 漫游、水平剖切、按类别显示隐藏、点构件看族类型和楼层…Revit 2018-2026 免费插件，天河落一键安装。">
+<meta name="description" content="把当前三维视图里看得见的模型导出成一个网页文件：浏览器里转着看、剖切、测距、按类别和楼层找构件、点构件查属性，手机也能打开…Revit 2018-2026 免费插件，天河落一键安装。">
 <link rel="canonical" href="https://tianheluo.com/plugins/web-preview">
 <meta property="og:type" content="website"><meta property="og:site_name" content="天河落 Tianheluo">
-<meta property="og:title" content="Revit 模型导出网页插件（单文件 HTML 三维预览、WASD 漫游、手机可看）| 天河落 THL"><meta property="og:description" content="把当前三维视图里看得见的模型导出成一个网页文件：浏览器里环绕查看、WASD 漫游、水平剖切、按类别显示隐藏、点构件看族类型和楼层…Revit 2018-2026 免费插件，天河落一键安装。">
+<meta property="og:title" content="Revit 模型导出网页插件（单文件 HTML 三维预览、WASD 漫游、手机可看）| 天河落 THL"><meta property="og:description" content="把当前三维视图里看得见的模型导出成一个网页文件：浏览器里转着看、剖切、测距、按类别和楼层找构件、点构件查属性，手机也能打开…Revit 2018-2026 免费插件，天河落一键安装。">
 <meta property="og:url" content="https://tianheluo.com/plugins/web-preview"><meta property="og:image" content="https://tianheluo.com/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="index,follow,max-image-preview:large">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=7bb7edbc">
 <link rel="stylesheet" href="/fx.css?v=70c57853">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "模型网页预览漫游", "alternateName": "web-preview", "description": "把当前三维视图里看得见的模型导出成一个网页文件：浏览器里环绕查看、WASD 漫游、水平剖切、按类别显示隐藏、点构件看族类型和楼层…Revit 2018-2026 免费插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/web-preview", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.4.4", "dateModified": "2027-01-01", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "模型网页预览漫游", "item": "https://tianheluo.com/plugins/web-preview"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "模型网页预览漫游", "alternateName": "web-preview", "description": "把当前三维视图里看得见的模型导出成一个网页文件：浏览器里转着看、剖切、测距、按类别和楼层找构件、点构件查属性，手机也能打开…Revit 2018-2026 免费插件，天河落一键安装。", "url": "https://tianheluo.com/plugins/web-preview", "applicationCategory": "DesignApplication", "applicationSubCategory": "图纸与导出", "operatingSystem": "Windows", "softwareRequirements": "Autodesk Revit 2018-2026；天河落宿主", "softwareVersion": "0.7.1", "dateModified": "2027-01-01", "inLanguage": "zh-CN", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}, "publisher": {"@type": "Organization", "name": "天河落 Tianheluo", "url": "https://tianheluo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "天河落", "item": "https://tianheluo.com/"}, {"@type": "ListItem", "position": 2, "name": "插件商店", "item": "https://tianheluo.com/store"}, {"@type": "ListItem", "position": 3, "name": "模型网页预览漫游", "item": "https://tianheluo.com/plugins/web-preview"}]}]}</script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -42,14 +42,14 @@
     <div><h1>模型网页预览漫游</h1><div class="meta" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
       <span class="tag how" title="点一下按钮就执行，不用先选">一键</span><span class="tag safe s-ro" title="只读：不改模型，放心用">只读</span><span class="tag m-beta" title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</span><span class="tag">图纸与导出</span></div></div></div>
   <div class="pitch big"><b class="pv">导出</b><span class="po">可漫游的模型网页</span><i aria-hidden="true">→</i><span class="pr">一个 html 文件发给甲方，手机微信点开就能转着看、走进去</span></div>
-  <p class="lead" style="margin:10px 0 0;text-align:left;max-width:680px">把当前三维视图里看得见的模型<em class="hv">导出</em>成一个网页文件：浏览器里环绕查看、WASD 漫游、水平剖切、按类别显示隐藏、点构件看族类型和楼层，手机微信也能直接打开。</p>
+  <p class="lead" style="margin:10px 0 0;text-align:left;max-width:680px">把当前三维视图里看得见的模型<em class="hv">导出</em>成一个网页文件：浏览器里转着看、剖切、测距、按类别和楼层找构件、点构件查属性，手机也能打开；需要时在网页里点「分享」<em class="hv">生成</em>公开链接。</p>
   <div class="dcols">
     <div class="stack">
 
       <div class="panel"><h4>解决什么问题</h4><p style="color:var(--mute);margin:0 0 10px">给甲方、施工队、同事看模型，对方没有 Revit，导出 NWC 也要装 Navisworks，截图又看不全。</p><p style="color:var(--mute);margin:0 0 10px">模型网页预览漫游把模型打成一个网页文件，发微信、发邮件都行，点开就能看。</p></div>
-      <div class="panel"><h4>怎么用</h4><ol><li>打开要分享的三维视图（可以先用剖面框、隐藏类别把范围缩小）。</li><li>运行插件，选精细程度（标准适合手机，精细文件更大）。</li><li>选保存位置，导出后可直接用浏览器打开；把 html 文件发给对方即可。</li></ol></div>
-      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：还没在真实 Revit 里长期使用，有问题把弹窗或 %APPDATA%\Tianheluo\logs\web-preview.log 发回来。</li><li>只读，不改模型。颜色取材质颜色，没有材质的按类别配色；名字含「玻璃」的材质画成半透明。</li><li>大模型会在三角面上限处停下，可以用剖面框缩小范围或选「精细」。</li><li>功能思路参考 GitHub 开源项目 web-ifc-viewer（MIT）、BIM-Game-RevitAddin、pascalorg/editor（MIT），查看器是天河落用 WebGL 独立手写的，不含它们的代码。</li></ul></div>
-      <div class="panel"><h4>功能</h4><ul><li>单个 .html 文件，不联网、不用装任何软件</li><li>环绕查看 + 第一人称漫游（WASD / 手机双指前进）</li><li>水平剖切滑块，一层层看进去</li><li>按类别显示隐藏、透视模式</li><li>点构件显示类别、族类型、楼层、标记、构件 ID</li></ul></div>
+      <div class="panel"><h4>怎么用</h4><ol><li>打开要分享的三维视图（可以先用剖面框、隐藏类别把范围缩小）。</li><li>运行插件，选精细程度（标准适合手机，高精度文件更大）。</li><li>选保存位置，导出后用浏览器打开；把 html 文件发给对方，或在网页里点「分享」生成链接。</li></ol></div>
+      <div class="panel"><h4>注意事项</h4><ul><li>试用阶段：新版导出引擎主要在 Revit 2026 上做过测试，其他年份只做过编译检查。插件更新后要重启 Revit 才能用。</li><li>只读，不改模型。</li><li>分享会把模型放到公网：点「分享」并确认后，网页和导出人的电脑用户名、电脑名传到天河落服务器，拿到链接的人都能看，管理员能看到，7 天后删除，可提前撤回。</li><li>导出引擎用到 Base122 编码思路（MIT）和微软 System.Text.Json 等库（MIT），许可见插件包里的说明。</li></ul></div>
+      <div class="panel"><h4>功能</h4><ul><li>单个 .html 文件，不用装任何软件</li><li>和 Revit 视图里看得见的一致，导出后生成一份按类别的核对表（_核对.csv）</li><li>大模型自动简化网格，尽量控制在可分享的大小</li><li>网页里剖切、测距、按类别/楼层/专业查找、隔离、点构件查属性</li><li>点「分享」生成公开链接和二维码：模型会上传到公网，拿到链接的人都能看，7 天后自动删除；不点就不联网</li><li>更多功能：保存/打开 .thlproj、导出 GLB / OBJ、联邦合模、在 Revit 内嵌窗口查看</li></ul></div>
       <div class="panel"><h4>怎么安装</h4><p style="color:var(--mute)"><b>推荐：</b>在 Revit 里打开「天河落 → 插件中心 → 商店」，找到它点「安装」，立刻能用，不用重启。<br>
         还没装宿主？先看 <a href="/install" style="color:var(--blue)">安装指南</a>。<br>
         有新版本时，插件中心会提示「更新」，一键即可。</p></div>
@@ -58,8 +58,8 @@
     </div>
     <div class="panel"><dl class="kv">
       <dt>成熟度</dt><dd title="做好了、通过基本检查，还没在实际项目里用过；建议先在模型副本上试，有问题请反馈。">试用</dd>
-      <dt>版本</dt><dd>0.4.4</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
-      <dt>大小</dt><dd>31 KB</dd><dt>更新</dt><dd>2027-01-01</dd>
+      <dt>版本</dt><dd>0.7.1</dd><dt>适配</dt><dd>Revit 2018-2026</dd>
+      <dt>大小</dt><dd>237 KB</dd><dt>更新</dt><dd>2027-01-01</dd>
       <dt>下载</dt><dd><span data-dl="web-preview">暂无</span></dd>
       
       </dl>
