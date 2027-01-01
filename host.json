@@ -1,25 +1,25 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "released": "2027-01-01",
-  "notes": "重磅更新",
+  "notes": "宿主 1.5.0：常用插件全部默认装好（60 个，在后台补齐，你自己卸载过的不会装回来）；断网也能打开插件中心、用已装的插件，商店不再动不动就报错；更新按钮只剩一个，点一下宿主和插件一起更新；只更新插件不用重启 Revit，再点就是新版；修好「更新过了还一直提示更新」；平时不再频繁联网检查。宿主本身更新后，关闭 Revit 再打开才换上。",
   "assets": {
     "net8": {
       "url": "/api/dl/host-net8",
-      "file": "/dl/host/THL-Host-net8_1.4.0.zip",
-      "sha256": "357b7b819e400f934fca84e1184ee098a5a9d87fcb671b3be210d211cd155611",
-      "size": 6023470
+      "file": "/dl/host/THL-Host-net8_1.5.0.zip",
+      "sha256": "d1c4a350d35a091540b4610ac7d2d6db4a34f3fa7ef078f8ea28071832a9280b",
+      "size": 6032729
     },
     "net10": {
       "url": "/api/dl/host-net10",
-      "file": "/dl/host/THL-Host-net10_1.4.0.zip",
-      "sha256": "712cf2281cf771f23b797c2111e3025b5d6b6424b07e965909af201ff09fdb3f",
-      "size": 6023979
+      "file": "/dl/host/THL-Host-net10_1.5.0.zip",
+      "sha256": "2cdf3e9908a24a1c3dcd1e0e575bab060a493fcbfa494bce5f2f63574129cc2b",
+      "size": 6033083
     }
   },
   "installer": {
     "file": "/dl/THL-Host.zip"
   },
   "setup": {
-    "file": "/dl/THL-Setup_1.4.0.exe"
+    "file": "/dl/THL-Setup_1.5.0.exe"
   }
 }

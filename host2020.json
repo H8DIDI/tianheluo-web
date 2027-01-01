@@ -1,19 +1,19 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "released": "2027-01-01",
-  "notes": "重磅更新",
+  "notes": "宿主 1.5.0：常用插件全部默认装好（60 个，在后台补齐，你自己卸载过的不会装回来）；断网也能打开插件中心、用已装的插件，商店不再动不动就报错；更新按钮只剩一个，点一下宿主和插件一起更新；只更新插件不用重启 Revit，再点就是新版；修好「更新过了还一直提示更新」；平时不再频繁联网检查。宿主本身更新后，关闭 Revit 再打开才换上。",
   "assets": {
     "net472": {
       "url": "/api/dl/host2020-net472",
-      "file": "/dl/host2020/THL-Host-net472_1.4.0.zip",
-      "sha256": "14eeee6a8b75b28285ad7d48cd6947e468e8515b43f365cd333362e6cb69d21d",
-      "size": 6365637
+      "file": "/dl/host2020/THL-Host-net472_1.5.0.zip",
+      "sha256": "e84742d754ff800e1658c6f6561f0c571430180e69b581ae33792a02c4eebc27",
+      "size": 6374902
     }
   },
   "installer": {
     "file": "/dl/THL-Host.zip"
   },
   "setup": {
-    "file": "/dl/THL-Setup_1.4.0.exe"
+    "file": "/dl/THL-Setup_1.5.0.exe"
   }
 }
