@@ -324,15 +324,15 @@
         "可选 AutoCAD 后台补 logo、瘦身（PurgeAll）；PDF 可合并成一个或每张一个。每次在文件夹里留一份导出清单。",
         "坐标：导出图纸时 DWG 按图纸尺寸摆放（没有测量坐标，Revit 本身如此）；导出视图按所选坐标（默认共享坐标）。可勾选「图纸里的平面视图另导一份带坐标的 DWG」，同时拿到出图用和对坐标用的两份文件。"
       ],
-      "version": "0.8.5",
+      "version": "0.8.6",
       "revit": "2018-2026",
       "size": "115 KB",
       "status": "beta",
       "download": "/api/dl/r2020-export-dwg",
-      "file": "/dl/r2020/export-dwg_0.8.5.thlp",
-      "sha256": "68beb0fd8368c4cd5f944db0a9fa681782b56dc650bdb77caac048d8355393d0",
+      "file": "/dl/r2020/export-dwg_0.8.6.thlp",
+      "sha256": "55574e9cdc1f496834115767a381ae7ae6a324f6432b82b037230fbc43f51e60",
       "hostApi": 1,
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "maturity": "beta",
       "glyph": "DWG",
       "color": "",
@@ -892,15 +892,15 @@
         "项目浏览器按这个参数分组后，同一系统的图纸就在一个文件夹里。也可以统一替换图框。",
         "先预览「旧图名 → 新图号」，确认后再应用。"
       ],
-      "version": "0.6.11",
+      "version": "0.6.12",
       "revit": "2018-2026",
       "size": "40 KB",
       "status": "beta",
       "download": "/api/dl/r2020-sheet-organize",
-      "file": "/dl/r2020/sheet-organize_0.6.11.thlp",
-      "sha256": "fad4d01237ee3f5c25609b5e218aec7008bc68796432101a9ba81debe9a2b9ac",
+      "file": "/dl/r2020/sheet-organize_0.6.12.thlp",
+      "sha256": "fcd6e338ab355a9887b254a3de4f60f78131693e9140e5e4fc4318523d09398c",
       "hostApi": 1,
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "maturity": "beta",
       "glyph": "归",
       "color": "",
@@ -2094,13 +2094,13 @@
         "样板图纸上的图例、明细表、说明文字、指北针按同样位置复制",
         "图纸图号、图名和图框参数导出 Excel，改完导入前先预览「旧 → 新」"
       ],
-      "version": "0.1.2",
+      "version": "0.1.3",
       "revit": "2018-2026",
       "size": "30 KB",
       "status": "beta",
-      "sha256": "7d64bf0930b1a5beb07c131efc70efb37581a85c7172ac7606d32f239d55a3ef",
+      "sha256": "00cb496b726395e462fec843d62ea21ec5fbe0fe8bddcca83cfa69ddf89189eb",
       "hostApi": 1,
-      "date": "2026-12-23",
+      "date": "2027-01-01",
       "maturity": "beta",
       "glyph": "分",
       "color": "",
@@ -2109,14 +2109,15 @@
       "license": "",
       "homepage": "",
       "download": "/api/dl/r2020-zone-sheets",
-      "file": "/dl/r2020/zone-sheets_0.1.2.thlp",
+      "file": "/dl/r2020/zone-sheets_0.1.3.thlp",
       "pitch": {
         "verb": "分区",
         "obj": "出图",
         "result": "大平面按楼栋/区域自动切成多张图纸，图例说明位置统一",
         "how": "对话框",
         "safe": "可撤销"
-      }
+      },
+      "closed": true
     },
     {
       "id": "duct-elev",
@@ -2719,13 +2720,13 @@
         "how": "先选中",
         "safe": "先预览"
       },
-      "version": "0.5.19",
+      "version": "0.5.20",
       "revit": "2018-2026",
       "size": "62 KB",
-      "sha256": "5e9d6a359613fa9933ac3fc543c2f20058b20d4fb7bbdaa991178629aab7f63c",
-      "date": "2026-12-31",
+      "sha256": "79814bbee37969b8b0bc6f1470a34c06ae329f4f90986f3311cb62e5379f3f70",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-well-sheets",
-      "file": "/dl/r2020/well-sheets_0.5.19.thlp",
+      "file": "/dl/r2020/well-sheets_0.5.20.thlp",
       "closed": true
     },
     {
@@ -3123,13 +3124,13 @@
         "how": "一键",
         "safe": "只读"
       },
-      "version": "0.4.1",
+      "version": "0.4.3",
       "revit": "2018-2026",
       "size": "11 KB",
-      "sha256": "355a578911e09a980ccafd2289fdf3e1566133cbcc9440056448126a504a8f7f",
-      "date": "2026-12-31",
+      "sha256": "a0725bf384a05bbcbe97effd1b2b8aca7dc91955f88ea15924f9c3f11be2841f",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-word-float",
-      "file": "/dl/r2020/word-float_0.4.1.thlp",
+      "file": "/dl/r2020/word-float_0.4.3.thlp",
       "closed": true
     },
     {
@@ -3274,13 +3275,13 @@
         "how": "一键",
         "safe": "只读"
       },
-      "version": "0.4.2",
+      "version": "0.4.4",
       "revit": "2018-2026",
-      "size": "30 KB",
-      "sha256": "4cecc5de0a4a4febf97a2cb562ae244c2d44a766db651b2c09442d21118b4f53",
-      "date": "2026-12-31",
+      "size": "31 KB",
+      "sha256": "4d3fff03f74f162b22244d084494c6c24dfbcc42065147d42f6e24fa84ff7923",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-web-preview",
-      "file": "/dl/r2020/web-preview_0.4.2.thlp",
+      "file": "/dl/r2020/web-preview_0.4.4.thlp",
       "closed": true
     },
     {
@@ -3389,13 +3390,14 @@
         "how": "对话框",
         "safe": "只读"
       },
-      "version": "0.1.1",
+      "version": "0.1.2",
       "revit": "2018-2026",
       "size": "36 KB",
-      "sha256": "e175dc379d8fd1e90686cf6374ad3d7a1b3b36128ee9f47b73dfa762dd280ece",
-      "date": "2026-12-23",
+      "sha256": "734a96968636aae0d4936a0c6dfcc940c8168ecbb7e4d81fafa6220b2be97b4e",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-code-check",
-      "file": "/dl/r2020/code-check_0.1.1.thlp"
+      "file": "/dl/r2020/code-check_0.1.2.thlp",
+      "closed": true
     },
     {
       "id": "model-health",
@@ -3427,13 +3429,14 @@
         "how": "一键",
         "safe": "只读"
       },
-      "version": "0.1.1",
+      "version": "0.1.2",
       "revit": "2018-2026",
-      "size": "28 KB",
-      "sha256": "02139f70bf282ba16a889ca6b2d130c8404f7bdc78cf3e3f8d6a4380b16feebe",
-      "date": "2026-12-23",
+      "size": "29 KB",
+      "sha256": "c9a374ce95f3d6a34aab990712698c72df10229a2e2198a4358e60eb06433399",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-model-health",
-      "file": "/dl/r2020/model-health_0.1.1.thlp"
+      "file": "/dl/r2020/model-health_0.1.2.thlp",
+      "closed": true
     },
     {
       "id": "bi-feed",
@@ -3541,13 +3544,13 @@
         "how": "一键",
         "safe": "只读"
       },
-      "version": "0.3.1",
+      "version": "0.3.3",
       "revit": "2018-2026",
-      "size": "37 KB",
-      "sha256": "4a9affdd76c15ea22ad69b36a7c0e21fdf29728a529bc918d2a0911625b917bf",
-      "date": "2026-12-31",
+      "size": "38 KB",
+      "sha256": "d07c219d86a332b15c1f5204a2ce67a00aa55d7824ca984627f032bdfbbdc2b3",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-lan-view",
-      "file": "/dl/r2020/lan-view_0.3.1.thlp",
+      "file": "/dl/r2020/lan-view_0.3.3.thlp",
       "closed": true
     },
     {
@@ -5020,13 +5023,14 @@
         "how": "一键",
         "safe": "只读"
       },
-      "version": "0.1.1",
+      "version": "0.1.2",
       "revit": "2018-2026",
-      "size": "35 KB",
-      "sha256": "e084039ed3a58e7c3e9f0d51662114b60b16e6089385b15c5b07d18be998f229",
-      "date": "2026-12-23",
+      "size": "36 KB",
+      "sha256": "f120cbe5da23012b76737deab0034759b8a8d349a04c2c68691b5985f0436bc7",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-rule-report",
-      "file": "/dl/r2020/rule-report_0.1.1.thlp"
+      "file": "/dl/r2020/rule-report_0.1.2.thlp",
+      "closed": true
     },
     {
       "id": "assembly-auto",
@@ -5856,13 +5860,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.3.2",
+      "version": "0.3.3",
       "revit": "2018-2026",
       "size": "28 KB",
-      "sha256": "f4dbaaf810d692afbdacac73c5d0470a5d8704974f45a3e8c2bfe9790ac85fb4",
-      "date": "2026-12-31",
+      "sha256": "1d810dbbe4888fe087d6f7c2f6fb10cf99413108769a20a72531cbfa7f09fe52",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-int-elevs",
-      "file": "/dl/r2020/int-elevs_0.3.2.thlp",
+      "file": "/dl/r2020/int-elevs_0.3.3.thlp",
       "closed": true
     },
     {
@@ -6324,13 +6328,13 @@
         "how": "对话框",
         "safe": "只读"
       },
-      "version": "0.4.1",
+      "version": "0.4.2",
       "revit": "2018-2026",
-      "size": "35 KB",
-      "sha256": "9a364a5cf53ce409dd38dfb0b1280ad56c586aa32dbc9b6a2073bf5b69c88c41",
-      "date": "2026-12-31",
+      "size": "36 KB",
+      "sha256": "8effb5fb29b6b329527bdfef2e84f0d34889ad41cf2dbca3c28d12d8b69ebb53",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-model-export",
-      "file": "/dl/r2020/model-export_0.4.1.thlp",
+      "file": "/dl/r2020/model-export_0.4.2.thlp",
       "closed": true
     },
     {
@@ -6709,13 +6713,13 @@
         "how": "对话框",
         "safe": "可撤销"
       },
-      "version": "0.1.4",
+      "version": "0.1.5",
       "revit": "2018-2026",
       "size": "30 KB",
-      "sha256": "38559a7b2d24c7db9a03b629d15fd8284ed4bf2a35dfc761f078d32e7bd3bbd6",
-      "date": "2026-12-31",
+      "sha256": "ec3007627fa133c10a3cfbf8bffdab465696a353f135c649951e70ac95c09211",
+      "date": "2027-01-01",
       "download": "/api/dl/r2020-opening-detail",
-      "file": "/dl/r2020/opening-detail_0.1.4.thlp",
+      "file": "/dl/r2020/opening-detail_0.1.5.thlp",
       "closed": true
     },
     {
