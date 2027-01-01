@@ -12536,6 +12536,45 @@
         "查碰撞（机电、梁柱、墙板、链接），撞上的标红，逐处跳转、复查、导出",
         "全部恢复；土建透明度、链接显示、剖切框在更多设置里"
       ]
+    },
+    {
+      "id": "daylight-check",
+      "name": "房间采光通风核算",
+      "en": "daylight-check",
+      "category": "模型检查与清理",
+      "summary": "按房间汇总对外门窗，算窗地面积比和自然通风开口面积，不够的写明差多少。",
+      "description": "按房间汇总对外的门窗，算窗地面积比和自然通风开口面积，不够的标出来、写明差多少。\n限值、房间名关键字都能改；结果能导出 Excel，也能写进房间参数。",
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "采",
+      "color": "#006EDC",
+      "tier": "official",
+      "author": "didi",
+      "license": "",
+      "closed": true,
+      "pitch": {
+        "verb": "一键核算",
+        "obj": "每个房间的采光和通风",
+        "result": "不够的标出来、写明差多少",
+        "how": "一键",
+        "safe": "可撤销"
+      },
+      "features": [
+        "自动找出每个房间对外的窗和阳台门",
+        "窗地面积比、通风开口面积一张表看完",
+        "不达标的标橙，写明采光或通风差几平方米",
+        "限值、房间名关键字、离地不计采光高度都能改",
+        "双击一行定位到房间",
+        "导出 Excel，或把结果写进房间参数"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2024",
+      "size": "106 KB",
+      "sha256": "8860f4ecd4603891a0d45ed9722add723d020eedca0e52be632ede2fe78a9e1a",
+      "date": "2027-01-01",
+      "download": "/api/dl/r2020-daylight-check",
+      "file": "/dl/r2020/daylight-check_0.1.0.thlp"
     }
   ],
   "lexicon": {
