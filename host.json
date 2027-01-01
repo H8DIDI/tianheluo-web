@@ -1,25 +1,25 @@
 {
-  "version": "1.3.0",
-  "released": "2026-12-28",
-  "notes": "宿主 1.3.0：AI 端口不用再装 Python，重新复制一次配置即可（CAD 图纸解析工具仍需 Python 版）；AI 可以先试运行脚本、给出改前改后两张图再撤回，超时的结果能取回，构件多时先给分类汇总；跑脚本的固定等待大幅缩短；修复点「一键复制给 AI」等复制按钮时，剪贴板被别的程序占用可能导致 Revit 闪退。新版启动失败时可以一键退回上一版。Revit 2020、2025 以外的年份只做过编译检查。在 Revit 里点「下载更新」，关闭 Revit 后自动安装。",
+  "version": "1.4.0",
+  "released": "2027-01-01",
+  "notes": "重磅更新",
   "assets": {
     "net8": {
       "url": "/api/dl/host-net8",
-      "file": "/dl/host/THL-Host-net8_1.3.0.zip",
-      "sha256": "d790183e26cad551386995e14e53c5738a802cef7080c1b17f72f94742f61d8a",
-      "size": 5987691
+      "file": "/dl/host/THL-Host-net8_1.4.0.zip",
+      "sha256": "357b7b819e400f934fca84e1184ee098a5a9d87fcb671b3be210d211cd155611",
+      "size": 6023470
     },
     "net10": {
       "url": "/api/dl/host-net10",
-      "file": "/dl/host/THL-Host-net10_1.3.0.zip",
-      "sha256": "20d54b581a26c0bfde0663bb8753360db6911b2c2dfd205b696263fdfffea069",
-      "size": 5987701
+      "file": "/dl/host/THL-Host-net10_1.4.0.zip",
+      "sha256": "712cf2281cf771f23b797c2111e3025b5d6b6424b07e965909af201ff09fdb3f",
+      "size": 6023979
     }
   },
   "installer": {
     "file": "/dl/THL-Host.zip"
   },
   "setup": {
-    "file": "/dl/THL-Setup_1.3.0.exe"
+    "file": "/dl/THL-Setup_1.4.0.exe"
   }
 }
