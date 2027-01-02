@@ -12568,13 +12568,52 @@
         "双击一行定位到房间",
         "导出 Excel，或把结果写进房间参数"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "revit": "2018-2024",
       "size": "106 KB",
-      "sha256": "8860f4ecd4603891a0d45ed9722add723d020eedca0e52be632ede2fe78a9e1a",
-      "date": "2027-01-01",
+      "sha256": "484c80d49c20dc29ccf9bc53ece6b4de1e791ddbbf7ccf74504bc4ae193f9869",
+      "date": "2027-01-02",
       "download": "/api/dl/r2020-daylight-check",
-      "file": "/dl/r2020/daylight-check_0.1.0.thlp"
+      "file": "/dl/r2020/daylight-check_0.1.1.thlp"
+    },
+    {
+      "id": "roof-drain",
+      "name": "屋面雨水斗核算",
+      "en": "roof-drain",
+      "category": "机电管线",
+      "summary": "按屋面投影面积和暴雨强度算需要几个雨水斗，和模型里已有的对一对。",
+      "description": "按屋面投影面积和暴雨强度算雨水流量和需要的雨水斗个数，和模型里已经放的斗对一对，不够的标出来。\n侧墙附加面积可以逐块填，结果能导出 Excel。只读，不改模型。",
+      "status": "beta",
+      "hostApi": 1,
+      "maturity": "beta",
+      "glyph": "雨",
+      "color": "#006EDC",
+      "tier": "official",
+      "author": "didi",
+      "license": "",
+      "closed": true,
+      "pitch": {
+        "verb": "核算",
+        "obj": "屋面雨水斗个数",
+        "result": "哪块屋面不够一眼看出",
+        "how": "对话框",
+        "safe": "只读"
+      },
+      "features": [
+        "屋顶和当屋面用的楼板都能查，坡屋面按投影面积算",
+        "自动数出每块屋面范围里已经放了几个雨水斗",
+        "不够的标橙，写明差几个",
+        "侧墙附加面积逐块填，马上重算",
+        "双击一行定位到屋面",
+        "连同计算参数一起导出 Excel"
+      ],
+      "version": "0.1.0",
+      "revit": "2018-2024",
+      "size": "103 KB",
+      "sha256": "792ad1b9acbd6951a15f120d34165c22ee94e87a1cf96fd42866c21646c58bb0",
+      "date": "2027-01-02",
+      "download": "/api/dl/r2020-roof-drain",
+      "file": "/dl/r2020/roof-drain_0.1.0.thlp"
     }
   ],
   "lexicon": {
